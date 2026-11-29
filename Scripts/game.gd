@@ -204,79 +204,78 @@ func _process(delta: float) -> void:
 	match pulseCount:
 		0:
 			# all materials shall be dark
-			l1.material_override = notScanningMaterial
-			l2.material_override = notScanningMaterial
-			l3.material_override = notScanningMaterial
-			l4.material_override = notScanningMaterial
-			l5.material_override = notScanningMaterial
-			l6.material_override = notScanningMaterial
-			l7.material_override = notScanningMaterial
-			l8.material_override = notScanningMaterial
-			l9.material_override = notScanningMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+			l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
+			l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
+			l9.transparency = lerp(l9.transparency, 1.0, delta * 3)
 		1:
 			# First layer begins
-			l1.material_override = scanningWebMaterial
+			l1.transparency = 0
 		2:
 			# 2nd Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = 0
 		3:
 			# 3rd Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = 0
 		4:
 			# 4th Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
-			l4.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = 0
 		5:
 			# 5th Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
-			l4.material_override = scanningWebMaterial
-			l5.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+			l5.transparency = 0
 		6:
 			# 6th Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
-			l4.material_override = scanningWebMaterial
-			l5.material_override = scanningWebMaterial
-			l6.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+			l6.transparency = 0
 		7:
 			# 7th Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
-			l4.material_override = scanningWebMaterial
-			l5.material_override = scanningWebMaterial
-			l6.material_override = scanningWebMaterial
-			l7.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+			l7.transparency = 0
 		8:
 			# 8th Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
-			l4.material_override = scanningWebMaterial
-			l5.material_override = scanningWebMaterial
-			l6.material_override = scanningWebMaterial
-			l7.material_override = scanningWebMaterial
-			l8.material_override = scanningWebMaterial
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+			l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
+			l8.transparency = 0
 		9:
 			# 9th Layer
-			l1.material_override = scanningWebMaterial
-			l2.material_override = scanningWebMaterial
-			l3.material_override = scanningWebMaterial
-			l4.material_override = scanningWebMaterial
-			l5.material_override = scanningWebMaterial
-			l6.material_override = scanningWebMaterial
-			l7.material_override = scanningWebMaterial
-			l8.material_override = scanningWebMaterial
-			l9.material_override = scanningWebMaterial
-	
+			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+			l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
+			l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
+			l9.transparency = 0
 	
 	
 	# Handle Camera Buttons
@@ -293,7 +292,6 @@ func _process(delta: float) -> void:
 		buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
 	
 	
-	
 	# Handling Player Camera
 	cam.rotation.x = lerp_angle(cam.rotation.x, player.rotation.x, 0.2)
 	cam.rotation.y = lerp_angle(cam.rotation.y, player.rotation.y, 0.2)
@@ -305,8 +303,12 @@ func _process(delta: float) -> void:
 		#print("^ = player rotation")
 		#print("below is cam rotation")
 		#print(cam.rotation.y)
-		print("Cam location = %d" % camLocation)
-		pulseCount = 1
+		#print("Cam location = %d" % camLocation)
+		if pulseCount >= 9:
+			pulseCount = 0
+		elif pulseCount < 9:
+			pulseCount += 1
+		print(pulseCount)
 		
 	
 	
@@ -331,6 +333,7 @@ func _process(delta: float) -> void:
 				
 				flashSound.play(0.38) # Number is here to make sure flash sound isnt delayed
 				pulse_Timer.start()
+				pulse_Count.start()
 				checkMonster()
 		elif inUserInterface == true && called_To_Change <= 0:
 			called_To_Change = called_To_Change + 1
@@ -580,5 +583,10 @@ func _on_pulse_timer_timeout() -> void:
 
 
 func _on_pulse_count_timer_timeout() -> void:
-	pulseCount += 1
+	if pulseCount < 9:
+		pulseCount += 1
+	elif pulseCount >= 9:
+		pulseCount = 0
+		pulse_Count.stop()
 	print(pulseCount)
+	

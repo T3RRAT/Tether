@@ -240,6 +240,33 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_itgiy")
 
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_rvt02"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_vnlfp"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_c7dt6"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_n3l5v"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_qaesm"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_md2fn"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_6dsmq"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_7latr"]
+emission_enabled = true
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_aotrj"]
+emission_enabled = true
+
 [node name="Game" type="Node3D" unique_id=314259388]
 script = ExtResource("1_ebmjs")
 
@@ -252,6 +279,7 @@ wait_time = 0.3
 [node name="Pulse Timer" type="Timer" parent="Player Timers" unique_id=2049504237]
 
 [node name="Pulse Count Timer" type="Timer" parent="Player Timers" unique_id=30837792]
+wait_time = 0.1
 
 [node name="Player Lerp Position" type="MeshInstance3D" parent="." unique_id=1867483037]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
@@ -469,30 +497,39 @@ mesh = SubResource("ArrayMesh_81klo")
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 
 [node name="Layer1" type="MeshInstance3D" parent="Cosmic Web" unique_id=887636457]
+material_override = SubResource("ORMMaterial3D_rvt02")
 mesh = ExtResource("10_85qyi")
 
 [node name="Layer2" type="MeshInstance3D" parent="Cosmic Web" unique_id=352408061]
+material_override = SubResource("ORMMaterial3D_vnlfp")
 mesh = ExtResource("11_iivbl")
 
 [node name="Layer3" type="MeshInstance3D" parent="Cosmic Web" unique_id=1013268712]
+material_override = SubResource("ORMMaterial3D_c7dt6")
 mesh = ExtResource("12_7nbq1")
 
 [node name="Layer4" type="MeshInstance3D" parent="Cosmic Web" unique_id=955761307]
+material_override = SubResource("ORMMaterial3D_n3l5v")
 mesh = ExtResource("13_exi56")
 
 [node name="Layer5" type="MeshInstance3D" parent="Cosmic Web" unique_id=971269771]
+material_override = SubResource("ORMMaterial3D_qaesm")
 mesh = ExtResource("14_7t8sx")
 
 [node name="Layer6" type="MeshInstance3D" parent="Cosmic Web" unique_id=636233833]
+material_override = SubResource("ORMMaterial3D_md2fn")
 mesh = ExtResource("15_mg4q0")
 
 [node name="Layer7" type="MeshInstance3D" parent="Cosmic Web" unique_id=1519624591]
+material_override = SubResource("ORMMaterial3D_6dsmq")
 mesh = ExtResource("16_vm72l")
 
 [node name="Layer8" type="MeshInstance3D" parent="Cosmic Web" unique_id=923950118]
+material_override = SubResource("ORMMaterial3D_7latr")
 mesh = ExtResource("17_22asu")
 
 [node name="Layer9" type="MeshInstance3D" parent="Cosmic Web" unique_id=75341020]
+material_override = SubResource("ORMMaterial3D_aotrj")
 mesh = ExtResource("18_fkdbe")
 
 [node name="SubViewport" type="SubViewport" parent="Cosmic Web" unique_id=857112082]

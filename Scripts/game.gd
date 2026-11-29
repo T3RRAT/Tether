@@ -143,6 +143,17 @@ func _ready() -> void:
 	notScanningMaterial.emission_enabled = true
 	
 	
+	l1.transparency = 1
+	l2.transparency = 1
+	l3.transparency = 1
+	l4.transparency = 1
+	l5.transparency = 1
+	l6.transparency = 1
+	l7.transparency = 1
+	l8.transparency = 1
+	l9.transparency = 1
+	
+	
 	
 	pass # Replace with function body.
 

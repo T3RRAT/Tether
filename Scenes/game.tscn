@@ -242,30 +242,39 @@ shadow_mesh = SubResource("ArrayMesh_itgiy")
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_rvt02"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_vnlfp"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_c7dt6"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_n3l5v"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_qaesm"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_md2fn"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_6dsmq"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_7latr"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_aotrj"]
 emission_enabled = true
+emission = Color(1, 1, 1, 1)
 
 [node name="Game" type="Node3D" unique_id=314259388]
 script = ExtResource("1_ebmjs")

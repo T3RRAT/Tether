@@ -432,13 +432,13 @@ func _process(delta: float) -> void:
 	
 	# Computer Tab Switching Using Number Keys
 	if Input.is_action_just_pressed("One"):
-		computer.call("callChangeShipPosition", 1)
+		computer.call("callNumberChange", 1)
 	
 	if Input.is_action_just_pressed("Two"):
-		computer.call("callChangeShipPosition", 2)
+		computer.call("callNumberChange", 2)
 	
 	if Input.is_action_just_pressed("Three"):
-		computer.call("callChangeShipPosition", 3)
+		computer.call("callNumberChange", 3)
 	
 	pass
 

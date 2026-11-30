@@ -133,14 +133,13 @@ func confirmRepositionMinigame():
 
 func changeShipPosition(location):
 	# Changes Ship Icon Position, not true pos
-	
-	if tabs.current_tab == 1:
-		if location == 1:
-			shipLerpPos = pos1
-		elif location == 2:
-			shipLerpPos = pos2
-		elif location == 3:
-			shipLerpPos = pos3
+
+	if location == 1:
+		shipLerpPos.position = pos1
+	elif location == 2:
+		shipLerpPos.position = pos2
+	elif location == 3:
+		shipLerpPos.position = pos3
 	
 	print("changed!")
 	pass

@@ -16,8 +16,8 @@ var last_event_time: float = -1.0
 @onready var crtFilter = $"Control/CRT Filter"
 
 @onready var tabs = $SubViewport/TabContainer
-@onready var shipTab = $SubViewport/Control/TabContainer/Ship
-@onready var click_Captcha = $"SubViewport/Control/TabContainer/Ship/Minigames/Click Captcha"
+@onready var shipTab = $SubViewport/TabContainer/Ship
+@onready var click_Captcha = $"SubViewport/TabContainer/Ship/Minigames/Click Captcha"
 @onready var game = $"../.."
 @onready var comp_Glow = $"Computer Glow"
 @onready var redirectPower = 's'
@@ -173,13 +173,16 @@ func changeComputerTab(direction):
 
 
 # Functions that call functions in shipTab
-func callChangeShipPosition(location):
-	shipTab.call("changeShipPosition", location)
+func callNumberChange(number):
+	if tabs.currentTab == 0:
+		pass
+	elif tabs.currentTab == 1:
+		shipTab.call("changeShipPosition", number)
+	elif tabs.currentTab == 2:
+		pass
 
 func callChangeTrueShipPosition():
 	shipTab.call("confirmRepositionMinigame")
-
-
 
 # Functions that inner scenes call
 func click_Captcha_Finished():

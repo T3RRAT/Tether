@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d3l85sost4ouf" path="res://Assets/Jame Gam Yay but png.png" id="3_myaep"]
 [ext_resource type="FontFile" uid="uid://dxy3j6qv3juoa" path="res://Assets/monogram.ttf" id="3_piu5q"]
 [ext_resource type="Script" uid="uid://dhvdrssnwfs2a" path="res://Scripts/minesweeper.gd" id="4_8u73g"]
-[ext_resource type="FontFile" uid="uid://dpkc5p4heusbr" path="res://Assets/augiepixel.ttf" id="4_m7p0i"]
+[ext_resource type="FontFile" uid="uid://dpkc5p4heusbr" path="res://Assets/Unused/augiepixel.ttf" id="4_m7p0i"]
 [ext_resource type="Texture2D" uid="uid://chopwcmyvuo11" path="res://Assets/Loading circle plain.png" id="5_piu5q"]
 [ext_resource type="PackedScene" uid="uid://c58gjyc8rg4fi" path="res://Scenes/click_captcha.tscn" id="6_iofu4"]
 

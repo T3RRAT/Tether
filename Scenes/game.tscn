@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://uigs3q6cxjtu" path="res://Scenes/computer.tscn" id="4_wowpa"]
 [ext_resource type="PackedScene" uid="uid://c6xdf2q1e7la5" path="res://Scenes/monster.tscn" id="5_wowpa"]
 [ext_resource type="AudioStream" uid="uid://dmtpgoksgrl0k" path="res://Assets/Landing.wav" id="6_i6g32"]
+[ext_resource type="ArrayMesh" uid="uid://c13qinhrf4f0o" path="res://Assets/Tether Ship wip14.obj" id="6_iivbl"]
 [ext_resource type="PackedScene" uid="uid://dl8ce566j56om" path="res://Scenes/computer_tether_cam.tscn" id="8_v158k"]
 [ext_resource type="ArrayMesh" uid="uid://bslnbi1tb3ahv" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 1.obj" id="10_85qyi"]
 [ext_resource type="ArrayMesh" uid="uid://chom1hkst0yui" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 2.obj" id="11_iivbl"]
@@ -402,6 +403,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
 current = true
 
 [node name="Tether Ship wip9" parent="Ship" unique_id=1559811814 instance=ExtResource("4_1l0tm")]
+visible = false
 
 [node name="Purple Light2" type="OmniLight3D" parent="Ship" unique_id=655640410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7011389, 8.006902)
@@ -429,7 +431,11 @@ mesh = SubResource("PrismMesh_g4v7s")
 
 [node name="Door" type="MeshInstance3D" parent="Ship" unique_id=147052770]
 transform = Transform3D(130, 0, 0, 0, 130, -5.6824806e-06, 0, 5.6824806e-06, 130, 0, 0.4, 2.6)
+visible = false
 mesh = SubResource("ArrayMesh_h4fw4")
+
+[node name="Tether Ship wip 14" type="MeshInstance3D" parent="Ship" unique_id=1397410382]
+mesh = ExtResource("6_iivbl")
 
 [node name="Computer Items" type="Node3D" parent="." unique_id=1150376009]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
@@ -494,7 +500,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -50)
 mesh = SubResource("BoxMesh_5s0fj")
 
 [node name="Computer Tether Cam" parent="." unique_id=2107467460 instance=ExtResource("8_v158k")]
-transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, 1.6138719, 0.43520796, 0.66975665)
+transform = Transform3D(-0.37058797, -0.0747751, -0.58317935, -0.03912964, 0.69096476, -0.06372993, 0.5866502, -0.0011480917, -0.3726464, 1.6138719, 0.37774342, 0.78111815)
 
 [node name="Cosmic Web Full" type="MeshInstance3D" parent="." unique_id=696241645]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)

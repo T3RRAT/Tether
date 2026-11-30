@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b6rlrt2hdhi0x"
-path="res://.godot/imported/Minecraft-Ten-ed29a1bbe6a620b83378.otf-ccdfe5849fa8b0fedb80a0d6887ea88b.fontdata"
+uid="uid://bp45rshf0bvdv"
+path="res://.godot/imported/Minecraft-Five-48bb31479b149c60fce1.otf-9dc35ec86424dedfd14ee0dfb41c0a58.fontdata"
 
 [deps]
 
-source_file="res://Assets/Minecraft-Ten-ed29a1bbe6a620b83378.otf"
-dest_files=["res://.godot/imported/Minecraft-Ten-ed29a1bbe6a620b83378.otf-ccdfe5849fa8b0fedb80a0d6887ea88b.fontdata"]
+source_file="res://Assets/Unused/Minecraft-Five-48bb31479b149c60fce1.otf"
+dest_files=["res://.godot/imported/Minecraft-Five-48bb31479b149c60fce1.otf-9dc35ec86424dedfd14ee0dfb41c0a58.fontdata"]
 
 [params]
 

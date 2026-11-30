@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dpkc5p4heusbr"
-path="res://.godot/imported/augiepixel.ttf-162a524e42a07a965b700a77162f1912.fontdata"
+uid="uid://dlmf41pjvffcp"
+path="res://.godot/imported/Minecraft-Five-Bold-4ded82e93c412b44214c.otf-02a5389a7d28ea490eb50a315860e238.fontdata"
 
 [deps]
 
-source_file="res://Assets/augiepixel.ttf"
-dest_files=["res://.godot/imported/augiepixel.ttf-162a524e42a07a965b700a77162f1912.fontdata"]
+source_file="res://Assets/Unused/Minecraft-Five-Bold-4ded82e93c412b44214c.otf"
+dest_files=["res://.godot/imported/Minecraft-Five-Bold-4ded82e93c412b44214c.otf-02a5389a7d28ea490eb50a315860e238.fontdata"]
 
 [params]
 

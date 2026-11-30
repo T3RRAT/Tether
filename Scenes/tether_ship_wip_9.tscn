@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ccpul2arf6dn3"]
 
-[ext_resource type="PackedScene" uid="uid://dhonij8qnx4re" path="res://Assets/Tether Ship wip9.fbx" id="1_m6326"]
+[ext_resource type="PackedScene" uid="uid://dhonij8qnx4re" path="res://Assets/Unused/Tether Ship wip9.fbx" id="1_m6326"]
 
 [node name="Tether Ship wip9" unique_id=1559811814 instance=ExtResource("1_m6326")]
 

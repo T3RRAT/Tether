@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bykhvleksvb7q"
-path="res://.godot/imported/Tether Ship wip3.glb-14f9cd219cd958a233c092c7612f8217.scn"
+uid="uid://dhonij8qnx4re"
+path="res://.godot/imported/Tether Ship wip9.fbx-e592d37a1f8a4c5ba2e708c7c4cded65.scn"
 
 [deps]
 
-source_file="res://Assets/Tether Ship wip3.glb"
-dest_files=["res://.godot/imported/Tether Ship wip3.glb-14f9cd219cd958a233c092c7612f8217.scn"]
+source_file="res://Assets/Unused/Tether Ship wip9.fbx"
+dest_files=["res://.godot/imported/Tether Ship wip9.fbx-e592d37a1f8a4c5ba2e708c7c4cded65.scn"]
 
 [params]
 
@@ -32,7 +32,7 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=false
+animation/trimming=true
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
@@ -40,6 +40,7 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=2
-gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2

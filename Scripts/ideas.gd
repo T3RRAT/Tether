@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 
 # Things to do
 # Mites functionality (constantly draining tether power till 0. make tether abd mites model first)
-# Computer Power Functionality (Overlay of tether power)
+# Computer Power Functionality (Overlay of tether power) (its been an hour i cant anymore)
 # Tab3 (communications panel, closing door, ship status, radar, its basically will be the repair panel from fnaf 3)
 # Door functionality (FINISHED) (not anymore i broke it)
 # Start Screen (All buttons, lighting, transition between scenes) (settings)
@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 # Computer Polish (bgs, sounds, highlights, assets)
 # Sound Effects (background sfx, pulse, monster attacks, radar)
 # Lighting (inside ship, flickering, screens)
-# Reworked Flash System (done but could be better. improve later)
+# Reworked Flash System (csg testing place)
 # Fix the number keys on ship tab (Fixed!)
 #
 # 

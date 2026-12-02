@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 # Sound Effects (background sfx, pulse, monster attacks, radar)
 # Lighting (inside ship, flickering, screens)
 # Reworked Flash System (csg testing place)
-# Fix the number keys on ship tab (Fixed!)
+# 
 #
 # 
 # Stand Up and walking section (maybe just a click and move section)

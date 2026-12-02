@@ -6,6 +6,8 @@ extends Node3D
 @onready var CRT_Filter = $"2D Overlay/CanvasLayer/CRT Filter Adjusred"
 @onready var cursor = $"2D Overlay/Cursor Sprite"
 
+@onready var settings_Control = $"2D Overlay/2D Elements/Settings/Settings Panel"
+
 @onready var spotlight_For_Ship = $"Camera Pivot Point/Camera/SpotLight3D"
 @onready var light_Pointer = $"Background Meshes/Ship/Light Pointer"
 
@@ -13,6 +15,9 @@ extends Node3D
 @onready var flashing_Light_Timer = $"Background Meshes/Ship/Flashing Timer"
 
 @onready var ship = $"Background Meshes/Ship"
+
+@onready var master_vol_slider = $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume"
+@onready var master_vol_text = $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume/MV Text"
 
 var center_Vision = Vector2(0,0)
 var target_Vision = Vector2(0,0)
@@ -47,6 +52,10 @@ func _ready() -> void:
 	ship_Init_Position = ship.position
 	ship_Lerp_Position = ship.position
 	
+	settings_Control.position = - settings_Control.size / 2
+	
+	settings_Control.visible = false
+	
 	pass # Replace with function body.
 
 
@@ -70,6 +79,24 @@ func _process(delta: float) -> void:
 	ship.position = lerp(ship.position, ship_Lerp_Position, delta * 0.1)
 	
 	
+	
+	
+	#if master_vol_text.start_action(TextEdit.ACTION_TYPING):
+	
+	#print(int(master_vol_text))
+	
+	# Text to Slider and Slider to text
+	
+	
+	#if master_vol_text.text_changed && typeof(master_vol_text) == TYPE_INT:
+		#print("guys, i thin the text changed")
+		
+	
+	
+	if master_vol_text.ACTION_TYPING:
+		master_vol_slider.value = int(master_vol_text.text)
+	elif master_vol_text.ACTION_NONE:
+		master_vol_text = str(master_vol_slider.value)
 	
 	
 	
@@ -122,3 +149,15 @@ func _on_ship_lerp_pos_change_timeout() -> void:
 	ship_Lerp_Position = Vector3(sLP_x, sLP_y, sLP_z)
 	print(ship_Lerp_Position)
 	pass # Replace with function body.
+
+
+func _on_settings_pressed() -> void:
+	
+	settings_Control.visible = true
+	
+
+
+func _on_close_settings_button_pressed() -> void:
+	
+	settings_Control.visible = false
+	

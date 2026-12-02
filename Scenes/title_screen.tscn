@@ -224,24 +224,20 @@ tooltip_text = "This Slider changes the Master Volume. You can additionally manu
 rounded = true
 tick_count = 7
 
-[node name="MV Text" type="TextEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume" unique_id=1788699944]
+[node name="MV Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume" unique_id=1453329228]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = -45.79
+offset_left = -55.0
 offset_top = -20.0
-offset_right = -5.790001
+offset_right = -7.0
 offset_bottom = 20.0
 grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_fonts/font = ExtResource("5_6vd4x")
-placeholder_text = "EMPTY"
-scroll_smooth = true
-caret_type = 1
-caret_blink = true
-caret_multiple = false
-use_custom_word_separators = true
+placeholder_text = "Empty"
+alignment = 1
+clear_button_enabled = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
 

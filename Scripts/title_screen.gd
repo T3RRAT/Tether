@@ -38,6 +38,8 @@ var flash_Ship_Power = null
 var ship_Lerp_Position = null
 var ship_Init_Position = null
 
+var editingText = false
+
 # 0 = new player, 1 = played first night, 2 = last night, 3 = completion,
 var titleScreenVersion = 0
 
@@ -93,10 +95,16 @@ func _process(delta: float) -> void:
 		
 	
 	
-	if master_vol_text.ACTION_TYPING:
-		master_vol_slider.value = int(master_vol_text.text)
-	elif master_vol_text.ACTION_NONE:
-		master_vol_text = str(master_vol_slider.value)
+	#if master_vol_text.is_editing() == true:
+		#print("hehehe ha")
+	
+	
+	if master_vol_text.is == true:
+		#master_vol_slider.value = int(master_vol_text.text)
+		pass
+	else:
+		master_vol_text = master_vol_slider.value
+		print("slider should work")
 	
 	
 	

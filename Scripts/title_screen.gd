@@ -16,14 +16,16 @@ extends Node3D
 
 @onready var ship = $"Background Meshes/Ship"
 
-@onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider"
-@onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider/Master Text"
+@onready var audio_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control"
 
-@onready var music_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider"
-@onready var music_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider/Music Text"
+@onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider"
+@onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider/Master Text"
 
-@onready var sfx_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider"
-@onready var sfx_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider/SFX Text"
+@onready var music_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider"
+@onready var music_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider/Music Text"
+
+@onready var sfx_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider"
+@onready var sfx_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider/SFX Text"
 
 var center_Vision = Vector2(0,0)
 var target_Vision = Vector2(0,0)
@@ -146,7 +148,6 @@ func _process(delta: float) -> void:
 		sfx_vol_slider.value = float(sfx_vol_text.text)
 	else:
 		sfx_vol_text.text = str(sfx_vol_slider.value)
-		pass
 	
 	
 	
@@ -225,4 +226,10 @@ func _on_settings_pressed() -> void:
 func _on_close_settings_button_pressed() -> void:
 	
 	settings_Control.visible = false
+	
+
+
+func _on_audio_settings_pressed() -> void:
+	
+	audio_control.visible = true
 	

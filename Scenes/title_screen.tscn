@@ -220,17 +220,87 @@ scale = Vector2(0.7, 0.7)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
-[node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=230441626]
+[node name="Gameplay Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=756511050]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -187.5
+offset_right = 100.0
+offset_bottom = -112.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Gameplay"
+
+[node name="Audio Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=766799340]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.00006
+offset_top = -37.50006
+offset_right = 99.99994
+offset_bottom = 37.49997
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Audio"
+
+[node name="Misc Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=35967886]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 112.5
+offset_right = 100.0
+offset_bottom = 187.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Misc"
+
+[node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 741.4286
+offset_top = 4.5776367e-05
+offset_right = 0.00012207031
+offset_bottom = 6.1035156e-05
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=230441626]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.0
-offset_top = -245.0
+offset_left = -338.00006
+offset_top = -245.00003
 offset_right = -138.0
-offset_bottom = -229.0
+offset_bottom = -229.00003
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -241,7 +311,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Master Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider" unique_id=1453329228]
+[node name="Master Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider" unique_id=1453329228]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -257,7 +327,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Master Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider" unique_id=610939878]
+[node name="Master Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider" unique_id=610939878]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -274,14 +344,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Music Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=1927185047]
+[node name="Music Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=1927185047]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00006
+offset_left = -338.00012
 offset_top = -8.0000305
 offset_right = -138.0
 offset_bottom = 7.9999695
@@ -295,7 +365,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Music Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider" unique_id=130246438]
+[node name="Music Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider" unique_id=130246438]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -311,7 +381,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Music Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider" unique_id=1748746167]
+[node name="Music Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider" unique_id=1748746167]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -328,17 +398,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="SFX Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=118265729]
+[node name="SFX Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=118265729]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.0
-offset_top = 229.0
+offset_left = -338.00006
+offset_top = 228.99988
 offset_right = -138.0
-offset_bottom = 245.0
+offset_bottom = 244.99988
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -349,7 +419,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider" unique_id=1648306359]
+[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider" unique_id=1648306359]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -365,7 +435,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider" unique_id=226031848]
+[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider" unique_id=226031848]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -474,6 +544,7 @@ bus = &"Music"
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Settings" to="." method="_on_audio_settings_pressed"]
 [connection signal="timeout" from="Test timer" to="." method="_on_test_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Flashing Timer" to="." method="_on_flashing_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Ship Lerp Pos Change" to="." method="_on_ship_lerp_pos_change_timeout"]

@@ -397,6 +397,7 @@ light_color = Color(0.902198, 0.8014088, 0.52845573, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6191205, -1.637995)
 visible = false
 stream = ExtResource("2_qxrlw")
+bus = &"SFX"
 
 [node name="AudioListener3D" type="AudioListener3D" parent="Ship" unique_id=1179562327]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)

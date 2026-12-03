@@ -6,7 +6,7 @@ extends Node3D
 @onready var CRT_Filter = $"2D Overlay/CanvasLayer/CRT Filter Adjusred"
 @onready var cursor = $"2D Overlay/Cursor Sprite"
 
-@onready var settings_Control = $"2D Overlay/2D Elements/Settings/Settings Panel"
+@onready var settings_Control = $"2D Overlay/CanvasLayer/Settings Panel"
 
 @onready var spotlight_For_Ship = $"Camera Pivot Point/Camera/SpotLight3D"
 @onready var light_Pointer = $"Background Meshes/Ship/Light Pointer"
@@ -16,8 +16,14 @@ extends Node3D
 
 @onready var ship = $"Background Meshes/Ship"
 
-@onready var master_vol_slider = $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume"
-@onready var master_vol_text := $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume/Master Volume Text"
+@onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider"
+@onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider/Master Text"
+
+@onready var music_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider"
+@onready var music_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider/Music Text"
+
+@onready var sfx_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider"
+@onready var sfx_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider/SFX Text"
 
 var center_Vision = Vector2(0,0)
 var target_Vision = Vector2(0,0)
@@ -39,6 +45,9 @@ var ship_Lerp_Position = null
 var ship_Init_Position = null
 
 var editingText = false
+var masLevel : float
+var musLevel : float
+var sfxLevel : float
 
 # 0 = new player, 1 = played first night, 2 = last night, 3 = completion,
 var titleScreenVersion = 0
@@ -52,6 +61,9 @@ var masterBus
 var musicBus
 var sfxBus
 
+var masBusIndex = AudioServer.get_bus_index("Master")
+var musBusIndex = AudioServer.get_bus_index("Music")
+var sfxBusIndex = AudioServer.get_bus_index("SFX")
 
 
 
@@ -69,7 +81,7 @@ func _ready() -> void:
 	ship_Init_Position = ship.position
 	ship_Lerp_Position = ship.position
 	
-	settings_Control.position = - settings_Control.size / 2
+	#settings_Control.position = - settings_Control.size / 2
 	
 	settings_Control.visible = false
 	
@@ -124,9 +136,28 @@ func _process(delta: float) -> void:
 		master_vol_slider.value = float(master_vol_text.text)
 	else:
 		master_vol_text.text = str(master_vol_slider.value)
-		#String()
 	
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) * master_vol_slider.value)
+	if music_vol_text.is_editing() == true:
+		music_vol_slider.value = float(music_vol_text.text)
+	else:
+		music_vol_text.text = str(music_vol_slider.value)
+	
+	if sfx_vol_text.is_editing() == true:
+		sfx_vol_slider.value = float(sfx_vol_text.text)
+	else:
+		sfx_vol_text.text = str(sfx_vol_slider.value)
+		pass
+	
+	
+	
+	AudioServer.set_bus_volume_linear(masBusIndex, float(master_vol_text.text) / 100.0)
+	AudioServer.set_bus_volume_linear(musBusIndex, float(music_vol_text.text) / 100.0)
+	AudioServer.set_bus_volume_linear(sfxBusIndex, float(sfx_vol_text.text) / 100.0)
+	
+	
+	# i dont even know if this works
+	#AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) * master_vol_slider.value)
+	
 	
 	
 	
@@ -144,7 +175,7 @@ func _on_button_pressed() -> void:
 
 func _on_test_timer_timeout() -> void:
 	#print(get_viewport().get_mouse_position())
-	print(Elements_Control_Position)
+	#print(Elements_Control_Position)
 	pass # Replace with function body.
 
 
@@ -167,7 +198,7 @@ func _on_flashing_timer_timeout() -> void:
 		var lightTime = randi_range(3, 9)
 		flash_Light_On = true
 		flashing_Light_Timer.start(lightTime)
-	print("timer working")
+	#print("timer working")
 	pass # Replace with function body.
 
 
@@ -178,6 +209,11 @@ func _on_ship_lerp_pos_change_timeout() -> void:
 	ship_Lerp_Position = Vector3(sLP_x, sLP_y, sLP_z)
 	print(ship_Lerp_Position)
 	pass # Replace with function body.
+
+
+func changeAudioLevels(index, level):
+	AudioServer.set_bus_volume_linear(index, level)
+	pass
 
 
 func _on_settings_pressed() -> void:

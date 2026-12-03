@@ -17,15 +17,6 @@ background_energy_multiplier = 0.0
 fog_height_density = 0.5
 volumetric_fog_density = 0.47
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
-bg_color = Color(0.099985994, 0.09998601, 0.099985965, 0.5019608)
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
-corner_detail = 20
-shadow_offset = Vector2(20, 20)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("5_12m1t")
 shader_parameter/overlay = false
@@ -49,6 +40,15 @@ shader_parameter/warp_amount = 3.0000001425
 shader_parameter/clip_warp = true
 shader_parameter/vignette_intensity = 0.0
 shader_parameter/vignette_opacity = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.099985994, 0.09998601, 0.099985965, 0.5019608)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 20
+shadow_offset = Vector2(20, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbx3t"]
 resource_name = "Base"
@@ -174,16 +174,31 @@ theme_override_fonts/font = ExtResource("5_6vd4x")
 theme_override_font_sizes/font_size = 64
 text = "Settings"
 
-[node name="Settings Panel" type="Control" parent="2D Overlay/2D Elements/Settings" unique_id=1799291107]
+[node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
+
+[node name="CRT Filter Adjusred" type="ColorRect" parent="2D Overlay/CanvasLayer" unique_id=2043746991]
+z_index = -13
+material = SubResource("ShaderMaterial_g4v7s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Settings Panel" type="Control" parent="2D Overlay/CanvasLayer" unique_id=1799291107]
 top_level = true
-layout_mode = 1
+z_index = 4
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Close Settings Button" type="Button" parent="2D Overlay/2D Elements/Settings/Settings Panel" unique_id=595191839]
+[node name="Close Settings Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel" unique_id=595191839]
 modulate = Color(1, 1, 1, 0)
 z_index = -2
 layout_mode = 1
@@ -194,7 +209,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Panel" type="Panel" parent="2D Overlay/2D Elements/Settings/Settings Panel" unique_id=1372842016]
+[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel" unique_id=1372842016]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -205,7 +220,7 @@ scale = Vector2(0.7, 0.7)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
-[node name="Master Volume" type="HSlider" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel" unique_id=230441626]
+[node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=230441626]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -221,11 +236,12 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
 rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Master Volume Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume" unique_id=1453329228]
+[node name="Master Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider" unique_id=1453329228]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -236,12 +252,83 @@ offset_right = -5.0
 offset_bottom = 20.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "1"
+text = "50"
 placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Master Volume2" type="HSlider" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel" unique_id=118265729]
+[node name="Master Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Master Slider" unique_id=610939878]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Music Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=1927185047]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -338.00006
+offset_top = -8.0000305
+offset_right = -138.0
+offset_bottom = 7.9999695
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Music Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider" unique_id=130246438]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Music Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Music Slider" unique_id=1748746167]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "Music Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="SFX Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=118265729]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -257,11 +344,12 @@ grow_vertical = 2
 scale = Vector2(2, 2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
 rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Master Volume Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume2" unique_id=1648306359]
+[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider" unique_id=1648306359]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -272,60 +360,27 @@ offset_right = -5.0
 offset_bottom = 20.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "1"
+text = "50"
 placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Master Volume3" type="HSlider" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel" unique_id=1927185047]
+[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/SFX Slider" unique_id=226031848]
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -338.0
-offset_top = -8.0
-offset_right = -138.0
-offset_bottom = 8.0
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="Master Volume Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume3" unique_id=130246438]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "1"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
-
-[node name="CRT Filter Adjusred" type="ColorRect" parent="2D Overlay/CanvasLayer" unique_id=2043746991]
-visible = false
-material = SubResource("ShaderMaterial_g4v7s")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -2.0
-offset_bottom = -2.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
 grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "SFX Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
 
 [node name="Cursor Sprite" type="Sprite2D" parent="2D Overlay" unique_id=1390664707]
 scale = Vector2(0.3, 0.3)
@@ -418,7 +473,7 @@ bus = &"Music"
 
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="2D Overlay/2D Elements/Settings/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
 [connection signal="timeout" from="Test timer" to="." method="_on_test_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Flashing Timer" to="." method="_on_flashing_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Ship Lerp Pos Change" to="." method="_on_ship_lerp_pos_change_timeout"]

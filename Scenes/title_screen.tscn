@@ -222,23 +222,96 @@ scale = Vector2(2, 2)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
 rounded = true
-tick_count = 7
+tick_count = 5
+ticks_on_borders = true
 
-[node name="MV Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume" unique_id=1453329228]
+[node name="Master Volume Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume" unique_id=1453329228]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = -55.0
+offset_left = -45.0
 offset_top = -20.0
-offset_right = -7.0
+offset_right = -5.0
 offset_bottom = 20.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_6vd4x")
 text = "1"
 placeholder_text = "Empty"
 alignment = 1
-clear_button_enabled = true
+virtual_keyboard_enabled = false
+
+[node name="Master Volume2" type="HSlider" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel" unique_id=118265729]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -338.0
+offset_top = 229.0
+offset_right = -138.0
+offset_bottom = 245.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Master Volume Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume2" unique_id=1648306359]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "1"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Master Volume3" type="HSlider" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel" unique_id=1927185047]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -338.0
+offset_top = -8.0
+offset_right = -138.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Master Volume Text" type="LineEdit" parent="2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume3" unique_id=130246438]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "1"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
 

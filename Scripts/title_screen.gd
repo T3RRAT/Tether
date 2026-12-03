@@ -17,7 +17,7 @@ extends Node3D
 @onready var ship = $"Background Meshes/Ship"
 
 @onready var master_vol_slider = $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume"
-@onready var master_vol_text = $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume/MV Text"
+@onready var master_vol_text := $"2D Overlay/2D Elements/Settings/Settings Panel/Panel/Master Volume/Master Volume Text"
 
 var center_Vision = Vector2(0,0)
 var target_Vision = Vector2(0,0)
@@ -43,6 +43,21 @@ var editingText = false
 # 0 = new player, 1 = played first night, 2 = last night, 3 = completion,
 var titleScreenVersion = 0
 
+
+
+
+
+
+var masterBus
+var musicBus
+var sfxBus
+
+
+
+
+
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	center_Vision = Elements_Control_Position
@@ -57,6 +72,12 @@ func _ready() -> void:
 	settings_Control.position = - settings_Control.size / 2
 	
 	settings_Control.visible = false
+	
+	
+	masterBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Master"))
+	musicBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Music"))
+	sfxBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("SFX"))
+	
 	
 	pass # Replace with function body.
 
@@ -100,12 +121,12 @@ func _process(delta: float) -> void:
 	
 	
 	if master_vol_text.is_editing() == true:
-		#master_vol_slider.value = int(master_vol_text.text)
-		pass
+		master_vol_slider.value = float(master_vol_text.text)
 	else:
-		master_vol_text = master_vol_slider.value
-		print("slider should work")
+		master_vol_text.text = str(master_vol_slider.value)
+		#String()
 	
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) * master_vol_slider.value)
 	
 	
 	

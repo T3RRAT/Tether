@@ -99,7 +99,7 @@ func _process(delta: float) -> void:
 		#print("hehehe ha")
 	
 	
-	if master_vol_text.is == true:
+	if master_vol_text.is_editing() == true:
 		#master_vol_slider.value = int(master_vol_text.text)
 		pass
 	else:

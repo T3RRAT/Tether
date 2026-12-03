@@ -235,6 +235,7 @@ offset_right = -7.0
 offset_bottom = 20.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "1"
 placeholder_text = "Empty"
 alignment = 1
 clear_button_enabled = true

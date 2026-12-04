@@ -8,6 +8,7 @@
 [ext_resource type="FontFile" uid="uid://dxy3j6qv3juoa" path="res://Assets/monogram.ttf" id="5_6vd4x"]
 [ext_resource type="Shader" uid="uid://cvltpilpbwy8h" path="res://Scripts/title_screen.gdshader" id="5_12m1t"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="7_n82rj"]
+[ext_resource type="Shader" uid="uid://ccsqya2nbhx2y" path="res://Scripts/blur.gdshader" id="7_sqelc"]
 [ext_resource type="ArrayMesh" uid="uid://c13qinhrf4f0o" path="res://Assets/Tether Ship wip14.obj" id="9_0061g"]
 [ext_resource type="AudioStream" uid="uid://cy7wosbk5qq0t" path="res://Assets/Jean-Michel - Rocket Science.mp3" id="10_8mikk"]
 
@@ -20,7 +21,7 @@ volumetric_fog_density = 0.47
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("5_12m1t")
 shader_parameter/overlay = false
-shader_parameter/resolution = Vector2(1152, 648)
+shader_parameter/resolution = Vector2(1200, 720)
 shader_parameter/brightness = 1.4
 shader_parameter/scanlines_opacity = 0.0
 shader_parameter/scanlines_width = 0.25
@@ -41,6 +42,43 @@ shader_parameter/clip_warp = true
 shader_parameter/vignette_intensity = 0.0
 shader_parameter/vignette_opacity = 0.0
 
+[sub_resource type="Animation" id="Animation_w5sh6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/Blur:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_o1e67"]
+resource_name = "blur"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../CanvasLayer/Blur:material:shader_parameter/lod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ycay6"]
+_data = {
+&"RESET": SubResource("Animation_w5sh6"),
+&"blur": SubResource("Animation_o1e67")
+}
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
 bg_color = Color(0.099985994, 0.09998601, 0.099985965, 0.5019608)
 corner_radius_top_left = 50
@@ -49,6 +87,10 @@ corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 corner_detail = 20
 shadow_offset = Vector2(20, 20)
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+default_font = ExtResource("5_6vd4x")
+default_font_size = 40
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbx3t"]
 resource_name = "Base"
@@ -123,6 +165,10 @@ size = Vector2(20, 3)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("7_sqelc")
+shader_parameter/lod = 0.0
+
 [node name="Title Screen" type="Node3D" unique_id=1861249948]
 script = ExtResource("1_p3fck")
 
@@ -132,6 +178,11 @@ environment = SubResource("Environment_p3fck")
 [node name="2D Overlay" type="Node2D" parent="." unique_id=2021004530]
 top_level = true
 script = ExtResource("2_6vd4x")
+
+[node name="Cursor Sprite Filter" type="Sprite2D" parent="2D Overlay" unique_id=1390664707]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_n82rj")
+centered = false
 
 [node name="Center Point" type="Sprite2D" parent="2D Overlay" unique_id=777072339]
 visible = false
@@ -177,7 +228,7 @@ text = "Settings"
 [node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
 
 [node name="CRT Filter Adjusred" type="ColorRect" parent="2D Overlay/CanvasLayer" unique_id=2043746991]
-z_index = -13
+visible = false
 material = SubResource("ShaderMaterial_g4v7s")
 anchors_preset = 15
 anchor_right = 1.0
@@ -188,7 +239,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="2D Overlay/CanvasLayer" unique_id=892674281]
+libraries/ = SubResource("AnimationLibrary_ycay6")
+
 [node name="Settings Panel" type="Control" parent="2D Overlay/CanvasLayer" unique_id=1799291107]
+visible = false
 top_level = true
 z_index = 4
 layout_mode = 3
@@ -220,74 +275,94 @@ scale = Vector2(0.7, 0.7)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
-[node name="Gameplay Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=756511050]
-z_index = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -187.5
-offset_right = 100.0
-offset_bottom = -112.5
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-theme_override_font_sizes/font_size = 60
-text = "Gameplay"
-
-[node name="Audio Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=766799340]
-z_index = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.00006
-offset_top = -37.50006
-offset_right = 99.99994
-offset_bottom = 37.49997
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-theme_override_font_sizes/font_size = 60
-text = "Audio"
-
-[node name="Misc Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=35967886]
-z_index = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = 112.5
-offset_right = 100.0
-offset_bottom = 187.5
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-theme_override_font_sizes/font_size = 60
-text = "Misc"
-
-[node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
+[node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 741.4286
-offset_top = 4.5776367e-05
-offset_right = 0.00012207031
-offset_bottom = 6.1035156e-05
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Test Items" type="VBoxContainer" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=171933339]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 10
+
+[node name="CheckBox" type="CheckBox" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Test Items" unique_id=2030052695]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 40
+text = "STFUFF"
+
+[node name="CheckBox2" type="CheckBox" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Test Items" unique_id=1986418380]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 40
+text = "STFUFF"
+
+[node name="MenuButton" type="MenuButton" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Test Items" unique_id=1831530175]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 40
+text = "Menu Button Test"
+item_count = 2
+popup/item_0/text = "Item 1"
+popup/item_0/id = 0
+popup/item_1/text = "Item 2"
+popup/item_1/id = 1
+
+[node name="OptionButton" type="OptionButton" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Test Items" unique_id=470451716]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 40
+item_count = 2
+popup/item_0/text = "HUH?"
+popup/item_0/id = 0
+popup/item_1/text = "WHAT"
+popup/item_1/id = 1
+
+[node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1234816700]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_g4v7s")
+text = "Test Button"
+
+[node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -360.0
+offset_bottom = 360.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 1
 
 [node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=230441626]
@@ -452,10 +527,77 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Cursor Sprite" type="Sprite2D" parent="2D Overlay" unique_id=1390664707]
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("7_n82rj")
-offset = Vector2(54, 54)
+[node name="Misc Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=821258297]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=1881770844]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 400.0
+offset_right = 400.0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Gameplay Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control" unique_id=756511050]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -187.5
+offset_right = 100.0
+offset_bottom = -112.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Gameplay"
+
+[node name="Audio Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control" unique_id=766799340]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -37.500015
+offset_right = 100.0
+offset_bottom = 37.500015
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Audio"
+
+[node name="Misc Settings" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control" unique_id=35967886]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 112.5
+offset_right = 100.0
+offset_bottom = 187.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Misc"
 
 [node name="Test timer" type="Timer" parent="." unique_id=450193429]
 
@@ -541,10 +683,37 @@ volume_db = -9.565
 autoplay = true
 bus = &"Music"
 
+[node name="Label3D" type="Label3D" parent="." unique_id=533662865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75434196, 0, 0)
+pixel_size = 0.03
+texture_filter = 0
+text = "Stufff"
+font = ExtResource("5_6vd4x")
+font_size = 40
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=226149668]
+
+[node name="Cursor Sprite Norm" type="Sprite2D" parent="CanvasLayer" unique_id=344621794]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_n82rj")
+centered = false
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1267784605]
+z_index = -1
+material = SubResource("ShaderMaterial_yf5fn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
-[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Settings" to="." method="_on_audio_settings_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Gameplay Settings" to="." method="_on_gameplay_settings_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Audio Settings" to="." method="_on_audio_settings_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Misc Settings" to="." method="_on_misc_settings_pressed"]
 [connection signal="timeout" from="Test timer" to="." method="_on_test_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Flashing Timer" to="." method="_on_flashing_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Ship Lerp Pos Change" to="." method="_on_ship_lerp_pos_change_timeout"]

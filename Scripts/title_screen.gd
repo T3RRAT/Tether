@@ -4,9 +4,8 @@ extends Node3D
 @onready var Elements_Control_Position = $"2D Overlay/Elements Control".position
 @onready var cam2d_Offset = null
 @onready var CRT_Filter = $"2D Overlay/CanvasLayer/CRT Filter Adjusred"
-@onready var cursor = $"2D Overlay/Cursor Sprite"
-
-@onready var settings_Control = $"2D Overlay/CanvasLayer/Settings Panel"
+@onready var cursor_Filter = $"2D Overlay/Cursor Sprite Filter"
+@onready var cursor_Norm = $"CanvasLayer/Cursor Sprite Norm"
 
 @onready var spotlight_For_Ship = $"Camera Pivot Point/Camera/SpotLight3D"
 @onready var light_Pointer = $"Background Meshes/Ship/Light Pointer"
@@ -16,8 +15,16 @@ extends Node3D
 
 @onready var ship = $"Background Meshes/Ship"
 
-@onready var audio_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control"
+@onready var ani_Player = $"2D Overlay/CanvasLayer/AnimationPlayer"
+# Settings Control Items
+@onready var blur_Rect = $CanvasLayer/Blur
+@onready var settings_Control = $"2D Overlay/CanvasLayer/Settings Panel"
 
+@onready var gameplay_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control"
+@onready var audio_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control"
+@onready var misc_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control"
+
+# Audio Items
 @onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider"
 @onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider/Master Text"
 
@@ -51,6 +58,12 @@ var masLevel : float
 var musLevel : float
 var sfxLevel : float
 
+var settingsActive := false
+var settingsUp
+var settingsSelected
+var settingsDown
+
+
 # 0 = new player, 1 = played first night, 2 = last night, 3 = completion,
 var titleScreenVersion = 0
 
@@ -69,7 +82,8 @@ var sfxBusIndex = AudioServer.get_bus_index("SFX")
 
 
 
-
+var clear = Color(1.0, 1.0, 1.0, 0.0)
+var visNotClear = Color(1.0, 1.0, 1.0, 1.0)
 
 
 # Called when the node enters the scene tree for the first time.
@@ -91,6 +105,7 @@ func _ready() -> void:
 	masterBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Master"))
 	musicBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Music"))
 	sfxBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("SFX"))
+	
 	
 	
 	pass # Replace with function body.
@@ -118,20 +133,12 @@ func _process(delta: float) -> void:
 	
 	
 	
-	#if master_vol_text.start_action(TextEdit.ACTION_TYPING):
-	
-	#print(int(master_vol_text))
-	
-	# Text to Slider and Slider to text
-	
-	
-	#if master_vol_text.text_changed && typeof(master_vol_text) == TYPE_INT:
-		#print("guys, i thin the text changed")
-		
-	
-	
-	#if master_vol_text.is_editing() == true:
-		#print("hehehe ha")
+	if settingsActive == true:
+		Overlay.modulate = lerp(Overlay.modulate, clear, delta * 6)
+		cursor_Norm.modulate = lerp(cursor_Norm.modulate, visNotClear, delta * 6)
+	if settingsActive == false:
+		Overlay.modulate = lerp(Overlay.modulate, visNotClear, delta * 6)
+		cursor_Norm.modulate = lerp(cursor_Norm.modulate, clear, delta * 6)
 	
 	
 	if master_vol_text.is_editing() == true:
@@ -212,24 +219,41 @@ func _on_ship_lerp_pos_change_timeout() -> void:
 	pass # Replace with function body.
 
 
-func changeAudioLevels(index, level):
-	AudioServer.set_bus_volume_linear(index, level)
-	pass
-
-
 func _on_settings_pressed() -> void:
 	
+	settingsActive = true
 	settings_Control.visible = true
+	ani_Player.play("blur")
 	
 
 
 func _on_close_settings_button_pressed() -> void:
 	
+	settingsActive = false
 	settings_Control.visible = false
+	ani_Player.play_backwards("blur")
+	
+
+
+func _on_gameplay_settings_pressed() -> void:
+	
+	gameplay_control.visible = true
+	audio_control.visible = false
+	misc_control.visible = false
 	
 
 
 func _on_audio_settings_pressed() -> void:
 	
+	gameplay_control.visible = false
 	audio_control.visible = true
+	misc_control.visible = false
+	
+
+
+func _on_misc_settings_pressed() -> void:
+	
+	gameplay_control.visible = false
+	audio_control.visible = false
+	misc_control.visible = true
 	

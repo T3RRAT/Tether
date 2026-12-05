@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var gradient = $"2D Overlay/Gradient"
+
 var buttonInteract = false
 var inRight = false
 var inLeft = false
@@ -154,12 +156,17 @@ func _ready() -> void:
 	l9.transparency = 1
 	
 	
+	gradient.visible = true
+	gradient.position.y = 1080.0
 	
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	#transition when starting game 
+	gradient.position.y = lerp(gradient.position.y, -512.0, 0.05)
 	
 	# Use later for maybe a final stage bg
 	#cosmic_web.rotation = lerp_angle(cosmic_web.rotation, )
@@ -320,6 +327,9 @@ func _process(delta: float) -> void:
 		elif pulseCount < 9:
 			pulseCount += 1
 		print(pulseCount)
+		
+		
+		gradient.position.y = 1080.0
 		
 	
 	

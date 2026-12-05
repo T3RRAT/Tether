@@ -183,9 +183,13 @@ func _process(delta: float) -> void:
 	collectOverlaySize = Vector2(collection_Power.size.x * (collectionPower / 100), 36)
 	percent_overlay_collect.size = collectOverlaySize
 	
-	# fix this later i just cant rn (i cna rn) (nvm)
-	tetherOverlayPos = Vector2(tether_Power.global_position.x, tether_Power.position.y + (tether_Power.size.y * (tetherPower / 100)))
-	percent_overlay_tether.global_position = tetherOverlayPos
+	# fix this later i just cant rn (i cna rn) (nvm) (reworked!)
+	if tetherPower <= 30:
+		var value = (30 - tetherPower) / 15
+		percent_overlay_tether.modulate = lerp(Color(1.0,0,0,0), Color(1,0,0,0.8 * value), 1)
+	else:
+		percent_overlay_tether.modulate = Color(1,0,0,0)
+		
 	
 	
 	
@@ -197,12 +201,15 @@ func _process(delta: float) -> void:
 	
 	
 	# Power of each individual system
-	systems_Power.text = ("Systems : %d" % round(systemsPower))
-	#collection_Power.text = ("Collect : %d" % round(collectionPower))
+	systems_Power_Textbox.text = ("Systems : %d" % round(systemsPower))
 	collect_Power_Textbox.text = ("Collect : %d" % round(collectionPower))
-	security_Power.text = ("Security: %d" % round(securityPower))
-	communications_Power.text = ("Comms   : %d" % round(communicationsPower))
-	tether_Text.text = str(snapped(tetherPower, 0.1))
+	security_Power_Textbox.text = ("Security: %d" % round(securityPower))
+	comms_Power_Textbox.text = ("Comms   : %d" % round(communicationsPower))
+	if tetherPower < 0:
+		tether_Text.text = str(0.0)
+	else:
+		tether_Text.text = str(snapped(tetherPower, 0.1))
+	
 	
 	# Scales button that is being hovered on. Else will just lerp them to 1,1 scale
 	if true:

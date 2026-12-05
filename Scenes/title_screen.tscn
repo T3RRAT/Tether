@@ -237,6 +237,20 @@ size = Vector2(20, 3)
 shader = ExtResource("7_sqelc")
 shader_parameter/lod = 0.0
 
+[sub_resource type="Gradient" id="Gradient_iivbl"]
+offsets = PackedFloat32Array(0.12650603, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_o1e67"]
+gradient = SubResource("Gradient_iivbl")
+width = 720
+
+[sub_resource type="Gradient" id="Gradient_7nbq1"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ycay6"]
+gradient = SubResource("Gradient_7nbq1")
+
 [node name="Title Screen" type="Node3D" unique_id=1861249948]
 script = ExtResource("1_p3fck")
 
@@ -244,7 +258,6 @@ script = ExtResource("1_p3fck")
 environment = SubResource("Environment_p3fck")
 
 [node name="2D Overlay" type="Node2D" parent="." unique_id=2021004530]
-visible = false
 top_level = true
 script = ExtResource("2_6vd4x")
 
@@ -255,7 +268,6 @@ texture = ExtResource("7_n82rj")
 centered = false
 
 [node name="Center Point" type="Sprite2D" parent="2D Overlay" unique_id=777072339]
-visible = false
 texture = ExtResource("3_55kwv")
 
 [node name="Camera2D" type="Camera2D" parent="2D Overlay/Center Point" unique_id=677103098]
@@ -565,7 +577,6 @@ scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("9_o1e67")
 
 [node name="FoldableContainer" type="FoldableContainer" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1393539700]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -583,7 +594,6 @@ theme_override_font_sizes/font_size = 50
 title = "Item"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=890060940]
-visible = false
 layout_mode = 0
 offset_left = 593.5
 offset_top = 384.49994
@@ -591,14 +601,13 @@ offset_right = 686.5
 offset_bottom = 384.49994
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
-visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -540.0
+offset_left = -742.8571
 offset_top = -360.0
 offset_bottom = 360.0
 grow_horizontal = 0
@@ -970,6 +979,36 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Transition Canvas" type="CanvasLayer" parent="." unique_id=900107445]
+layer = 13
+
+[node name="Transition" type="Node2D" parent="Transition Canvas" unique_id=739143988]
+z_index = 235
+
+[node name="Gradient" type="Sprite2D" parent="Transition Canvas/Transition" unique_id=1575830435]
+z_index = 15
+position = Vector2(640, -512)
+rotation = 1.5707964
+scale = Vector2(1.4, 1280)
+texture = SubResource("GradientTexture1D_o1e67")
+
+[node name="Black" type="Sprite2D" parent="Transition Canvas/Transition/Gradient" unique_id=2038489143]
+position = Vector2(-756.9428, 0)
+scale = Vector2(3.1011157, 1)
+texture = SubResource("GradientTexture1D_ycay6")
+
+[node name="Title to Game Timer" type="Timer" parent="Transition Canvas/Transition" unique_id=432860965]
+wait_time = 1.5
+
+[node name="Control" type="Control" parent="Transition Canvas" unique_id=1393379416]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
@@ -979,3 +1018,4 @@ mouse_filter = 2
 [connection signal="timeout" from="Test timer" to="." method="_on_test_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Flashing Timer" to="." method="_on_flashing_timer_timeout"]
 [connection signal="timeout" from="Background Meshes/Ship/Ship Lerp Pos Change" to="." method="_on_ship_lerp_pos_change_timeout"]
+[connection signal="timeout" from="Transition Canvas/Transition/Title to Game Timer" to="." method="_on_title_to_game_timer_timeout"]

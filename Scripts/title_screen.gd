@@ -1,5 +1,9 @@
 extends Node3D
 
+@onready var gradient = $"Transition Canvas/Transition/Gradient"
+@onready var t_to_g = $"Transition Canvas/Transition/Title to Game Timer"
+@onready var transition_Node = $"Transition Canvas/Transition"
+
 @onready var Overlay = $"2D Overlay"
 @onready var Elements_Control_Position = $"2D Overlay/Elements Control".position
 @onready var cam2d_Offset = null
@@ -85,6 +89,9 @@ var sfxBusIndex = AudioServer.get_bus_index("SFX")
 
 
 
+
+var transition = false
+
 var clear = Color(1.0, 1.0, 1.0, 0.0)
 var visNotClear = Color(1.0, 1.0, 1.0, 1.0)
 
@@ -114,6 +121,8 @@ func _ready() -> void:
 	settings_Control.reparent(c_and_p_canvas)
 	
 	Overlay.visible = true
+	
+	transition_Node.position.y = 0.0
 	
 	pass # Replace with function body.
 
@@ -176,7 +185,8 @@ func _process(delta: float) -> void:
 	#AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music")) * master_vol_slider.value)
 	
 	
-	
+	if transition == true:
+		transition_Node.position.y = lerp(transition_Node.position.y, 1700.0, 0.05)
 	
 	
 	pass
@@ -186,7 +196,8 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	t_to_g.start()
+	transition = true
 	pass # Replace with function body.
 
 
@@ -266,3 +277,8 @@ func _on_misc_settings_pressed() -> void:
 	audio_control.visible = false
 	misc_control.visible = true
 	
+
+
+func _on_title_to_game_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	pass # Replace with function body.

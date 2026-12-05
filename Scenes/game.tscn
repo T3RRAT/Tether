@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bnovfotu1ea5c"]
 
 [ext_resource type="Script" uid="uid://c0ai2ccmfn65p" path="res://Scripts/game.gd" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://kh5yp38gnc0g" path="res://Scripts/2d_overlay.gd" id="2_o5yvi"]
+[ext_resource type="Script" uid="uid://78kfiqyemgwu" path="res://Scripts/2d_overlay_game.gd" id="2_iivbl"]
 [ext_resource type="AudioStream" uid="uid://3j7r724r0f5" path="res://flash-beacon.mp3" id="2_qxrlw"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="3_rku1e"]
 [ext_resource type="PackedScene" uid="uid://ccpul2arf6dn3" path="res://Scenes/tether_ship_wip_9.tscn" id="4_1l0tm"]
@@ -45,6 +45,20 @@ bg_color = Color(0.6, 0.6, 0.6, 0.27058825)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tn5d3"]
 bg_color = Color(0.6, 0.6, 0.6, 0.27058825)
+
+[sub_resource type="Gradient" id="Gradient_iivbl"]
+offsets = PackedFloat32Array(0.12650603, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g4v7s"]
+gradient = SubResource("Gradient_iivbl")
+width = 720
+
+[sub_resource type="Gradient" id="Gradient_7nbq1"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yf5fn"]
+gradient = SubResource("Gradient_7nbq1")
 
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 2
@@ -303,7 +317,7 @@ fov = 70.0
 script = SubResource("GDScript_1l0tm")
 
 [node name="2D Overlay" type="Node2D" parent="." unique_id=1101883087]
-script = ExtResource("2_o5yvi")
+script = ExtResource("2_iivbl")
 
 [node name="Control" type="Control" parent="2D Overlay" unique_id=1281495045]
 layout_mode = 3
@@ -355,6 +369,18 @@ z_index = 3
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_rku1e")
 offset = Vector2(54, 54)
+
+[node name="Gradient" type="Sprite2D" parent="2D Overlay" unique_id=1193009234]
+z_index = 15
+position = Vector2(640, -512)
+rotation = 1.5707964
+scale = Vector2(1.4, 1280)
+texture = SubResource("GradientTexture1D_g4v7s")
+
+[node name="Black" type="Sprite2D" parent="2D Overlay/Gradient" unique_id=1369883769]
+position = Vector2(-756.9428, 0)
+scale = Vector2(3.1011157, 1)
+texture = SubResource("GradientTexture1D_yf5fn")
 
 [node name="FlashLightLeft" type="SpotLight3D" parent="." unique_id=1914040452]
 unique_name_in_owner = true

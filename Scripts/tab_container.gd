@@ -87,6 +87,8 @@ func _process(delta: float) -> void:
 		panel_Rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	
 
+
+
 # Custom Funcs
 func change_Tab_Outside(direction):
 	if currentTab == tabMax && direction == 1:
@@ -96,6 +98,11 @@ func change_Tab_Outside(direction):
 	else:
 		currentTab = currentTab + direction
 	
+
+func return_Tab_Num():
+	return (currentTab)
+
+
 
 
 

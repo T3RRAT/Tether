@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://dpkc5p4heusbr" path="res://Assets/Unused/augiepixel.ttf" id="4_m7p0i"]
 [ext_resource type="Texture2D" uid="uid://chopwcmyvuo11" path="res://Assets/Loading circle plain.png" id="5_piu5q"]
 [ext_resource type="PackedScene" uid="uid://c58gjyc8rg4fi" path="res://Scenes/click_captcha.tscn" id="6_iofu4"]
+[ext_resource type="Texture2D" uid="uid://blhfocj4qetl0" path="res://Assets/test image for ship icon side.png" id="8_461db"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_5fbd4"]
 viewport_path = NodePath("SubViewport")
@@ -67,13 +68,6 @@ height = 32
 gradient = SubResource("Gradient_461db")
 width = 10
 height = 10
-
-[sub_resource type="Gradient" id="Gradient_tn5d3"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
-gradient = SubResource("Gradient_tn5d3")
-width = 500
-height = 400
 
 [sub_resource type="Gradient" id="Gradient_5fbd4"]
 
@@ -173,10 +167,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -1076.0
-offset_top = -119.5
-offset_right = -711.0
-offset_bottom = -61.499756
+offset_left = -1229.0
+offset_top = -119.0
+offset_right = -864.0
+offset_bottom = -60.999756
 grow_horizontal = 0
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -563,9 +557,9 @@ autostart = true
 wait_time = 0.1
 
 [node name="Ship Side Sprite" type="Sprite2D" parent="TabContainer/Power" unique_id=1793469316]
-z_index = 1
 position = Vector2(839, 328)
-texture = SubResource("GradientTexture2D_g4v7s")
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("8_461db")
 
 [node name="WireBackShip" type="Sprite2D" parent="TabContainer/Power/Ship Side Sprite" unique_id=1328756762]
 z_index = -1

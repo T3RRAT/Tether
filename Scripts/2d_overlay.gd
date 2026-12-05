@@ -12,6 +12,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
+	
 	cursor_filt.global_position = get_global_mouse_position()
 	cursor_norm.global_position = get_global_mouse_position() + get_viewport_rect().size/2
 	

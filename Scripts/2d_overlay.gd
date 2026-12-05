@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var cursor_filt = $"Cursor Sprite Filter"
-@onready var cursor_norm = $"../CanvasLayer/Cursor Sprite Norm"
+@onready var cursor_norm = $"../Cursor & Panel Canvas/Cursor Sprite Norm"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

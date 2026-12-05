@@ -5,7 +5,8 @@ extends Node3D
 @onready var cam2d_Offset = null
 @onready var CRT_Filter = $"2D Overlay/CanvasLayer/CRT Filter Adjusred"
 @onready var cursor_Filter = $"2D Overlay/Cursor Sprite Filter"
-@onready var cursor_Norm = $"CanvasLayer/Cursor Sprite Norm"
+@onready var cursor_Norm = $"Cursor & Panel Canvas/Cursor Sprite Norm"
+@onready var c_and_p_canvas = $"Cursor & Panel Canvas"
 
 @onready var spotlight_For_Ship = $"Camera Pivot Point/Camera/SpotLight3D"
 @onready var light_Pointer = $"Background Meshes/Ship/Light Pointer"
@@ -17,12 +18,14 @@ extends Node3D
 
 @onready var ani_Player = $"2D Overlay/CanvasLayer/AnimationPlayer"
 # Settings Control Items
-@onready var blur_Rect = $CanvasLayer/Blur
+@onready var blur_Rect = $"Blur Canvas/Blur"
 @onready var settings_Control = $"2D Overlay/CanvasLayer/Settings Panel"
 
 @onready var gameplay_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control"
 @onready var audio_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control"
 @onready var misc_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control"
+
+@onready var close_Button = $"2D Overlay/CanvasLayer/Settings Panel/Close Settings Button"
 
 # Audio Items
 @onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider"
@@ -91,6 +94,7 @@ func _ready() -> void:
 	center_Vision = Elements_Control_Position
 	target_Vision = center_Vision
 	CRT_Filter.visible = true
+	blur_Rect.visible = true
 	
 	flash_Ship_Power = light_Source_Ship.light_energy
 	
@@ -100,13 +104,16 @@ func _ready() -> void:
 	#settings_Control.position = - settings_Control.size / 2
 	
 	settings_Control.visible = false
+	close_Button.visible = true
 	
 	
 	masterBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Master"))
 	musicBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Music"))
 	sfxBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("SFX"))
 	
+	settings_Control.reparent(c_and_p_canvas)
 	
+	Overlay.visible = true
 	
 	pass # Replace with function body.
 
@@ -135,9 +142,11 @@ func _process(delta: float) -> void:
 	
 	if settingsActive == true:
 		Overlay.modulate = lerp(Overlay.modulate, clear, delta * 6)
+		cursor_Filter.modulate = lerp(cursor_Filter.modulate, clear, delta * 6)
 		cursor_Norm.modulate = lerp(cursor_Norm.modulate, visNotClear, delta * 6)
 	if settingsActive == false:
 		Overlay.modulate = lerp(Overlay.modulate, visNotClear, delta * 6)
+		cursor_Filter.modulate = lerp(cursor_Filter.modulate, visNotClear, delta * 6)
 		cursor_Norm.modulate = lerp(cursor_Norm.modulate, clear, delta * 6)
 	
 	

@@ -218,9 +218,13 @@ func _process(delta: float) -> void:
 		security_Power.scale = lerp(security_Power.scale, Vector2(1,1), delta * 7)
 		communications_Power.scale = lerp(communications_Power.scale, Vector2(1,1), delta * 7)
 		tether_Power.scale = lerp(tether_Power.scale, Vector2(1,1), delta * 7)
-		transfer_Button.scale = lerp(transfer_Button.scale, Vector2(1,1), delta * 7)
 	if hovering == true:
-		hoveringOver.scale = lerp(hoveringOver.scale, hoveringOver.scale + Vector2(0.1,0.1), delta * 7)
+		hoveringOver.scale = lerp(hoveringOver.scale, Vector2(1.1,1.1), delta * 7)
+	if charging == false:
+		transfer_Button.scale = lerp(transfer_Button.scale, Vector2(1,1), delta * 7)
+	
+	
+	
 	
 	
 	# Colour if any item is selected as origin or destination

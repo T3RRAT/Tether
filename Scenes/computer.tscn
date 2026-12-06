@@ -136,7 +136,7 @@ mesh = SubResource("QuadMesh_g4v7s")
 shape = SubResource("ConcavePolygonShape3D_3cxpa")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=778372070]
-size = Vector2i(1152, 648)
+size = Vector2i(1280, 720)
 
 [node name="TabContainer" type="Control" parent="." unique_id=433158865]
 self_modulate = Color(1, 1, 1, 0)

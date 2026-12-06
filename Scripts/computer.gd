@@ -15,8 +15,10 @@ var last_event_time: float = -1.0
 #@onready var crtFilter = $"SubViewport/Control/CRT Filter"
 @onready var crtFilter = $"Control/CRT Filter"
 
-@onready var tabs = $SubViewport/TabContainer
+@onready var tabs = $TabContainer
+@onready var subviewport = $SubViewport
 @onready var shipTab = $SubViewport/TabContainer/Ship
+@onready var powerTab = $TabContainer/Power
 @onready var click_Captcha = $"SubViewport/TabContainer/Ship/Minigames/Click Captcha"
 @onready var game = $"../.."
 @onready var comp_Glow = $"Computer Glow"
@@ -34,6 +36,8 @@ func _ready():
 	# If the material is NOT set to use billboard settings, then avoid running billboard specific code
 	#if node_quad.get_surface_override_material(0).billboard_mode == BaseMaterial3D.BillboardMode.BILLBOARD_DISABLED:
 		#set_process(false)
+	
+	tabs.reparent(subviewport)
 
 
 func _process(_delta):
@@ -170,7 +174,8 @@ func changeComputerTab(direction):
 	tabs.call("change_Tab_Outside", direction)
 	pass
 
-
+func get_if_charging():
+	return (powerTab.charging)
 
 # Functions that call functions in shipTab
 func callNumberChange(number):

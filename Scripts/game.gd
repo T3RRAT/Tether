@@ -404,7 +404,7 @@ func _process(delta: float) -> void:
 	
 	
 	if Input.is_action_just_pressed("Flip Computer"):
-		if (camLocation == 0 || camLocation == 10) && buttonInteract == false:
+		if (camLocation == 0 || camLocation == 10) && buttonInteract == false && computer.call("get_if_charging") == false:
 			computerState = computerState * -1
 			if inLeft == false:
 				inLeft = true
@@ -588,7 +588,7 @@ func _on_monster_disappear_timeout() -> void:
 
 
 func _on_up_button_mouse_entered() -> void:
-	if (camLocation == 0 || camLocation == 10) && buttonInteract == false:
+	if (camLocation == 0 || camLocation == 10) && buttonInteract == false && computer.call("get_if_charging") == false:
 			computerState = computerState * -1
 			if computerState == -1:
 				camLocation = 0

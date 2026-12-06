@@ -32,6 +32,7 @@ extends Node3D
 @onready var close_Button = $"2D Overlay/CanvasLayer/Settings Panel/Close Settings Button"
 
 # Audio Items
+@onready var music_Player = $Music
 @onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider"
 @onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider/Master Text"
 
@@ -187,6 +188,7 @@ func _process(delta: float) -> void:
 	
 	if transition == true:
 		transition_Node.position.y = lerp(transition_Node.position.y, 1700.0, 0.05)
+		music_Player.volume_linear = lerp(music_Player.volume_linear, 0.0, 0.05)
 	
 	
 	pass

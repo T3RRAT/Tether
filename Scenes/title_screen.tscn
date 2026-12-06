@@ -9,7 +9,6 @@
 [ext_resource type="Shader" uid="uid://cvltpilpbwy8h" path="res://Scripts/title_screen.gdshader" id="5_12m1t"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="7_n82rj"]
 [ext_resource type="Shader" uid="uid://ccsqya2nbhx2y" path="res://Scripts/blur.gdshader" id="7_sqelc"]
-[ext_resource type="Texture2D" uid="uid://dj6ccrw8u8tgv" path="res://Assets/checkmark.png" id="8_w5sh6"]
 [ext_resource type="ArrayMesh" uid="uid://c13qinhrf4f0o" path="res://Assets/Tether Ship wip14.obj" id="9_0061g"]
 [ext_resource type="Texture2D" uid="uid://cvibl2ok65msu" path="res://Assets/Unused/XeroLinux-Desktop-1600x905.webp" id="9_o1e67"]
 [ext_resource type="AudioStream" uid="uid://cy7wosbk5qq0t" path="res://Assets/Jean-Michel - Rocket Science.mp3" id="10_8mikk"]
@@ -89,70 +88,6 @@ corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
 corner_detail = 20
 shadow_offset = Vector2(20, 20)
-
-[sub_resource type="Theme" id="Theme_g4v7s"]
-default_font = ExtResource("5_6vd4x")
-default_font_size = 55
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 60
-corner_radius_top_right = 60
-corner_radius_bottom_right = 60
-corner_radius_bottom_left = 60
-corner_detail = 1
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 40
-corner_radius_top_right = 40
-corner_radius_bottom_right = 40
-corner_radius_bottom_left = 40
-corner_detail = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1e67"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 40
-border_width_bottom = 2
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
-corner_detail = 1
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycay6"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 60
-corner_radius_top_right = 60
-corner_radius_bottom_right = 60
-corner_radius_bottom_left = 60
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w5sh6"]
-bg_color = Color(0.14117648, 0.14117648, 0.14117648, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 50
-corner_radius_top_right = 50
-corner_radius_bottom_right = 50
-corner_radius_bottom_left = 50
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7numd"]
 bg_color = Color(1, 1, 1, 0)
@@ -258,6 +193,7 @@ script = ExtResource("1_p3fck")
 environment = SubResource("Environment_p3fck")
 
 [node name="2D Overlay" type="Node2D" parent="." unique_id=2021004530]
+visible = false
 top_level = true
 script = ExtResource("2_6vd4x")
 
@@ -268,6 +204,7 @@ texture = ExtResource("7_n82rj")
 centered = false
 
 [node name="Center Point" type="Sprite2D" parent="2D Overlay" unique_id=777072339]
+visible = false
 texture = ExtResource("3_55kwv")
 
 [node name="Camera2D" type="Camera2D" parent="2D Overlay/Center Point" unique_id=677103098]
@@ -364,241 +301,15 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 540.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Test Items" type="VBoxContainer" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=171933339]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 100.0
-offset_top = -360.0
-offset_right = 640.00024
-offset_bottom = 360.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_constants/separation = 20
-
-[node name="CheckmarkBase" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1234816700]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 300.0
-offset_top = -310.0
-offset_right = 535.00024
-offset_bottom = -258.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_g4v7s")
-text = "Test Button"
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/CheckmarkBase" unique_id=1210029229]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 15.0
-offset_top = -20.0
-offset_right = 55.0
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-
-[node name="Sprite2D" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/CheckmarkBase/Panel" unique_id=1380479100]
-position = Vector2(20, 15)
-scale = Vector2(0.050264258, 0.050264258)
-texture = ExtResource("8_w5sh6")
-
-[node name="2 Panel Cube" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=383993135]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 260.0
-offset_top = -238.0
-offset_right = 495.00024
-offset_bottom = -186.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_g4v7s")
-text = "Test Button"
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/2 Panel Cube" unique_id=1133522776]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 14.999756
-offset_top = -20.0
-offset_right = 94.999756
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/2 Panel Cube/Panel" unique_id=1513142495]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
-
-[node name="no" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1968624376]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 260.0
-offset_top = -166.0
-offset_right = 495.00024
-offset_bottom = -114.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_g4v7s")
-text = "Test Button"
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/no" unique_id=369222765]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 14.999756
-offset_top = -20.0
-offset_right = 94.999756
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_styles/panel = SubResource("StyleBoxFlat_o1e67")
-
-[node name="2 Panel Circle" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=714703266]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 260.0
-offset_top = -94.0
-offset_right = 495.00024
-offset_bottom = -42.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_g4v7s")
-text = "Test Button"
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/2 Panel Circle" unique_id=508209253]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 14.999756
-offset_top = -20.0
-offset_right = 94.999756
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_styles/panel = SubResource("StyleBoxFlat_ycay6")
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/2 Panel Circle/Panel" unique_id=174616939]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_w5sh6")
-
-[node name="2 Panel Circle2" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1308181784]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 260.0
-offset_top = -22.0
-offset_right = 495.00024
-offset_bottom = 30.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_g4v7s")
-text = "Test Button"
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/2 Panel Circle2" unique_id=1467112360]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = 14.999756
-offset_top = -20.0
-offset_right = 94.999756
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_styles/panel = SubResource("StyleBoxFlat_ycay6")
-
-[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/2 Panel Circle2/Panel" unique_id=1217651187]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_w5sh6")
 
 [node name="ref" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=493183599]
 visible = false
 position = Vector2(845.71423, 665.7143)
 scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("9_o1e67")
-
-[node name="FoldableContainer" type="FoldableContainer" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1393539700]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -12.0
-offset_top = -16.0
-offset_right = 12.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_6vd4x")
-theme_override_font_sizes/font_size = 50
-title = "Item"
-
-[node name="ScrollContainer" type="ScrollContainer" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=890060940]
-layout_mode = 0
-offset_left = 593.5
-offset_top = 384.49994
-offset_right = 686.5
-offset_bottom = 384.49994
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
 layout_mode = 1
@@ -609,6 +320,7 @@ anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -742.8571
 offset_top = -360.0
+offset_right = -0.85717773
 offset_bottom = 360.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -778,17 +490,26 @@ vertical_alignment = 1
 clip_text = true
 
 [node name="Misc Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=821258297]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 540.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Button Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=1881770844]
 layout_mode = 1
-anchors_preset = 4
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 200.0
-offset_right = 200.0
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -100.0
+offset_bottom = 360.0
+grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
@@ -799,10 +520,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -187.5
-offset_right = 100.0
-offset_bottom = -112.5
+offset_left = -99.28572
+offset_top = -212.85715
+offset_right = 100.714294
+offset_bottom = -137.85715
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -817,10 +538,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -37.500015
-offset_right = 100.0
-offset_bottom = 37.500015
+offset_left = -99.28572
+offset_top = -99.85715
+offset_right = 100.714294
+offset_bottom = -24.857147
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -835,16 +556,34 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = 112.5
-offset_right = 100.0
-offset_bottom = 187.5
+offset_left = -99.28572
+offset_top = 12.142853
+offset_right = 100.714294
+offset_bottom = 87.14285
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_fonts/font = ExtResource("5_6vd4x")
 theme_override_font_sizes/font_size = 60
 text = "Misc"
+
+[node name="Info Panel" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control" unique_id=999924720]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -99.28572
+offset_top = 124.64285
+offset_right = 100.714294
+offset_bottom = 199.64282
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 60
+text = "Info"
 
 [node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control" unique_id=798497402]
 layout_mode = 1
@@ -853,10 +592,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -115.0
-offset_top = -205.0
-offset_right = 115.0
-offset_bottom = 205.28574
+offset_left = -114.28572
+offset_top = -252.85715
+offset_right = 115.714294
+offset_bottom = 237.14288
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -941,14 +680,15 @@ omni_range = 0.92346066
 wait_time = 4.0
 autostart = true
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1955572971]
+[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=1955572971]
 stream = ExtResource("10_8mikk")
-volume_db = -9.565
 autoplay = true
 bus = &"Music"
+parameters/looping = true
 
-[node name="Label3D" type="Label3D" parent="." unique_id=533662865]
+[node name="Test Label" type="Label3D" parent="." unique_id=533662865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75434196, 0, 0)
+visible = false
 pixel_size = 0.03
 texture_filter = 0
 text = "Stufff"
@@ -999,15 +739,6 @@ texture = SubResource("GradientTexture1D_ycay6")
 
 [node name="Title to Game Timer" type="Timer" parent="Transition Canvas/Transition" unique_id=432860965]
 wait_time = 1.5
-
-[node name="Control" type="Control" parent="Transition Canvas" unique_id=1393379416]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]

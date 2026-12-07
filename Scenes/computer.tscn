@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" uid="uid://chopwcmyvuo11" path="res://Assets/Loading circle plain.png" id="5_piu5q"]
 [ext_resource type="PackedScene" uid="uid://c58gjyc8rg4fi" path="res://Scenes/click_captcha.tscn" id="6_iofu4"]
 [ext_resource type="Texture2D" uid="uid://blhfocj4qetl0" path="res://Assets/test image for ship icon side.png" id="8_461db"]
+[ext_resource type="Texture2D" uid="uid://cvibl2ok65msu" path="res://Assets/Unused/XeroLinux-Desktop-1600x905.webp" id="14_8p3nl"]
+[ext_resource type="Texture2D" uid="uid://d0qqr3qgc2il7" path="res://Assets/Unused/gtfo-terminal.jpg" id="15_1bfw6"]
+[ext_resource type="Texture2D" uid="uid://be82rufk2v2ik" path="res://Assets/Unused/gtfo panel commands.webp" id="16_adnlo"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_5fbd4"]
 viewport_path = NodePath("SubViewport")
@@ -139,6 +142,7 @@ shape = SubResource("ConcavePolygonShape3D_3cxpa")
 size = Vector2i(1280, 720)
 
 [node name="TabContainer" type="Control" parent="." unique_id=433158865]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 15
@@ -1280,6 +1284,91 @@ light_specular = 0.0
 area_range = 0.209
 area_size = Vector2(1.3374095, 0.735)
 
+[node name="Pause Subviewport" type="SubViewport" parent="." unique_id=1240562053]
+size = Vector2i(1280, 720)
+
+[node name="Pause Menu" type="Control" parent="." unique_id=1429672028]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Resume" type="Button" parent="Pause Menu" unique_id=1616910223]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.0
+offset_top = -199.0
+offset_right = 154.0
+offset_bottom = -111.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Resume"
+
+[node name="Settings" type="Button" parent="Pause Menu" unique_id=1077383535]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Settings"
+
+[node name="Return to Menu" type="Button" parent="Pause Menu" unique_id=676396551]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -267.0
+offset_top = 111.0
+offset_right = 267.0
+offset_bottom = 199.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 100
+text = "Return To Menu"
+
+[node name="Return Timer" type="Timer" parent="Pause Menu/Return to Menu" unique_id=903841077]
+wait_time = 1.6999999999999997
+
+[node name="References" type="Control" parent="Pause Menu" unique_id=658441623]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ref linux" type="Sprite2D" parent="Pause Menu/References" unique_id=1891107619]
+visible = false
+position = Vector2(167.00002, 446.99997)
+scale = Vector2(1.6602015, 1.6602014)
+texture = ExtResource("14_8p3nl")
+
+[node name="ref gfto terminal" type="Sprite2D" parent="Pause Menu/References" unique_id=57165380]
+visible = false
+position = Vector2(622, 447.00003)
+scale = Vector2(0.8270874, 0.82708734)
+texture = ExtResource("15_1bfw6")
+
+[node name="ref gfto commands" type="Sprite2D" parent="Pause Menu/References" unique_id=706548777]
+visible = false
+position = Vector2(723, 399)
+scale = Vector2(1.1629539, 1.1629537)
+texture = ExtResource("16_adnlo")
+
 [connection signal="pressed" from="TabContainer/Power/Drop Down" to="TabContainer/Power" method="_on_drop_down_pressed"]
 [connection signal="mouse_entered" from="TabContainer/Power/Drop Down/Inner Menu/SystemsL" to="TabContainer/Power" method="_on_systems_l_mouse_entered"]
 [connection signal="mouse_exited" from="TabContainer/Power/Drop Down/Inner Menu/SystemsL" to="TabContainer/Power" method="_on_systems_l_mouse_exited"]
@@ -1317,3 +1406,5 @@ area_size = Vector2(1.3374095, 0.735)
 [connection signal="pressed" from="TabContainer/Top Bar/TabButtonContainer/PowerTabButton" to="TabContainer" method="_on_power_tab_button_pressed"]
 [connection signal="pressed" from="TabContainer/Top Bar/TabButtonContainer/ShipTabButton" to="TabContainer" method="_on_ship_tab_button_pressed"]
 [connection signal="pressed" from="TabContainer/Top Bar/TabButtonContainer/Tab3" to="TabContainer" method="_on_tab_3_pressed"]
+[connection signal="pressed" from="Pause Menu/Return to Menu" to="." method="_on_return_to_menu_pressed"]
+[connection signal="timeout" from="Pause Menu/Return to Menu/Return Timer" to="." method="_on_return_timer_timeout"]

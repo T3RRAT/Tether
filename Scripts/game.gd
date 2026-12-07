@@ -1,6 +1,7 @@
 extends Node3D
 
 @onready var gradient = $"2D Overlay/Gradient"
+var transitionBack = false
 
 var buttonInteract = false
 var inRight = false
@@ -166,7 +167,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	
 	#transition when starting game 
-	gradient.position.y = lerp(gradient.position.y, -512.0, 0.05)
+	if transitionBack == false:
+		gradient.position.y = lerp(gradient.position.y, -512.0, 0.05)
+	elif transitionBack == true:
+		gradient.position.y = lerp(gradient.position.y, 1080.0, 0.1)
+	
+	
 	
 	# Use later for maybe a final stage bg
 	#cosmic_web.rotation = lerp_angle(cosmic_web.rotation, )
@@ -297,15 +303,19 @@ func _process(delta: float) -> void:
 	
 	
 	# Handle Camera Buttons
-	if inRight == true:
+	if inCutscene == true:
+		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut + Vector2(0, -200), delta * 6)
+		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
+		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
+	elif inRight == true:
 		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
 		if computerState != 1:
 			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
-	if inLeft == true:
+	elif inLeft == true:
 		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
 		if computerState != 1:
 			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
-	if not inLeft and not inRight:
+	elif not inLeft and not inRight:
 		buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
 		buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
 	

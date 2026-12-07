@@ -24,6 +24,13 @@ var last_event_time: float = -1.0
 @onready var comp_Glow = $"Computer Glow"
 @onready var redirectPower = 's'
 
+@onready var pause_Menu = $"Pause Menu"
+@onready var pause_Menu_Viewport = $"Pause Subviewport"
+var paused = false
+
+@onready var return_timer = $"Pause Menu/Return to Menu/Return Timer"
+
+
 func _ready():
 	node_area.mouse_entered.connect(_mouse_entered_area)
 	node_area.mouse_exited.connect(_mouse_exited_area)
@@ -38,6 +45,7 @@ func _ready():
 		#set_process(false)
 	
 	tabs.reparent(subviewport)
+	pause_Menu.reparent(pause_Menu_Viewport)
 
 
 func _process(_delta):
@@ -51,6 +59,10 @@ func _process(_delta):
 	#comp_Glow.area_texture = node_viewport.get_texture()
 	
 	#comp_Glow.area_texture = node_viewport.get
+	
+	if paused == true:
+		
+		pass
 	
 	pass
 
@@ -189,6 +201,27 @@ func callNumberChange(number):
 func callChangeTrueShipPosition():
 	shipTab.call("confirmRepositionMinigame")
 
+
+func pause_Game():
+	
+	print("Paused")
+	
+	
+	pass
+
+
 # Functions that inner scenes call
 func click_Captcha_Finished():
 	game.call("clickCap_Computer_Game")
+
+
+func _on_return_to_menu_pressed() -> void:
+	
+	return_timer.start()
+	game.transitionBack = true
+	game.inCutscene = true
+	
+
+
+func _on_return_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")

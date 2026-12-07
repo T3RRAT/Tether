@@ -43,9 +43,9 @@ func _process(delta: float) -> void:
 
 # Things to do
 # Mites functionality (constantly draining tether power till 0. make tether abd mites model first)
-# Computer Power Functionality DONE BECAUSE I AM GONNA BE LAZY
+# Power Tab Ship UI (Connecting and updating, also diff texture for where power is going and coming)
 # Tab3 (communications panel, closing door, ship status, radar, its basically will be the repair panel from fnaf 3)
-# Door functionality (FINISHED) (not anymore i broke it)
+# Door functionality (FINISHED) (not anymore i broke it) (import new ship model before trying to fix)
 # Start Screen (All buttons, lighting, transition between scenes) (settings need work) (Temp transition works)
 # Death Screen (Polish basically. also change fonts)
 # Music (Bandlab training arc coming up. or learn lmss)

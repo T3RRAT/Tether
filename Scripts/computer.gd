@@ -25,8 +25,6 @@ var last_event_time: float = -1.0
 @onready var redirectPower = 's'
 
 @onready var pause_Menu = $"Pause Menu"
-@onready var pause_Menu_Viewport = $"Pause Subviewport"
-var paused = false
 
 @onready var return_timer = $"Pause Menu/Return to Menu/Return Timer"
 
@@ -45,7 +43,9 @@ func _ready():
 		#set_process(false)
 	
 	tabs.reparent(subviewport)
-	pause_Menu.reparent(pause_Menu_Viewport)
+	pause_Menu.reparent(subviewport)
+	tabs.visible = true
+	pause_Menu.visible = false
 
 
 func _process(_delta):
@@ -60,9 +60,20 @@ func _process(_delta):
 	
 	#comp_Glow.area_texture = node_viewport.get
 	
-	if paused == true:
+	if game.paused == true:
 		
-		pass
+		# Computer will track if its paused, we shall then switch visibility on either thingie. 
+		# either the tabs or the pause
+		print("not gaming")
+		tabs.visible = false
+		pause_Menu.visible = true
+		
+		
+	elif game.paused == false:
+		print("gaming")
+		tabs.visible = true
+		pause_Menu.visible = false
+	
 	
 	pass
 
@@ -199,15 +210,8 @@ func callNumberChange(number):
 		pass
 
 func callChangeTrueShipPosition():
-	shipTab.call("confirmRepositionMinigame")
-
-
-func pause_Game():
-	
-	print("Paused")
-	
-	
-	pass
+	if game.paused == false:
+		shipTab.call("confirmRepositionMinigame")
 
 
 # Functions that inner scenes call
@@ -225,3 +229,13 @@ func _on_return_to_menu_pressed() -> void:
 
 func _on_return_timer_timeout() -> void:
 	get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
+
+
+func _on_settings_pressed() -> void:
+	print("settings opened")
+
+
+func _on_resume_pressed() -> void:
+	print("resumed")
+	game.paused = false
+	pass # Replace with function body.

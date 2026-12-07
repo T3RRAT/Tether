@@ -28,6 +28,7 @@ extends Node3D
 @onready var gameplay_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control"
 @onready var audio_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control"
 @onready var misc_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control"
+@onready var info_control = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control"
 
 @onready var close_Button = $"2D Overlay/CanvasLayer/Settings Panel/Close Settings Button"
 
@@ -279,8 +280,15 @@ func _on_misc_settings_pressed() -> void:
 	audio_control.visible = false
 	misc_control.visible = true
 	
+	
 
 
 func _on_title_to_game_timer_timeout() -> void:
 	get_tree().change_scene_to_file("res://Scenes/game.tscn")
+	pass # Replace with function body.
+
+
+func _on_info_panel_pressed() -> void:
+	print("nah aint got no info")
+	
 	pass # Replace with function body.

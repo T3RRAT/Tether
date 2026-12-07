@@ -209,6 +209,9 @@ func _process(delta: float) -> void:
 		tether_Text.text = str(0.0)
 	else:
 		tether_Text.text = str(snapped(tetherPower, 0.1))
+	if tetherPower == 100.1:
+		tetherPower = 100.0
+	
 	
 	
 	# Scales button that is being hovered on. Else will just lerp them to 1,1 scale
@@ -619,10 +622,17 @@ func _on_tether_right_pressed() -> void:
 
 
 func _on_tether_p_drain_timeout() -> void:
-	if tetherPower < 100 && charging == false:
+	
+	
+	
+	if tetherPower == 100:
+		pass
+	elif tetherPower < 100 && charging == false:
 		tetherPower += 0.1
 	elif tetherPower > 100 && charging == false:
 		tetherPower -= 0.2
+	
+	
 	
 	pass # Replace with function body.
 

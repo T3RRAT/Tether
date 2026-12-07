@@ -32,7 +32,7 @@ emission_texture = SubResource("ViewportTexture_8p3nl")
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_461db")
-size = Vector2(1.41, 0.81)
+size = Vector2(1.28, 0.72)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3cxpa"]
 data = PackedVector3Array(0.705, -0.405, 0, -0.705, -0.405, 0, 0.705, 0.405, 0, -0.705, -0.405, 0, -0.705, 0.405, 0, 0.705, 0.405, 0)
@@ -116,18 +116,20 @@ _data = {
 &"RESET": SubResource("Animation_m7p0i")
 }
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
 [node name="Computer ingame" type="Node3D" unique_id=129153883]
 script = ExtResource("1_m1ujp")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1590787459]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1772993787]
-size = Vector3(1.6, 1, 0.1)
+size = Vector3(1.48, 0.92, 0.1)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=316805959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
 operation = 2
-size = Vector3(1.4, 0.8, 0.1)
+size = Vector3(1.28, 0.72, 0.1)
 
 [node name="Quad Front Comp" type="MeshInstance3D" parent="." unique_id=359092796]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.013243794)
@@ -561,6 +563,7 @@ autostart = true
 wait_time = 0.1
 
 [node name="Ship Side Sprite" type="Sprite2D" parent="TabContainer/Power" unique_id=1793469316]
+modulate = Color(0.45452422, 0.45452428, 0.45452422, 1)
 position = Vector2(839, 328)
 scale = Vector2(0.42, 0.42)
 texture = ExtResource("8_461db")
@@ -1254,7 +1257,7 @@ text = "Tab3"
 [node name="X" type="Button" parent="TabContainer/Top Bar/TabButtonContainer" unique_id=1424885994]
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(443, 0)
+offset_transform_position = Vector2(500, 0)
 offset_transform_visual_only = false
 theme_override_fonts/font = ExtResource("3_piu5q")
 theme_override_font_sizes/font_size = 32
@@ -1283,9 +1286,6 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 area_range = 0.209
 area_size = Vector2(1.3374095, 0.735)
-
-[node name="Pause Subviewport" type="SubViewport" parent="." unique_id=1240562053]
-size = Vector2i(1280, 720)
 
 [node name="Pause Menu" type="Control" parent="." unique_id=1429672028]
 layout_mode = 3
@@ -1344,7 +1344,7 @@ theme_override_font_sizes/font_size = 100
 text = "Return To Menu"
 
 [node name="Return Timer" type="Timer" parent="Pause Menu/Return to Menu" unique_id=903841077]
-wait_time = 1.6999999999999997
+wait_time = 1.6999999999999995
 
 [node name="References" type="Control" parent="Pause Menu" unique_id=658441623]
 anchors_preset = 0
@@ -1368,6 +1368,18 @@ visible = false
 position = Vector2(723, 399)
 scale = Vector2(1.1629539, 1.1629537)
 texture = ExtResource("16_adnlo")
+
+[node name="LineEdit" type="LineEdit" parent="Pause Menu" unique_id=598761023]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 1280.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxEmpty_g4v7s")
+placeholder_text = "[]"
 
 [connection signal="pressed" from="TabContainer/Power/Drop Down" to="TabContainer/Power" method="_on_drop_down_pressed"]
 [connection signal="mouse_entered" from="TabContainer/Power/Drop Down/Inner Menu/SystemsL" to="TabContainer/Power" method="_on_systems_l_mouse_entered"]
@@ -1406,5 +1418,7 @@ texture = ExtResource("16_adnlo")
 [connection signal="pressed" from="TabContainer/Top Bar/TabButtonContainer/PowerTabButton" to="TabContainer" method="_on_power_tab_button_pressed"]
 [connection signal="pressed" from="TabContainer/Top Bar/TabButtonContainer/ShipTabButton" to="TabContainer" method="_on_ship_tab_button_pressed"]
 [connection signal="pressed" from="TabContainer/Top Bar/TabButtonContainer/Tab3" to="TabContainer" method="_on_tab_3_pressed"]
+[connection signal="pressed" from="Pause Menu/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Pause Menu/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Pause Menu/Return to Menu" to="." method="_on_return_to_menu_pressed"]
 [connection signal="timeout" from="Pause Menu/Return to Menu/Return Timer" to="." method="_on_return_timer_timeout"]

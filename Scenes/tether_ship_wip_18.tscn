@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://iws4m742wxdk"]
+
+[ext_resource type="PackedScene" uid="uid://e1s2y3b5lonh" path="res://Scenes/Tether Ship wip18.fbx" id="1_dgrhv"]
+
+[node name="Tether Ship wip18" unique_id=1007080931 instance=ExtResource("1_dgrhv")]
+
+[node name="Armature" parent="." index="4" unique_id=1456442707]
+visible = false
+
+[node name="Chair Seat" parent="." index="15" unique_id=956868688]
+visible = false
+
+[node name="Chair Swivel" parent="." index="16" unique_id=1033214959]
+visible = false
+
+[node name="Player Ref" parent="." index="32" unique_id=268331953]
+visible = false
+
+[node name="Window Front" parent="." index="36" unique_id=1369775222]
+visible = false

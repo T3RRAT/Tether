@@ -21,7 +21,7 @@ var rButtonOrg
 var rButtonLerp
 
 var tut = false
-
+var paused = false
 
 var tether_Power_Drain = 0
 var powerTransfering = false
@@ -171,6 +171,8 @@ func _process(delta: float) -> void:
 		gradient.position.y = lerp(gradient.position.y, -512.0, 0.05)
 	elif transitionBack == true:
 		gradient.position.y = lerp(gradient.position.y, 1080.0, 0.1)
+		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, 0.1)
+		
 	
 	
 	
@@ -438,7 +440,7 @@ func _process(delta: float) -> void:
 		
 		camLocation = 10
 		inUserInterface = true
-	else:
+	elif transitionBack == false:
 		computer.position.y = lerp(computer.position.y, computerUpPos.position.y, delta * 6)
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonOrgPos, delta * 6)
 		
@@ -450,6 +452,7 @@ func _process(delta: float) -> void:
 		
 		inUserInterface = false
 	
+	
 	# Computer Tab Switching Using Number Keys
 	if Input.is_action_just_pressed("One"):
 		computer.call("callNumberChange", 1)
@@ -459,6 +462,16 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Three"):
 		computer.call("callNumberChange", 3)
+	
+	
+	
+	if Input.is_action_just_pressed("Esc"):
+		paused = !paused
+		#get_tree().paused
+		
+	
+	
+	
 	
 	pass
 

@@ -263,6 +263,7 @@ func _on_gameplay_settings_pressed() -> void:
 	gameplay_control.visible = true
 	audio_control.visible = false
 	misc_control.visible = false
+	info_control.visible = false
 	
 
 
@@ -271,6 +272,7 @@ func _on_audio_settings_pressed() -> void:
 	gameplay_control.visible = false
 	audio_control.visible = true
 	misc_control.visible = false
+	info_control.visible = false
 	
 
 
@@ -279,7 +281,7 @@ func _on_misc_settings_pressed() -> void:
 	gameplay_control.visible = false
 	audio_control.visible = false
 	misc_control.visible = true
-	
+	info_control.visible = false
 	
 
 
@@ -290,5 +292,9 @@ func _on_title_to_game_timer_timeout() -> void:
 
 func _on_info_panel_pressed() -> void:
 	print("nah aint got no info")
+	gameplay_control.visible = false
+	audio_control.visible = false
+	misc_control.visible = false
+	info_control.visible = true
 	
 	pass # Replace with function body.

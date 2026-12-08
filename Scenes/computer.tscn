@@ -144,7 +144,6 @@ shape = SubResource("ConcavePolygonShape3D_3cxpa")
 size = Vector2i(1280, 720)
 
 [node name="TabContainer" type="Control" parent="." unique_id=433158865]
-visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 15
@@ -155,6 +154,7 @@ grow_vertical = 2
 script = ExtResource("2_tn5d3")
 
 [node name="Power" type="TextureRect" parent="TabContainer" unique_id=678326908]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -228,6 +228,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("3_piu5q")
 theme_override_font_sizes/normal_font_size = 34
 text = "Systems : 100"
@@ -289,6 +290,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("3_piu5q")
 theme_override_font_sizes/normal_font_size = 34
 text = "Security: 100"
@@ -348,6 +350,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("3_piu5q")
 theme_override_font_sizes/normal_font_size = 34
 text = "Comms   : 100"
@@ -429,6 +432,7 @@ offset_left = 4.0
 offset_right = 365.0
 offset_bottom = 36.0
 mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("3_piu5q")
 theme_override_font_sizes/normal_font_size = 34
 text = "Collect : 100"
@@ -485,6 +489,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_fonts/normal_font = ExtResource("3_piu5q")
 theme_override_font_sizes/normal_font_size = 26
 text = "100.0%"
@@ -1163,7 +1168,6 @@ text = "Lerping So Hard
 I live laugh lerp"
 
 [node name="Tab3" type="TextureRect" parent="TabContainer" unique_id=1568788166]
-visible = false
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1175,6 +1179,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -522.0
+offset_bottom = -646.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Tab3 (communications panel, closing door, ship status, radar, its basically will be the repair panel from fnaf 3)"
@@ -1288,6 +1294,7 @@ area_range = 0.209
 area_size = Vector2(1.3374095, 0.735)
 
 [node name="Pause Menu" type="Control" parent="." unique_id=1429672028]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

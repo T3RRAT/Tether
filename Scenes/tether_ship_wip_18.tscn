@@ -7,10 +7,37 @@
 [node name="Armature" parent="." index="4" unique_id=1456442707]
 visible = false
 
+[node name="Bar1" parent="." index="5" unique_id=1500511396]
+visible = false
+
+[node name="Bar2" parent="." index="6" unique_id=428098729]
+visible = false
+
+[node name="Bar3" parent="." index="7" unique_id=184629360]
+visible = false
+
+[node name="Bar4" parent="." index="8" unique_id=2051746641]
+visible = false
+
 [node name="Chair Seat" parent="." index="15" unique_id=956868688]
 visible = false
 
 [node name="Chair Swivel" parent="." index="16" unique_id=1033214959]
+visible = false
+
+[node name="Computer" parent="." index="17" unique_id=684847062]
+visible = false
+
+[node name="Hinge1" parent="." index="22" unique_id=137840614]
+visible = false
+
+[node name="Hinge2" parent="." index="23" unique_id=1398153419]
+visible = false
+
+[node name="Hinge3" parent="." index="24" unique_id=1483988208]
+visible = false
+
+[node name="Hinge3_001" parent="." index="25" unique_id=1895264116]
 visible = false
 
 [node name="Player Ref" parent="." index="32" unique_id=268331953]

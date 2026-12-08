@@ -314,7 +314,6 @@ scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("9_o1e67")
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
-visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -361,7 +360,7 @@ offset_right = -5.0
 offset_bottom = 20.0
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "50"
+text = "100"
 placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
@@ -502,12 +501,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Info Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=835586931]
+visible = false
 anchors_preset = 0
 offset_left = 540.0
 offset_right = 1280.0
 offset_bottom = 720.0
 
-[node name="LinkButton" type="LinkButton" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control" unique_id=654687312]
+[node name="Itch io link" type="LinkButton" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control" unique_id=654687312]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -524,7 +524,28 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "Itch.io"
 uri = "https://textralazy.itch.io/tether"
 
-[node name="Sprite2D" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control/LinkButton" unique_id=1488771865]
+[node name="Sprite2D" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control/Itch io link" unique_id=1488771865]
+position = Vector2(64, 64)
+texture = ExtResource("9_ycay6")
+
+[node name="Github Link" type="LinkButton" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control" unique_id=1601467581]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 150.0
+offset_top = -137.14285
+offset_right = 278.0
+offset_bottom = -9.142853
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "Github"
+uri = "https://github.com/T3RRAT/Tether"
+
+[node name="Sprite2D" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control/Github Link" unique_id=1525482758]
 position = Vector2(64, 64)
 texture = ExtResource("9_ycay6")
 

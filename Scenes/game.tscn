@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://3j7r724r0f5" path="res://flash-beacon.mp3" id="2_qxrlw"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="3_rku1e"]
 [ext_resource type="PackedScene" uid="uid://ccpul2arf6dn3" path="res://Scenes/tether_ship_wip_9.tscn" id="4_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://iws4m742wxdk" path="res://Scenes/tether_ship_wip_18.tscn" id="4_7nbq1"]
 [ext_resource type="PackedScene" uid="uid://uigs3q6cxjtu" path="res://Scenes/computer.tscn" id="4_wowpa"]
 [ext_resource type="PackedScene" uid="uid://c6xdf2q1e7la5" path="res://Scenes/monster.tscn" id="5_wowpa"]
 [ext_resource type="AudioStream" uid="uid://dmtpgoksgrl0k" path="res://Assets/Landing.wav" id="6_i6g32"]
@@ -410,6 +411,8 @@ environment = SubResource("Environment_g4v7s")
 [node name="Ship" type="Node3D" parent="." unique_id=2125485946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 
+[node name="Tether Ship wip18" parent="Ship" unique_id=1007080931 instance=ExtResource("4_7nbq1")]
+
 [node name="Purple Light" type="OmniLight3D" parent="Ship" unique_id=348939154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8673491, 0.94401395)
 light_color = Color(0.36862746, 0, 0.62352943, 1)
@@ -462,6 +465,7 @@ visible = false
 mesh = SubResource("ArrayMesh_h4fw4")
 
 [node name="Tether Ship wip 14" type="MeshInstance3D" parent="Ship" unique_id=1397410382]
+visible = false
 mesh = ExtResource("6_iivbl")
 
 [node name="Computer Items" type="Node3D" parent="." unique_id=1150376009]

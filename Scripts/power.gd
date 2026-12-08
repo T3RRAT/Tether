@@ -71,10 +71,10 @@ var flashPowerDrain = 1
 var charging = false
 var hasPower = true
 
-var charging_Org_Button = null
+var charging_Org_Button_Text = null
 var chargingOrigin = null
 
-var charging_Des_Button = null
+var charging_Des_Button_Text = null
 var chargingDestination = null
 # Charge destination/origin based on #. 0 = tether, 1 = system, 2 = collection, 3 = security, 4 = comms
 
@@ -233,9 +233,11 @@ func _process(delta: float) -> void:
 	# Colour if any item is selected as origin or destination
 	# need to rework with text overlay stuff
 	if chargingOrigin != null:
-		charging_Org_Button.add_theme_color_override("font_color", originFontColour)
+		#charging_Org_Button_Text.add_theme_color_override("font_color", originFontColour)
+		charging_Org_Button_Text.add_theme_color_override("default_color", originFontColour)
+		pass
 	if chargingDestination != null:
-		charging_Des_Button.add_theme_color_override("font_color", destinFontColour)
+		charging_Des_Button_Text.add_theme_color_override("default_color", destinFontColour)
 	
 	# If the Drop down menu is active, visibility will be turned on and begin lerping
 	if drop_Down_Menu_Active == true:
@@ -392,40 +394,40 @@ func power_Destination_Change(location):
 	
 	match location:
 		"systems":
-			if charging_Des_Button:
-				charging_Des_Button.add_theme_color_override("default_color", normFontColour)
-			charging_Des_Button = null
+			if charging_Des_Button_Text:
+				charging_Des_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Des_Button_Text = null
 			
 			chargingDestination = "systems"
-			charging_Des_Button = systems_Power
+			charging_Des_Button_Text = systems_Power_Textbox
 		"collection":
-			if charging_Des_Button:
-				charging_Des_Button.add_theme_color_override("default_color", normFontColour)
-			charging_Des_Button = null
+			if charging_Des_Button_Text:
+				charging_Des_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Des_Button_Text = null
 			
 			chargingDestination = "collection"
-			charging_Des_Button = collect_Power_Textbox
+			charging_Des_Button_Text = collect_Power_Textbox
 		"security":
-			if charging_Des_Button:
-				charging_Des_Button.add_theme_color_override("default_color", normFontColour)
-			charging_Des_Button = null
+			if charging_Des_Button_Text:
+				charging_Des_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Des_Button_Text = null
 			
 			chargingDestination = "security"
-			charging_Des_Button = security_Power
+			charging_Des_Button_Text = security_Power_Textbox
 		"comms":
-			if charging_Des_Button:
-				charging_Des_Button.add_theme_color_override("default_color", normFontColour)
-			charging_Des_Button = null
+			if charging_Des_Button_Text:
+				charging_Des_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Des_Button_Text = null
 			
 			chargingDestination = "comms"
-			charging_Des_Button = communications_Power
+			charging_Des_Button_Text = comms_Power_Textbox
 		"tether":
-			if charging_Des_Button:
-				charging_Des_Button.add_theme_color_override("default_color", normFontColour)
-			charging_Des_Button = null
+			if charging_Des_Button_Text:
+				charging_Des_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Des_Button_Text = null
 			
 			chargingDestination = "tether"
-			charging_Des_Button = tether_Power
+			charging_Des_Button_Text = tether_Power
 			print("stuff????")
 	pass
 
@@ -434,40 +436,40 @@ func power_Origin_Change(location):
 	
 	match location:
 		"systems":
-			if charging_Org_Button:
-				charging_Org_Button.add_theme_color_override("font_color", normFontColour)
-			charging_Org_Button = null
+			if charging_Org_Button_Text:
+				charging_Org_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Org_Button_Text = null
 			
 			chargingOrigin = "systems"
-			charging_Org_Button = systems_Power
+			charging_Org_Button_Text = systems_Power_Textbox
 		"collection":
-			if charging_Org_Button:
-				charging_Org_Button.add_theme_color_override("font_color", normFontColour)
-			charging_Org_Button = null
+			if charging_Org_Button_Text:
+				charging_Org_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Org_Button_Text = null
 			
 			chargingOrigin = "collection"
-			charging_Org_Button = collect_Power_Textbox
+			charging_Org_Button_Text = collect_Power_Textbox
 		"security":
-			if charging_Org_Button:
-				charging_Org_Button.add_theme_color_override("font_color", normFontColour)
-			charging_Org_Button = null
+			if charging_Org_Button_Text:
+				charging_Org_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Org_Button_Text = null
 			
 			chargingOrigin = "security"
-			charging_Org_Button = security_Power
+			charging_Org_Button_Text = security_Power_Textbox
 		"comms":
-			if charging_Org_Button:
-				charging_Org_Button.add_theme_color_override("font_color", normFontColour)
-			charging_Org_Button = null
+			if charging_Org_Button_Text:
+				charging_Org_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Org_Button_Text = null
 			
 			chargingOrigin = "comms"
-			charging_Org_Button = communications_Power
+			charging_Org_Button_Text = comms_Power_Textbox
 		"tether":
-			if charging_Org_Button:
-				charging_Org_Button.add_theme_color_override("font_color", normFontColour)
-			charging_Org_Button = null
+			if charging_Org_Button_Text:
+				charging_Org_Button_Text.add_theme_color_override("default_color", normFontColour)
+			charging_Org_Button_Text = null
 			
 			chargingOrigin = "tether"
-			charging_Org_Button = tether_Power
+			charging_Org_Button_Text = tether_Text
 	pass
 
 func change_Lerp_Positions():

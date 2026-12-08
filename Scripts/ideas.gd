@@ -46,7 +46,7 @@ func _process(delta: float) -> void:
 # Power Tab Ship UI (Connecting and updating, also diff texture for where power is going and coming)
 # Tab3 (communications panel, closing door, ship status, radar, its basically will be the repair panel from fnaf 3)
 # Door functionality (FINISHED) (not anymore i broke it) (import new ship model before trying to fix)
-# Start Screen (All buttons, lighting, transition between scenes) (settings need work) (Temp transition works)
+# Start Screen (All buttons, lighting)
 # Death Screen (Polish basically. also change fonts)
 # Music (Bandlab training arc coming up. or learn lmss)
 # Computer Polish (bgs, sounds, highlights, assets)
@@ -57,3 +57,8 @@ func _process(delta: float) -> void:
 #
 # 
 # Stand Up and walking section (maybe just a click and move section)
+
+
+# Things Done In Devlog
+# Tether Overlay
+# 

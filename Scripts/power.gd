@@ -516,6 +516,9 @@ func mites_Activity_Changed():
 	mitesActive = !mitesActive
 	print(mitesActive)
 
+func return_Ship_Position_Numeric():
+	pass
+
 
 
 

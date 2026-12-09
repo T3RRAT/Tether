@@ -32,6 +32,7 @@ var computerState = -1
 var inCutscene = false
 var inUserInterface = false
 var called_To_Change = 0
+var monsterAlternatePositions = 2
 
 var lvStatus = "normal"
 var session = 0
@@ -340,6 +341,7 @@ func _process(delta: float) -> void:
 			pulseCount += 1
 		print(pulseCount)
 		
+		secondMonsterSpawn()
 		
 		gradient.position.y = 1080.0
 		
@@ -504,7 +506,28 @@ func secondMonsterSpawn():
 	# Else
 	# Play animation and kill player, send to death screen.
 	
-	var location = randi_range(1,3)
+	#var location = randi_range(1,3)
+	
+	var location = computer.shipTab.call("return_Ship_Position_Numeric")
+	
+	if location == 0:
+		# We shall check where the ship is and then spawn the monster in that lane
+		# For higher difficulties we can lower kill timer, increase lanes attacked on average, and 
+		# Maybe an array to check and the index and each value will be a true or false?
+		
+		for i in monsterAlternatePositions:
+			print(i)
+			
+		
+		# .all() is pretty cool
+		pass
+	if location == 1:
+		
+		pass
+	if location == 2:
+		pass
+	
+	
 	
 
 func checkMonster():
@@ -513,11 +536,6 @@ func checkMonster():
 		monsterActive = false
 		monsterDisappearTimer.start()
 		pass
-
-func relocateShip(positionRelocate):
-	player.rotation.z = 1.2 * (shipPosition - position)
-	shipPosition = positionRelocate
-	pass
 
 func playerRotationSetter(location):
 	if location == 0:

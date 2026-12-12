@@ -32,12 +32,14 @@ var computerState = -1
 var inCutscene = false
 var inUserInterface = false
 var called_To_Change = 0
-var monsterAlternatePositions = 2
 
 var lvStatus = "normal"
 var session = 0
 var monsterAI = 20
 var monsterAggroAmount = 0
+
+var monsterAlternatePositions = 2
+var monster_Alt_Active_Position : Array[bool] = [false,false,false]
 
 # Monster 1 Objects
 @onready var monsterOne = $"Monster1 Items/Monster"
@@ -510,23 +512,25 @@ func secondMonsterSpawn():
 	
 	var location = computer.shipTab.call("return_Ship_Position_Numeric")
 	
+	
 	if location == 0:
 		# We shall check where the ship is and then spawn the monster in that lane
 		# For higher difficulties we can lower kill timer, increase lanes attacked on average, and 
 		# Maybe an array to check and the index and each value will be a true or false?
 		
-		for i in monsterAlternatePositions:
-			print(i)
-			
+		Array[location] = true
+		
 		
 		# .all() is pretty cool
 		pass
-	if location == 1:
-		
-		pass
-	if location == 2:
-		pass
 	
+	monster_Alt_Active_Position[location] = true
+	
+	var safe = randi_range(0,monsterAlternatePositions)
+	for i in monsterAlternatePositions:
+		if i == safe:
+			monster_Alt_Active_Position[i] = true
+		pass
 	
 	
 

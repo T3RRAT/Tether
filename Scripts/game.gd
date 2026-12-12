@@ -115,7 +115,7 @@ func _ready() -> void:
 	
 	computerButtonOrgPos = buttonComputer.position
 	computerButtonLerpIn = computerButtonOrgPos + Vector2(0, 580)
-	computerButtonLerpOut =computerButtonOrgPos - Vector2(0, 300)
+	computerButtonLerpOut = computerButtonOrgPos - Vector2(0, 300)
 	
 	lButtonOrg = buttonLeft.position
 	rButtonOrg = buttonRight.position
@@ -312,17 +312,25 @@ func _process(delta: float) -> void:
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut + Vector2(0, -200), delta * 6)
 		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
 		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
-	elif inRight == true:
-		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
-		if computerState != 1:
-			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
-	elif inLeft == true:
+	elif inUserInterface == true:
+		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
 		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
-		if computerState != 1:
-			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
-	elif not inLeft and not inRight:
+		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
+	elif inRight == false && inLeft == false:
 		buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
 		buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
+	elif inRight == true && inLeft == true:
+		buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
+		buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
+	elif inRight == true:
+		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
+		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
+	elif inLeft == true:
+		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
+		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
+	
+	
+	
 	
 	
 	# Handling Player Camera
@@ -332,11 +340,6 @@ func _process(delta: float) -> void:
 	
 	# Debug Command
 	if Input.is_action_just_pressed("Check"):
-		#print(player.rotation.y)
-		#print("^ = player rotation")
-		#print("below is cam rotation")
-		#print(cam.rotation.y)
-		#print("Cam location = %d" % camLocation)
 		if pulseCount >= 9:
 			pulseCount = 0
 		elif pulseCount < 9:
@@ -369,6 +372,7 @@ func _process(delta: float) -> void:
 				pulsing = true
 				
 				flashSound.play(0.38) # Number is here to make sure flash sound isnt delayed
+				# remember to change this when using new sfx
 				pulse_Timer.start()
 				pulse_Count.start()
 				checkMonster()
@@ -393,7 +397,6 @@ func _process(delta: float) -> void:
 			if inUserInterface:
 				if captchaActive == false:
 					computer.call("changeComputerTab", -1)
-				pass
 			elif inLeft == false:
 				camLocation -= 1
 				interactionMade()
@@ -518,7 +521,8 @@ func secondMonsterSpawn():
 		# For higher difficulties we can lower kill timer, increase lanes attacked on average, and 
 		# Maybe an array to check and the index and each value will be a true or false?
 		
-		Array[location] = true
+		print("Test test, does this work?")
+		
 		
 		
 		# .all() is pretty cool
@@ -526,11 +530,23 @@ func secondMonsterSpawn():
 	
 	monster_Alt_Active_Position[location] = true
 	
-	var safe = randi_range(0,monsterAlternatePositions)
-	for i in monsterAlternatePositions:
-		if i == safe:
-			monster_Alt_Active_Position[i] = true
-		pass
+	var safe
+	if randi_range(0, monsterAlternatePositions) == 1:
+		
+		safe = 1
+		monster_Alt_Active_Position[safe + 1] = false
+		monster_Alt_Active_Position[safe - 1] = false
+		print(monster_Alt_Active_Position)
+		
+			
+			# we essentially will make a square safe then mark the others unsafe
+			# we will always set the current position to be unsafe
+			# from there we shall randomly pick another slot to be unsafe
+			# we shall randomly select a random spot and then check if its the location
+			# if not then we shall assign it safe and set all the others unsafe
+			
+			# actually no we shall pick a safe spot, make sure its not location, and then mark others as danger
+			
 	
 	
 

@@ -60,5 +60,7 @@ func _process(delta: float) -> void:
 
 
 # Things Done In Devlog
-# Tether Overlay
+# Button for cam fixes
+
 # 
+# Things to do

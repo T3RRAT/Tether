@@ -64,13 +64,13 @@ func _process(_delta):
 		
 		# Computer will track if its paused, we shall then switch visibility on either thingie. 
 		# either the tabs or the pause
-		print("not gaming")
+		#print("not gaming")
 		tabs.visible = false
 		pause_Menu.visible = true
 		
 		
 	elif game.paused == false:
-		print("gaming")
+		#print("gaming")
 		tabs.visible = true
 		pause_Menu.visible = false
 	

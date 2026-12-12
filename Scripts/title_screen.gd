@@ -100,6 +100,7 @@ var visNotClear = Color(1.0, 1.0, 1.0, 1.0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	center_Vision = Elements_Control_Position
 	target_Vision = center_Vision
 	CRT_Filter.visible = true
@@ -137,7 +138,7 @@ func _process(delta: float) -> void:
 	
 	#camera.position = lerp(camera.position, originalPosition.position + cam_Offset, delta * 1)
 	
-	
+	gradient.scale.y = screen_Size.y
 	
 	# will constantly point towards the show regardless of its position
 	spotlight_For_Ship.look_at(light_Pointer.global_position)

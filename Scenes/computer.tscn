@@ -154,7 +154,6 @@ grow_vertical = 2
 script = ExtResource("2_tn5d3")
 
 [node name="Power" type="TextureRect" parent="TabContainer" unique_id=678326908]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -173,10 +172,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -1229.0
-offset_top = -119.0
-offset_right = -864.0
-offset_bottom = -60.999756
+offset_left = -1233.0
+offset_top = -112.0
+offset_right = -868.0
+offset_bottom = -53.999756
 grow_horizontal = 0
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -1168,6 +1167,7 @@ text = "Lerping So Hard
 I live laugh lerp"
 
 [node name="Tab3" type="TextureRect" parent="TabContainer" unique_id=1568788166]
+visible = false
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0

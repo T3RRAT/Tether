@@ -308,7 +308,6 @@ wait_time = 0.1
 
 [node name="Player Lerp Position" type="MeshInstance3D" parent="." unique_id=1867483037]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0)
-visible = false
 mesh = SubResource("CapsuleMesh_g4v7s")
 
 [node name="Player Camera" type="Camera3D" parent="." unique_id=952425825]
@@ -417,13 +416,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 [node name="Tether Ship wip18" parent="Ship" unique_id=1007080931 instance=ExtResource("4_7nbq1")]
 
 [node name="Purple Light" type="OmniLight3D" parent="Ship" unique_id=348939154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8673491, 0.94401395)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58870506, 4.7507505)
+visible = false
 light_color = Color(0.36862746, 0, 0.62352943, 1)
+light_energy = 1.5
+light_size = 0.1
+omni_range = 10.0
 omni_attenuation = 2.0
 
 [node name="Yellow Light" type="OmniLight3D" parent="Ship" unique_id=16834530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1)
-light_color = Color(0.902198, 0.8014088, 0.52845573, 1)
+light_color = Color(0.9254354, 0.7659061, 0.73975813, 1)
 
 [node name="Flash Sound" type="AudioStreamPlayer3D" parent="Ship" unique_id=826372398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6191205, -1.637995)
@@ -440,6 +443,7 @@ visible = false
 
 [node name="Purple Light2" type="OmniLight3D" parent="Ship" unique_id=655640410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7011389, 8.006902)
+visible = false
 light_color = Color(0.36862746, 0, 0.62352943, 1)
 
 [node name="Light Front" type="AreaLight3D" parent="Ship" unique_id=986365459]
@@ -544,6 +548,7 @@ mesh = SubResource("ArrayMesh_81klo")
 
 [node name="Cosmic Web" type="Node3D" parent="." unique_id=719769931]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+visible = false
 
 [node name="Layer1" type="MeshInstance3D" parent="Cosmic Web" unique_id=887636457]
 material_override = SubResource("ORMMaterial3D_rvt02")
@@ -589,6 +594,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Tutorial Items" type="Node3D" parent="." unique_id=1886025973]
+
+[node name="Tut Cam" type="Camera3D" parent="Tutorial Items" unique_id=1429589722]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 4.1766963)
 
 [connection signal="timeout" from="Player Timers/Cam Move Timer" to="." method="_on_cam_move_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Pulse Timer" to="." method="_on_pulse_timer_timeout"]

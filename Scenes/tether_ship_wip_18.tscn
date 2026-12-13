@@ -2,10 +2,37 @@
 
 [ext_resource type="PackedScene" uid="uid://e1s2y3b5lonh" path="res://Scenes/Tether Ship wip18.fbx" id="1_dgrhv"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_07cxn"]
+transparency = 1
+blend_mode = 2
+
 [node name="Tether Ship wip18" unique_id=1007080931 instance=ExtResource("1_dgrhv")]
 
 [node name="Armature" parent="." index="4" unique_id=1456442707]
 visible = false
+
+[node name="Skeleton3D" parent="Armature" index="0" unique_id=557883723]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
 
 [node name="Bar1" parent="." index="5" unique_id=1500511396]
 visible = false
@@ -27,6 +54,9 @@ visible = false
 
 [node name="Computer" parent="." index="17" unique_id=684847062]
 visible = false
+
+[node name="Door" parent="." index="18" unique_id=1224700760]
+surface_material_override/1 = SubResource("StandardMaterial3D_07cxn")
 
 [node name="Hinge1" parent="." index="22" unique_id=137840614]
 visible = false

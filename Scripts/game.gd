@@ -20,7 +20,9 @@ var lButtonLerp
 var rButtonOrg
 var rButtonLerp
 
-var tut = false
+var playerPosition
+var playerRotation
+var tut = true
 var paused = false
 
 var tether_Power_Drain = 0
@@ -105,8 +107,25 @@ var notScanningMaterial = StandardMaterial3D.new()
 @onready var cosmic_web_colour_ctrl = $"Cosmic Web/SubViewport/Colour Control"
 var colourMult = 0
 
+
+# Tutorial Items
+@onready var tutorial_Cam = $"Tutorial Items/Tut Cam"
+
+
+
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	playerPosition = player.position
+	playerRotation = player.rotation_degrees
+	
+	
+	if tut == true:
+		tutorial_Cam.make_current()
+		player.rotation_degrees = player.rotation_degrees 
+	
 	lightLeft.light_energy = 0
 	lightRight.light_energy = 0
 	
@@ -338,6 +357,13 @@ func _process(delta: float) -> void:
 	cam.rotation.y = lerp_angle(cam.rotation.y, player.rotation.y, 0.2)
 	cam.rotation.z = lerp(cam.rotation.z, player.rotation.z, 0.1)
 	
+	tutorial_Cam.rotation.x = lerp_angle(tutorial_Cam.rotation.x, player.rotation.x, 0.2)
+	tutorial_Cam.rotation.y = lerp_angle(tutorial_Cam.rotation.y, player.rotation.y, 0.2)
+	tutorial_Cam.rotation.z = lerp(tutorial_Cam.rotation.z, player.rotation.z, 0.1)
+	
+	
+	
+	
 	# Debug Command
 	if Input.is_action_just_pressed("Check"):
 		if pulseCount >= 9:
@@ -558,24 +584,31 @@ func checkMonster():
 		pass
 
 func playerRotationSetter(location):
-	if location == 0:
-		player.rotation_degrees = Vector3(15, 0, 0)
-	elif location == -1:
-		player.rotation_degrees = Vector3(7.5, 90, 0)
-	elif location == 1:
-		player.rotation_degrees = Vector3(7.5, -110, 0)
-	elif location == 2:
-		player.rotation_degrees = Vector3(0, 180, 0)
-	else: # yo what even is this shipPosition times location even for
-		player.rotation_degrees = Vector3(0, 0, shipPosition * location)
+	if tut == false:
+		if location == 0:
+			player.rotation_degrees = Vector3(15, 0, 0)
+		elif location == -1:
+			player.rotation_degrees = Vector3(7.5, 90, 0)
+		elif location == 1:
+			player.rotation_degrees = Vector3(7.5, -110, 0)
+		elif location == 2:
+			player.rotation_degrees = Vector3(0, 180, 0)
+		else: # yo what even is this shipPosition times location even for
+			player.rotation_degrees = Vector3(0, 0, shipPosition * location)
+	elif tut == true:
+		if location == 0:
+			player.rotation_degrees = Vector3(0,0,0)
+		elif location == -1:
+			player.rotation_degrees = Vector3(0,0,0)
+		elif location == 1:
+			player.rotation_degrees = Vector3(0,0,0)
+		elif location == 2:
+			player.rotation_degrees = Vector3(0,0,0)
 
 func interactionMade():
 	buttonInteract = true
 	camMoveTimer.start()
-
-func updateCamera():
-	#player.rotation_degrees = Vector3(0, player.rotation_degrees + mouse, 0)
-	pass
+	
 
 
 # Functions that are called by inner scenes. i really need to learn if there is some better way of doing this

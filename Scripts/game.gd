@@ -22,7 +22,7 @@ var rButtonLerp
 
 var playerPosition
 var playerRotation
-var tut = true
+var tut = false
 var paused = false
 
 var tether_Power_Drain = 0
@@ -124,7 +124,6 @@ func _ready() -> void:
 	
 	if tut == true:
 		tutorial_Cam.make_current()
-		player.rotation_degrees = player.rotation_degrees 
 	
 	lightLeft.light_energy = 0
 	lightRight.light_energy = 0
@@ -182,11 +181,14 @@ func _ready() -> void:
 	gradient.visible = true
 	gradient.position.y = 1080.0
 	
+	player.rotation.x = 0
+	
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	
 	#transition when starting game 
 	if transitionBack == false:
@@ -335,18 +337,18 @@ func _process(delta: float) -> void:
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
 		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
 		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
-	elif inRight == false && inLeft == false:
-		buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
-		buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
-	elif inRight == true && inLeft == true:
-		buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
-		buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
-	elif inRight == true:
-		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
-		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
-	elif inLeft == true:
-		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
-		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
+	#elif inRight == false && inLeft == false:
+	#	buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
+	#	buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
+	#elif inRight == true && inLeft == true:
+	#	buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
+	#	buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
+	#elif inRight == true:
+	#	buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
+	#	buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
+	#elif inLeft == true:
+	#	buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
+	#	buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
 	
 	
 	
@@ -413,7 +415,6 @@ func _process(delta: float) -> void:
 			doorClose = !doorClose
 			interactionMade()
 			print(doorClose)
-			
 	else:
 		lightLeft.light_energy = lerp(lightLeft.light_energy, 0.0, delta * 6)
 		lightRight.light_energy = lerp(lightRight.light_energy, 0.0, delta * 6)

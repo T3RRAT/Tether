@@ -9,7 +9,7 @@ var inLeft = false
 var pulsing = false
 var monsterActive = false
 var captchaActive = false
-var doorClose = false
+var doorClose = true
 
 var computerButtonOrgPos = null
 var computerButtonLerpIn = null
@@ -22,7 +22,7 @@ var rButtonLerp
 
 var playerPosition
 var playerRotation
-var tut = false
+var tut = true
 var paused = false
 
 var tether_Power_Drain = 0
@@ -109,7 +109,7 @@ var colourMult = 0
 
 
 # Tutorial Items
-@onready var tutorial_Cam = $"Tutorial Items/Tut Cam"
+@onready var tutorial_Cam = $"Click Move Section/Tutorial Items/Tut Cam"
 
 
 

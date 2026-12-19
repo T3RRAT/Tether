@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bnovfotu1ea5c"]
 
 [ext_resource type="Script" uid="uid://c0ai2ccmfn65p" path="res://Scripts/game.gd" id="1_ebmjs"]
-[ext_resource type="Script" uid="uid://ba18p500231no" path="res://Scripts/click_move_section.gd" id="2_7nbq1"]
+[ext_resource type="Script" uid="uid://ba18p500231no" path="res://Scripts/cm_section_tut.gd" id="2_7nbq1"]
 [ext_resource type="Script" uid="uid://78kfiqyemgwu" path="res://Scripts/2d_overlay_game.gd" id="2_iivbl"]
 [ext_resource type="AudioStream" uid="uid://3j7r724r0f5" path="res://flash-beacon.mp3" id="2_qxrlw"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="3_rku1e"]
@@ -20,6 +20,9 @@
 [ext_resource type="ArrayMesh" uid="uid://cy5svo68eg4rw" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 7.obj" id="16_vm72l"]
 [ext_resource type="ArrayMesh" uid="uid://bvcdcwsduv622" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 8.obj" id="17_22asu"]
 [ext_resource type="ArrayMesh" uid="uid://d0favp8h1pwu0" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 9.obj" id="18_fkdbe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7nbq1"]
+size = Vector3(2, 2.6541748, 0.11621094)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 rings = 6
@@ -430,6 +433,37 @@ script = ExtResource("1_ebmjs")
 [node name="Click Move Section" type="Node3D" parent="." unique_id=1947949019]
 script = ExtResource("2_7nbq1")
 
+[node name="Tutorial Items" type="Node3D" parent="Click Move Section" unique_id=1886025973]
+
+[node name="Tut Cam" type="Camera3D" parent="Click Move Section/Tutorial Items" unique_id=1429589722]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 4.1766963)
+
+[node name="Tut Camera Lerp" type="Marker3D" parent="Click Move Section/Tutorial Items" unique_id=1684997630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.177)
+
+[node name="Door Area tut" type="Area3D" parent="Click Move Section/Tutorial Items" unique_id=1807404753]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Click Move Section/Tutorial Items/Door Area tut" unique_id=1957470734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1729126, 1.8)
+shape = SubResource("BoxShape3D_7nbq1")
+
+[node name="Marker3D" type="Marker3D" parent="Click Move Section/Tutorial Items/Door Area tut" unique_id=245983547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.309, 2.738)
+gizmo_extents = 0.9
+
+[node name="Interact Timer" type="Timer" parent="Click Move Section/Tutorial Items" unique_id=10077267]
+
+[node name="2D Tutorial Stuff" type="Control" parent="Click Move Section/Tutorial Items" unique_id=2002495858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="tut animation" type="AnimationPlayer" parent="Click Move Section/Tutorial Items" unique_id=1701049623]
+
 [node name="Player Timers" type="Node" parent="." unique_id=1981865248]
 
 [node name="Cam Move Timer" type="Timer" parent="Player Timers" unique_id=252281486]
@@ -443,6 +477,7 @@ wait_time = 0.1
 
 [node name="Player Lerp Position" type="MeshInstance3D" parent="." unique_id=1867483037]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0)
+visible = false
 mesh = SubResource("CapsuleMesh_g4v7s")
 
 [node name="Player Camera" type="Camera3D" parent="." unique_id=952425825]
@@ -452,6 +487,7 @@ fov = 70.0
 script = SubResource("GDScript_1l0tm")
 
 [node name="2D Overlay" type="Node2D" parent="." unique_id=1101883087]
+visible = false
 script = ExtResource("2_iivbl")
 
 [node name="Control" type="Control" parent="2D Overlay" unique_id=1281495045]
@@ -551,7 +587,6 @@ environment = SubResource("Environment_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 
 [node name="Tether Ship wip18" parent="Ship" unique_id=1007080931 instance=ExtResource("4_7nbq1")]
-visible = false
 
 [node name="Purple Light" type="OmniLight3D" parent="Ship" unique_id=348939154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58870506, 4.7507505)
@@ -614,8 +649,19 @@ transform = Transform3D(130, 0, 0, 0, 130, -5.6824806e-06, 0, 5.6824806e-06, 130
 mesh = SubResource("ArrayMesh_7nbq1")
 surface_material_override/1 = SubResource("StandardMaterial3D_exi56")
 
+[node name="AreaLight3D" type="AreaLight3D" parent="Ship" unique_id=2028383097]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -2, 0.6, -1.3)
+light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
+light_energy = 2.0
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="Ship" unique_id=660066970]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2, 0.6, -1.3)
+light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
+light_energy = 2.0
+
 [node name="Computer Items" type="Node3D" parent="." unique_id=1150376009]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
+visible = false
 
 [node name="Computer" parent="Computer Items" unique_id=129153883 instance=ExtResource("4_wowpa")]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 1.35, -1.5)
@@ -734,11 +780,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Tutorial Items" type="Node3D" parent="." unique_id=1886025973]
-
-[node name="Tut Cam" type="Camera3D" parent="Tutorial Items" unique_id=1429589722]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 4.1766963)
-
+[connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
+[connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]
+[connection signal="timeout" from="Click Move Section/Tutorial Items/Interact Timer" to="Click Move Section" method="_on_interact_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Cam Move Timer" to="." method="_on_cam_move_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Pulse Timer" to="." method="_on_pulse_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Pulse Count Timer" to="." method="_on_pulse_count_timer_timeout"]

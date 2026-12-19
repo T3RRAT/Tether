@@ -43,6 +43,11 @@ var monsterAggroAmount = 0
 var monsterAlternatePositions = 2
 var monster_Alt_Active_Position : Array[bool] = [false,false,false]
 
+
+
+# Misc Objects
+@onready var ambiance = $"Player Camera/Ambiance"
+
 # Monster 1 Objects
 @onready var monsterOne = $"Monster1 Items/Monster"
 @onready var monsterPositionActive = $"Monster1 Items/Active Position"
@@ -110,8 +115,7 @@ var colourMult = 0
 
 # Tutorial Items
 @onready var tutorial_Cam = $"Click Move Section/Tutorial Items/Tut Cam"
-
-
+@onready var tut_lerp = $"Click Move Section/Tutorial Items/Tut Camera Lerp"
 
 
 
@@ -183,12 +187,14 @@ func _ready() -> void:
 	
 	player.rotation.x = 0
 	
+	
+	
+	
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
 	
 	#transition when starting game 
 	if transitionBack == false:
@@ -359,9 +365,6 @@ func _process(delta: float) -> void:
 	cam.rotation.y = lerp_angle(cam.rotation.y, player.rotation.y, 0.2)
 	cam.rotation.z = lerp(cam.rotation.z, player.rotation.z, 0.1)
 	
-	tutorial_Cam.rotation.x = lerp_angle(tutorial_Cam.rotation.x, player.rotation.x, 0.2)
-	tutorial_Cam.rotation.y = lerp_angle(tutorial_Cam.rotation.y, player.rotation.y, 0.2)
-	tutorial_Cam.rotation.z = lerp(tutorial_Cam.rotation.z, player.rotation.z, 0.1)
 	
 	
 	
@@ -588,23 +591,35 @@ func playerRotationSetter(location):
 	if tut == false:
 		if location == 0:
 			player.rotation_degrees = Vector3(15, 0, 0)
+			tut_lerp.rotation_degrees = Vector3(0, 180, 0)
+			#tut_lerp.rotate_y(180)
 		elif location == -1:
 			player.rotation_degrees = Vector3(7.5, 90, 0)
+			tut_lerp.rotation_degrees = Vector3(0, -90, 0)
+			#tut_lerp.rotate_y(-90)
 		elif location == 1:
 			player.rotation_degrees = Vector3(7.5, -110, 0)
+			tut_lerp.rotation_degrees = Vector3(0, 90, 0)
+			#tut_lerp.rotate_y(90)
 		elif location == 2:
 			player.rotation_degrees = Vector3(0, 180, 0)
+			tut_lerp.rotation_degrees = Vector3(0, 0, 0)
+			#tut_lerp.rotate_y(0)
 		else: # yo what even is this shipPosition times location even for
 			player.rotation_degrees = Vector3(0, 0, shipPosition * location)
 	elif tut == true:
 		if location == 0:
-			player.rotation_degrees = Vector3(0,0,0)
+			#player.rotation_degrees = Vector3(0,0,0)
+			tut_lerp.rotation_degrees = Vector3(0, 180, 0)
 		elif location == -1:
-			player.rotation_degrees = Vector3(0,0,0)
+			#player.rotation_degrees = Vector3(0,0,0)
+			tut_lerp.rotation_degrees = Vector3(0, -90, 0)
 		elif location == 1:
-			player.rotation_degrees = Vector3(0,0,0)
+			#player.rotation_degrees = Vector3(0,0,0)
+			tut_lerp.rotation_degrees = Vector3(0, 90, 0)
 		elif location == 2:
-			player.rotation_degrees = Vector3(0,0,0)
+			#player.rotation_degrees = Vector3(0,0,0)
+			tut_lerp.rotation_degrees = Vector3(0, 0, 0)
 
 func interactionMade():
 	buttonInteract = true

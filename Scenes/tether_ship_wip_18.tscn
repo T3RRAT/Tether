@@ -46,12 +46,6 @@ visible = false
 [node name="Bar4" parent="." index="8" unique_id=2051746641]
 visible = false
 
-[node name="Chair Seat" parent="." index="15" unique_id=956868688]
-visible = false
-
-[node name="Chair Swivel" parent="." index="16" unique_id=1033214959]
-visible = false
-
 [node name="Computer" parent="." index="17" unique_id=684847062]
 visible = false
 

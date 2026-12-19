@@ -480,6 +480,12 @@ shape = SubResource("BoxShape3D_7nbq1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.309, 2.738)
 gizmo_extents = 0.9
 
+[node name="SpotLight3D" type="SpotLight3D" parent="Click Move Section/Tutorial Items/Door Area tut" unique_id=1064782421]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.2887843, 2.2560532)
+light_energy = 0.3
+spot_attenuation = 3.05
+spot_angle = 35.61378
+
 [node name="2D Tutorial Stuff" type="Control" parent="Click Move Section/Tutorial Items" unique_id=2002495858]
 layout_mode = 3
 anchors_preset = 15
@@ -489,6 +495,83 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Use A & D" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=1324740308]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -13.0
+offset_right = 66.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -126)
+theme_override_font_sizes/font_size = 40
+text = "Use A/D To Look Around"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D" unique_id=1707273629]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -13.0
+offset_right = 66.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 40)
+theme_override_font_sizes/font_size = 30
+text = "0/2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Turnaround With S" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=425790573]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -13.0
+offset_right = 66.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -126)
+theme_override_font_sizes/font_size = 40
+text = "Turn Around Using S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Count" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S" unique_id=1804510236]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -13.0
+offset_right = 66.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 40)
+theme_override_font_sizes/font_size = 30
+text = "0/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="tut animation" type="AnimationPlayer" parent="Click Move Section/Tutorial Items" unique_id=1701049623]
 libraries/ = SubResource("AnimationLibrary_exi56")
 
@@ -497,6 +580,7 @@ wait_time = 6.0
 one_shot = true
 
 [node name="Unnessasary flash" type="ColorRect" parent="Click Move Section/Tutorial Items" unique_id=96974803]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -509,15 +593,32 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7332666, -5.4459696)
 visible = false
 pixel_size = 0.015
 offset = Vector2(0, 80)
-billboard = 1
 render_priority = 2
 text = "Tet her"
 font_size = 300
-outline_size = 30
 uppercase = true
 
 [node name="Title Timer" type="Timer" parent="Click Move Section/Tutorial Items/Title Card or smthing" unique_id=53069759]
+wait_time = 2.5
 one_shot = true
+
+[node name="Final Timer" type="Timer" parent="Click Move Section/Tutorial Items" unique_id=1416218968]
+wait_time = 2.0
+one_shot = true
+
+[node name="Area Lights" type="Node3D" parent="Click Move Section/Tutorial Items" unique_id=1697605402]
+
+[node name="AreaLight3D" type="AreaLight3D" parent="Click Move Section/Tutorial Items/Area Lights" unique_id=2028383097]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -2, 0.6, -2)
+light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
+light_energy = 2.0
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="Click Move Section/Tutorial Items/Area Lights" unique_id=660066970]
+transform = Transform3D(-0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, -0.7071068, 2, 0.6, -2)
+light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
+light_energy = 2.0
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Click Move Section/Tutorial Items" unique_id=1812581660]
 
 [node name="Player Timers" type="Node" parent="." unique_id=1981865248]
 
@@ -545,7 +646,6 @@ script = SubResource("GDScript_1l0tm")
 transform = Transform3D(1, 0, -1.3315805e-07, 0, 1, 0, 1.3315805e-07, 0, 1, -2.8995373e-07, 0, 2.1775155)
 stream = ExtResource("3_exi56")
 volume_db = -16.073
-autoplay = true
 panning_strength = 3.0
 bus = &"Music"
 playback_type = 1
@@ -652,20 +752,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 
 [node name="Tether Ship wip18" parent="Ship" unique_id=1007080931 instance=ExtResource("4_7nbq1")]
 
-[node name="Purple Light" type="OmniLight3D" parent="Ship" unique_id=348939154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58870506, 4.7507505)
-visible = false
-light_color = Color(0.36862746, 0, 0.62352943, 1)
-light_energy = 1.5
-light_size = 0.1
-omni_range = 10.0
-omni_attenuation = 2.0
-
-[node name="Yellow Light" type="OmniLight3D" parent="Ship" unique_id=16834530]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1)
-visible = false
-light_color = Color(0.9254354, 0.7659061, 0.73975813, 1)
-
 [node name="Flash Sound" type="AudioStreamPlayer3D" parent="Ship" unique_id=826372398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6191205, -1.637995)
 visible = false
@@ -678,27 +764,6 @@ current = true
 
 [node name="Tether Ship wip9" parent="Ship" unique_id=1559811814 instance=ExtResource("4_1l0tm")]
 visible = false
-
-[node name="Purple Light2" type="OmniLight3D" parent="Ship" unique_id=655640410]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7011389, 8.006902)
-visible = false
-light_color = Color(0.36862746, 0, 0.62352943, 1)
-
-[node name="Light Front" type="AreaLight3D" parent="Ship" unique_id=986365459]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.966663, 1.727072)
-visible = false
-light_color = Color(0.60807794, 0.59392583, 1, 1)
-light_bake_mode = 1
-shadow_enabled = true
-area_range = 3.051
-
-[node name="Light Front2" type="AreaLight3D" parent="Ship" unique_id=145910651]
-transform = Transform3D(1, 0, 0, 0, 0.12998958, 0.99151534, 0, -0.99151534, 0.12998958, 0, 1.808503, 3.1534212)
-visible = false
-light_color = Color(0.87025595, 0.6218875, 0.96399003, 1)
-light_bake_mode = 1
-shadow_enabled = true
-area_range = 3.0
 
 [node name="Prism" type="MeshInstance3D" parent="Ship" unique_id=451739118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.195396)
@@ -714,15 +779,41 @@ transform = Transform3D(130, 0, 0, 0, 130, -5.6824806e-06, 0, 5.6824806e-06, 130
 mesh = SubResource("ArrayMesh_7nbq1")
 surface_material_override/1 = SubResource("StandardMaterial3D_exi56")
 
-[node name="AreaLight3D" type="AreaLight3D" parent="Ship" unique_id=2028383097]
-transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -2, 0.6, -1.3)
-light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
-light_energy = 2.0
+[node name="Lights" type="Node3D" parent="Ship" unique_id=1621687367]
+visible = false
 
-[node name="AreaLight3D2" type="AreaLight3D" parent="Ship" unique_id=660066970]
-transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, 2, 0.6, -1.3)
-light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
-light_energy = 2.0
+[node name="Light Front" type="AreaLight3D" parent="Ship/Lights" unique_id=986365459]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.966663, 1.727072)
+visible = false
+light_color = Color(0.60807794, 0.59392583, 1, 1)
+light_bake_mode = 1
+shadow_enabled = true
+area_range = 3.051
+
+[node name="Light Front2" type="AreaLight3D" parent="Ship/Lights" unique_id=145910651]
+transform = Transform3D(1, 0, 0, 0, 0.12998958, 0.99151534, 0, -0.99151534, 0.12998958, 0, 1.808503, 3.1534212)
+visible = false
+light_color = Color(0.87025595, 0.6218875, 0.96399003, 1)
+light_bake_mode = 1
+shadow_enabled = true
+area_range = 3.0
+
+[node name="Purple Light2" type="OmniLight3D" parent="Ship/Lights" unique_id=655640410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7011389, 8.006902)
+visible = false
+light_color = Color(0.36862746, 0, 0.62352943, 1)
+
+[node name="Purple Light" type="OmniLight3D" parent="Ship/Lights" unique_id=348939154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58870506, 4.7507505)
+light_color = Color(0.36862746, 0, 0.62352943, 1)
+light_energy = 1.5
+light_size = 0.1
+omni_range = 10.0
+omni_attenuation = 2.0
+
+[node name="Yellow Light" type="OmniLight3D" parent="Ship/Lights" unique_id=16834530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1)
+light_color = Color(0.9254354, 0.7659061, 0.73975813, 1)
 
 [node name="Computer Items" type="Node3D" parent="." unique_id=1150376009]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
@@ -848,6 +939,7 @@ grow_vertical = 2
 [connection signal="animation_finished" from="Click Move Section/Tutorial Items/tut animation" to="Click Move Section" method="_on_tut_animation_animation_finished"]
 [connection signal="timeout" from="Click Move Section/Tutorial Items/Door timer" to="Click Move Section" method="_on_door_timer_timeout"]
 [connection signal="timeout" from="Click Move Section/Tutorial Items/Title Card or smthing/Title Timer" to="Click Move Section" method="_on_title_timer_timeout"]
+[connection signal="timeout" from="Click Move Section/Tutorial Items/Final Timer" to="Click Move Section" method="_on_final_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Cam Move Timer" to="." method="_on_cam_move_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Pulse Timer" to="." method="_on_pulse_timer_timeout"]
 [connection signal="timeout" from="Player Timers/Pulse Count Timer" to="." method="_on_pulse_count_timer_timeout"]

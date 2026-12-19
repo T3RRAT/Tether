@@ -66,6 +66,7 @@ var monster_Alt_Active_Position : Array[bool] = [false,false,false]
 @onready var player = $"Player Lerp Position"
 @onready var flashSound = $"Ship/Flash Sound"
 @onready var door = $Ship/Door
+@onready var light_container = $Ship/Lights
 var doorClosePos = null
 var doorOpenPos = Vector3(-2,0,2.6)
 
@@ -396,7 +397,7 @@ func _process(delta: float) -> void:
 	
 	# Handling Pulse Mechanic and Inputs
 	if Input.get_action_strength("Confirm Action"):
-		if camLocation == 0 && (pulsing == false):
+		if camLocation == 0 && (pulsing == false) && tut == false:
 			if inCutscene == false && inUserInterface == false:
 				lightLeft.light_energy = 40
 				lightRight.light_energy = 40
@@ -407,13 +408,13 @@ func _process(delta: float) -> void:
 				pulse_Timer.start()
 				pulse_Count.start()
 				checkMonster()
-		elif inUserInterface == true && called_To_Change <= 0:
+		elif inUserInterface == true && called_To_Change <= 0 && tut == false:
 			called_To_Change = called_To_Change + 1
 			computer.call("callChangeTrueShipPosition")
 			captchaActive = true
 		# If we facing the back, we shall close da door
 		# not sure why this isnt working
-		elif camLocation == 2 && buttonInteract == false:
+		elif camLocation == 2 && buttonInteract == false && tut == false:
 			# alternate door location and activate a variable saying that security power is draining from dis
 			doorClose = !doorClose
 			interactionMade()

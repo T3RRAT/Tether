@@ -534,8 +534,11 @@ text = "0/2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Finished p1" type="Timer" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D" unique_id=1269407585]
+one_shot = true
+
 [node name="Turnaround With S" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=425790573]
-visible = false
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -572,6 +575,8 @@ theme_override_font_sizes/font_size = 30
 text = "0/1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Finished p2" type="Timer" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S" unique_id=884130289]
 
 [node name="tut animation" type="AnimationPlayer" parent="Click Move Section/Tutorial Items" unique_id=1701049623]
 libraries/ = SubResource("AnimationLibrary_exi56")
@@ -939,6 +944,8 @@ grow_vertical = 2
 
 [connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
 [connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]
+[connection signal="timeout" from="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D/Finished p1" to="Click Move Section" method="_on_finished_p_1_timeout"]
+[connection signal="timeout" from="Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S/Finished p2" to="Click Move Section" method="_on_finished_p_2_timeout"]
 [connection signal="animation_finished" from="Click Move Section/Tutorial Items/tut animation" to="Click Move Section" method="_on_tut_animation_animation_finished"]
 [connection signal="timeout" from="Click Move Section/Tutorial Items/Door timer" to="Click Move Section" method="_on_door_timer_timeout"]
 [connection signal="timeout" from="Click Move Section/Tutorial Items/Title Card or smthing/Title Timer" to="Click Move Section" method="_on_title_timer_timeout"]

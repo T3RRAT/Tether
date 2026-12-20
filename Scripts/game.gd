@@ -164,8 +164,6 @@ func _ready() -> void:
 	doorClosePos = door.global_position
 	doorOpenPos = doorClosePos - Vector3(1.5, 0, 0)
 	
-	#print(rad_to_deg(1))
-	
 	
 	scanningWebMaterial.emission_enabled = true
 	scanningWebMaterial.emission_texture = cosmic_web_viewport

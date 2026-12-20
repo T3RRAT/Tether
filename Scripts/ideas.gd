@@ -60,7 +60,7 @@ func _process(delta: float) -> void:
 
 
 # Things Done In Devlog
-# Button for cam fixes
+# Tutorial Text and Prompts
 
 # 
 # Things to do

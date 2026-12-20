@@ -218,6 +218,9 @@ func callChangeTrueShipPosition():
 func click_Captcha_Finished():
 	game.call("clickCap_Computer_Game")
 
+func check_if_tut_true():
+	return (game.tut)
+
 
 func _on_return_to_menu_pressed() -> void:
 	

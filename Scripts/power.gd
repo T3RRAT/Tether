@@ -7,7 +7,7 @@ var mitesActive = false
 @onready var uiCount_Timer = $"UI Timer"
 
 @onready var inner_Menu = $"Drop Down/Inner Menu"
-@onready var computer = $"../../../.."
+@onready var computer = $"../.."
 @onready var dropDown_Button = $"Drop Down"
 
 @onready var systems_Power = $"Drop Down/Inner Menu/SystemsL"
@@ -534,27 +534,27 @@ func _on_drop_down_pressed() -> void:
 
 
 func _on_power_drain_timer_timeout() -> void:
-	
-	if systemsPower <= 100 && systemsPower > 0:
-		systemsPower -= 0.1
-	elif systemsPower > 100:
-		systemsPower -= 0.2
-	
-	if collectionPower <= 100 && collectionPower > 0:
-		collectionPower -= 0.5
-	elif collectionPower > 100:
-		collectionPower -= 1
-	
-	
-	if securityPower <= 100 && securityPower > 0:
-		securityPower -= 0.1
-	elif securityPower > 100:
-		securityPower -= 0.2
-	
-	if communicationsPower <= 100 && communicationsPower > 0:
-		communicationsPower -= 0.1
-	elif communicationsPower > 100:
-		communicationsPower -= 0.2
+	if computer.call("check_if_tut_true") == false:
+		if systemsPower <= 100 && systemsPower > 0:
+			systemsPower -= 0.1
+		elif systemsPower > 100:
+			systemsPower -= 0.2
+		
+		if collectionPower <= 100 && collectionPower > 0:
+			collectionPower -= 0.5
+		elif collectionPower > 100:
+			collectionPower -= 1
+		
+		
+		if securityPower <= 100 && securityPower > 0:
+			securityPower -= 0.1
+		elif securityPower > 100:
+			securityPower -= 0.2
+		
+		if communicationsPower <= 100 && communicationsPower > 0:
+			communicationsPower -= 0.1
+		elif communicationsPower > 100:
+			communicationsPower -= 0.2
 	
 	#tetherPower -= 0.1 * powerDrainMultipler
 	

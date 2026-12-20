@@ -23,9 +23,11 @@ var rim_mat = preload("res://Scenes/Hovering Material.material")
 
 @onready var label_a_d = $"Tutorial Items/2D Tutorial Stuff/Use A & D"
 @onready var a_d_count = $"Tutorial Items/2D Tutorial Stuff/Use A & D/Count"
+@onready var p1_tut_timer = $"Tutorial Items/2D Tutorial Stuff/Use A & D/Finished p1"
 
 @onready var label_s = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S"
 @onready var s_count = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S/Count"
+@onready var p2_tut_timer = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S/Finished p2"
 
 var light_energy_max = 0.3
 
@@ -39,10 +41,16 @@ var turn_title_trans := false
 
 var tut_text_counter := 0
 var left_and_right_count = 0
+var called_timer_label_1 = false
 var left_yes := false
 var right_yes := false
 
-var turn_around_count := 1
+var count_a_d_finished = false
+var count_turnaround_finished = false
+var turnaround_yes := false
+
+var turn_around_count = 0
+var called_timer_label_2 = false
 
 var trans = Color(1,1,1,0)
 var cis = Color(1,1,1,1)
@@ -107,25 +115,44 @@ func _process(delta: float) -> void:
 	
 	
 	
-	if Input.is_action_just_pressed("Go Left") and left_yes == false:
-		if game.inLeft == true:
-			left_yes = true
-			left_and_right_count += 1
-	if Input.is_action_just_pressed("Go Right") and right_yes == false:
-		if game.inRight == true:
-			left_yes = true
-			left_and_right_count += 1
+	if game.inLeft == true && left_yes == false:
+		left_and_right_count += 1
+		left_yes = true
+	if game.inRight == true && right_yes == false:
+		left_and_right_count += 1
+		right_yes = true
 	
-	if left_and_right_count >= 2:
+	if game.inRight == true && game.inLeft == true && turnaround_yes == false:
 		
+		turn_around_count += 1
+		turnaround_yes = true
 		
+	
+	
+	if left_and_right_count >= 2 && called_timer_label_1 == false:
 		
-		pass
+		p1_tut_timer.start()
+		called_timer_label_1 = true
+		
+	if turn_around_count >= 1 && called_timer_label_2 == false:
+		
+		p2_tut_timer.start()
+		called_timer_label_2 = true
+		
 	
 	
 	
 	# Label Text Stuff
-	a_d_count.text = (type_convert(left_and_right_count, TYPE_STRING) + "/2")
+	a_d_count.text = type_convert(left_and_right_count, TYPE_STRING) + "/2"
+	s_count.text = type_convert(turn_around_count, TYPE_STRING) + "/1"
+	
+	if count_a_d_finished == true && count_turnaround_finished == false:
+		label_a_d.offset_transform_position.y = lerp(label_a_d.offset_transform_position.y, 60.0, delta * 2)
+		label_s.modulate = lerp(label_s.modulate, cis, delta * 2)
+	if count_a_d_finished == true && count_turnaround_finished == true:
+		label_a_d.offset_transform_position.y = lerp(label_a_d.offset_transform_position.y, 60.0, delta * 2)
+		label_s.offset_transform_position.y = lerp(label_s.offset_transform_position.y, 60.0, delta * 2)
+	
 	
 	pass
 
@@ -187,4 +214,18 @@ func _on_title_timer_timeout() -> void:
 func _on_final_timer_timeout() -> void:
 	visible = false
 	set_script(null)
+	pass # Replace with function body.
+
+
+func _on_finished_p_1_timeout() -> void:
+	
+	count_a_d_finished = true
+	
+	pass # Replace with function body.
+
+
+func _on_finished_p_2_timeout() -> void:
+	
+	count_turnaround_finished = true
+	
 	pass # Replace with function body.

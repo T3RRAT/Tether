@@ -21,6 +21,12 @@ var rim_mat = preload("res://Scenes/Hovering Material.material")
 @onready var area_lights = $"Tutorial Items/Area Lights"
 @onready var final_timer = $"Tutorial Items/Final Timer"
 
+@onready var label_a_d = $"Tutorial Items/2D Tutorial Stuff/Use A & D"
+@onready var a_d_count = $"Tutorial Items/2D Tutorial Stuff/Use A & D/Count"
+
+@onready var label_s = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S"
+@onready var s_count = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S/Count"
+
 var light_energy_max = 0.3
 
 var mouse_in = false
@@ -31,7 +37,8 @@ var at_final_pos := false
 
 var turn_title_trans := false
 
-var left_and_right_count := 0
+var tut_text_counter := 0
+var left_and_right_count = 0
 var left_yes := false
 var right_yes := false
 
@@ -87,8 +94,10 @@ func _process(delta: float) -> void:
 		# Also add sounds (NEED TO)
 		# Turn off the door highlight (DONE)
 		# We have audio play reporting of situation
+			# Audio Script:
+				# Hello, uh this thing should be working now. Sorry for late notice but we need to
+				# make this snappy. why am i writing this here go to obsidian fool
 		# subtitles
-		# 
 		
 	
 	unnessasary_flash_rect.color = lerp(unnessasary_flash_rect.color, trans, delta * 2)
@@ -98,8 +107,25 @@ func _process(delta: float) -> void:
 	
 	
 	
+	if Input.is_action_just_pressed("Go Left") and left_yes == false:
+		if game.inLeft == true:
+			left_yes = true
+			left_and_right_count += 1
+	if Input.is_action_just_pressed("Go Right") and right_yes == false:
+		if game.inRight == true:
+			left_yes = true
+			left_and_right_count += 1
+	
+	if left_and_right_count >= 2:
+		
+		
+		
+		pass
 	
 	
+	
+	# Label Text Stuff
+	a_d_count.text = (type_convert(left_and_right_count, TYPE_STRING) + "/2")
 	
 	pass
 

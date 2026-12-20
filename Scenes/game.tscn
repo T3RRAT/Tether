@@ -487,6 +487,7 @@ spot_attenuation = 3.05
 spot_angle = 35.61378
 
 [node name="2D Tutorial Stuff" type="Control" parent="Click Move Section/Tutorial Items" unique_id=2002495858]
+modulate = Color(1, 1, 1, 0.25500003)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -619,6 +620,8 @@ light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
 light_energy = 2.0
 
 [node name="Footsteps" type="AudioStreamPlayer3D" parent="Click Move Section/Tutorial Items" unique_id=1812581660]
+
+[node name="Rustling for looking" type="AudioStreamPlayer3D" parent="Click Move Section/Tutorial Items" unique_id=405986545]
 
 [node name="Player Timers" type="Node" parent="." unique_id=1981865248]
 

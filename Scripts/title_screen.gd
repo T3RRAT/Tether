@@ -286,10 +286,6 @@ func _on_misc_settings_pressed() -> void:
 	
 
 
-func _on_title_to_game_timer_timeout() -> void:
-	get_tree().change_scene_to_file("res://Scenes/game.tscn")
-	pass # Replace with function body.
-
 
 func _on_info_panel_pressed() -> void:
 	print("nah aint got no info")
@@ -298,4 +294,8 @@ func _on_info_panel_pressed() -> void:
 	misc_control.visible = false
 	info_control.visible = true
 	
+
+
+func _on_title_to_game_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://Scenes/game.tscn")
 	pass # Replace with function body.

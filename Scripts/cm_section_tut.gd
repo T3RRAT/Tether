@@ -30,6 +30,8 @@ var rim_mat = preload("res://Scenes/Hovering Material.material")
 @onready var s_count = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S/Count"
 @onready var p2_tut_timer = $"Tutorial Items/2D Tutorial Stuff/Turnaround With S/Finished p2"
 
+@onready var label_spacebar = $"Tutorial Items/2D Tutorial Stuff/Pulse with Space"
+
 var light_energy_max = 0.3
 
 var mouse_in = false
@@ -87,16 +89,19 @@ func _process(delta: float) -> void:
 		door_light_highlight.light_energy = lerp(door_light_highlight.light_energy, 0.0, delta * 2)
 	
 	if game.tut == true:
-		if Input.is_action_just_pressed("Confirm Action") && at_final_pos == true:
-			print("tut p1 finished biyatch")
-			game.camLocation = 0
-			game.ambiance.play()
-			unnessasary_flash_rect.color = cis
-			title.visible = true
-			title_timer.start()
-			area_lights.visible = false
-			game.light_container.visible = true
-			game.tut = false
+		if at_final_pos == true:
+			label_spacebar.modulate = lerp(label_spacebar.modulate, cis, delta * 2)
+			if Input.is_action_just_pressed("Confirm Action"):
+				print("tut p1 finished biyatch")
+				game.camLocation = 0
+				game.ambiance.play()
+				unnessasary_flash_rect.color = cis
+				label_spacebar.visible = false
+				title.visible = true
+				title_timer.start()
+				area_lights.visible = false
+				game.light_container.visible = true
+				game.tut = false
 		
 		# maybe a flash as lights all turn on (DONE)
 		# then we have game name flash and scale downwards and backwards as transparency turns up (DONE)
@@ -156,6 +161,9 @@ func _process(delta: float) -> void:
 		label_s.offset_transform_position.y = lerp(label_s.offset_transform_position.y, 60.0, delta * 2)
 	
 	
+	
+	
+	
 	pass
 
 
@@ -199,6 +207,7 @@ func _on_tut_animation_animation_finished(anim_name: StringName) -> void:
 	game.computer.visible = true
 	at_final_pos = true
 	computer_items.visible = true
+	
 	
 	pass # Replace with function body.
 

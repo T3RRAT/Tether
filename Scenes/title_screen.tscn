@@ -34,7 +34,7 @@ shader_parameter/roll_speed = 2.0
 shader_parameter/roll_size = 10.000000475
 shader_parameter/roll_variation = 1.8
 shader_parameter/distort_intensity = 0.030000001425
-shader_parameter/aberration = 0.010000047974999982
+shader_parameter/aberration = 0.01000004797499998
 shader_parameter/noise_opacity = 0.0010000000475
 shader_parameter/noise_speed = 5.0
 shader_parameter/static_noise_intensity = 0.0
@@ -501,6 +501,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Info Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=835586931]
+visible = false
 anchors_preset = 0
 offset_left = 540.0
 offset_right = 1280.0

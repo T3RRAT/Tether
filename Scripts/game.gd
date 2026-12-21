@@ -512,7 +512,9 @@ func _process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Esc"):
 		get_tree().paused
-		#get_tree().paused
+		# so pausing the tree will pause most game functions. Now I just want to make the pause menu thing?
+		# Ill pull up a seperate computer that is inside of the pause worker node that has process on always
+		# 
 		
 	
 	

@@ -63,10 +63,7 @@ func _process(delta: float) -> void:
 
 
 # Things Done In Devlog
-# Text stuff
-# Worked on models ig. looks pretty bad
-# Fixed overlays (i set position to 0 as changing the size now has the overlays shrink from the center)
-# 
+# pause menu work
 
 
 # Convo 1:

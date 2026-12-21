@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://yh8c3r78w887"]
+
+[ext_resource type="Script" uid="uid://b3ybmfu3w5o32" path="res://Scripts/computer_pause.gd" id="1_iowqx"]
+[ext_resource type="Texture2D" uid="uid://cvibl2ok65msu" path="res://Assets/Unused/XeroLinux-Desktop-1600x905.webp" id="2_s2fxq"]
+[ext_resource type="Texture2D" uid="uid://d0qqr3qgc2il7" path="res://Assets/Unused/gtfo-terminal.jpg" id="3_sb2u5"]
+[ext_resource type="Texture2D" uid="uid://be82rufk2v2ik" path="res://Assets/Unused/gtfo panel commands.webp" id="4_86cso"]
+[ext_resource type="FontFile" uid="uid://kjmjcpjfw3c1" path="res://Assets/monogram-extended-italic.ttf" id="5_s2fxq"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_5fbd4"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8p3nl"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_461db"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_5fbd4")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_8p3nl")
+
+[sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_461db")
+size = Vector2(1.28, 0.72)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3cxpa"]
+data = PackedVector3Array(0.705, -0.405, 0, -0.705, -0.405, 0, 0.705, 0.405, 0, -0.705, -0.405, 0, -0.705, 0.405, 0, 0.705, 0.405, 0)
+
+[node name="Computer Pause" type="Node3D" unique_id=129153883]
+script = ExtResource("1_iowqx")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1590787459]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1772993787]
+size = Vector3(1.48, 0.92, 0.1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=316805959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06)
+operation = 2
+size = Vector3(1.28, 0.72, 0.1)
+
+[node name="Quad Front Comp" type="MeshInstance3D" parent="." unique_id=359092796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.013243794)
+mesh = SubResource("QuadMesh_g4v7s")
+
+[node name="Area3D" type="Area3D" parent="Quad Front Comp" unique_id=186926410]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Quad Front Comp/Area3D" unique_id=1803618872]
+shape = SubResource("ConcavePolygonShape3D_3cxpa")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=778372070]
+size = Vector2i(1280, 720)
+
+[node name="Computer Glow" type="AreaLight3D" parent="." unique_id=4207594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15957811)
+light_energy = 0.5
+light_volumetric_fog_energy = 0.0
+light_specular = 0.0
+area_range = 0.209
+area_size = Vector2(1.3374095, 0.735)
+
+[node name="Pause Menu" type="Control" parent="." unique_id=1429672028]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Linux Settings" type="Control" parent="Pause Menu" unique_id=969847301]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="References" type="Control" parent="Pause Menu/Linux Settings" unique_id=658441623]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ref linux" type="Sprite2D" parent="Pause Menu/Linux Settings/References" unique_id=1891107619]
+visible = false
+position = Vector2(167.00002, 446.99997)
+scale = Vector2(1.6602015, 1.6602014)
+texture = ExtResource("2_s2fxq")
+
+[node name="ref gfto terminal" type="Sprite2D" parent="Pause Menu/Linux Settings/References" unique_id=57165380]
+visible = false
+position = Vector2(622, 447.00003)
+scale = Vector2(0.8270874, 0.82708734)
+texture = ExtResource("3_sb2u5")
+
+[node name="ref gfto commands" type="Sprite2D" parent="Pause Menu/Linux Settings/References" unique_id=706548777]
+visible = false
+position = Vector2(723, 399)
+scale = Vector2(1.1629539, 1.1629537)
+texture = ExtResource("4_86cso")
+
+[node name="Left Panel Top" type="Panel" parent="Pause Menu/Linux Settings" unique_id=953368541]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1111.0
+offset_bottom = -549.0
+grow_vertical = 2
+
+[node name="Info Text" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Top" unique_id=1689318752]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 454.0
+offset_bottom = 171.0
+theme_override_font_sizes/normal_font_size = 24
+text = "---------------------
+Textra OS vWeek9
+---------------------
+Press [ESC] to exit
+Type \"HELP\" for info
+Type \"COMMANDS\" to recieve a list of commands.
+
+\\\\Root\\COMMANDS\\"
+fit_content = true
+
+[node name="Left Panel Bot" type="Panel" parent="Pause Menu/Linux Settings" unique_id=616561929]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 171.0
+offset_right = 238.0
+grow_vertical = 2
+
+[node name="Commands" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=1255850242]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_right = 238.0
+offset_bottom = 495.0
+theme_override_font_sizes/normal_font_size = 24
+text = "HELP
+
+COMMANDS
+
+SETTINGS
+
+EXIT
+
+QUERY"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Settings" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=1740987224]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 238.0
+offset_bottom = 495.0
+theme_override_font_sizes/normal_font_size = 24
+text = "HELP
+
+COMMANDS
+
+BACK
+
+GAMEPLAY
+
+AUDIO
+
+
+
+
+
+
+MISC"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Middle Panel" type="Panel" parent="Pause Menu/Linux Settings" unique_id=762990853]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -402.0
+offset_top = 171.0
+offset_right = 471.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Commands" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=346891109]
+visible = false
+layout_mode = 0
+offset_right = 873.0
+offset_bottom = 358.0
+theme_override_font_sizes/normal_font_size = 24
+text = "Shows help screen
+
+Shows command list in current bin
+
+Opens Settings panel
+
+Exit terminal and resume game
+
+Query for detailed information about certain objects or objectives
+Usage: QUERY [Name]
+Attributes:
+[Name]
+Example: QUERY Tether"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Settings" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=1247919627]
+layout_mode = 0
+offset_right = 873.0
+offset_bottom = 358.0
+theme_override_fonts/italics_font = ExtResource("5_s2fxq")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+bbcode_enabled = true
+text = "Shows help screen
+
+Shows command list in current bin
+
+Return to previous bin
+
+Opens gameplay screen
+
+Changes audio level of listed bus
+Usage: AUDIO [BUS],[LEVEL]
+[color= red]Attributes: [/color]
+[Bus]: \"Master\", \"SFX\", \"Music\"
+[Level]: 1-100
+Example: AUDIO Master,67"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Right Panel Top" type="Panel" parent="Pause Menu/Linux Settings" unique_id=290590087]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -169.0
+offset_bottom = -309.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Right Panel Bot" type="Panel" parent="Pause Menu/Linux Settings" unique_id=1430292806]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -169.0
+offset_top = 411.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Normal Settings" type="Control" parent="Pause Menu" unique_id=452486713]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

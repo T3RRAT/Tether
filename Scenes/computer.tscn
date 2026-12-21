@@ -144,6 +144,7 @@ shape = SubResource("ConcavePolygonShape3D_3cxpa")
 size = Vector2i(1280, 720)
 
 [node name="TabContainer" type="Control" parent="." unique_id=433158865]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 3
 anchors_preset = 15
@@ -410,6 +411,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -552,7 +554,6 @@ texture = SubResource("GradientTexture2D_3gngh")
 offset = Vector2(5, 0)
 
 [node name="Power Drain Timer" type="Timer" parent="TabContainer/Power" unique_id=1324947469]
-wait_time = 0.2
 autostart = true
 
 [node name="Power Charge Timer" type="Timer" parent="TabContainer/Power" unique_id=1648483263]
@@ -1294,7 +1295,6 @@ area_range = 0.209
 area_size = Vector2(1.3374095, 0.735)
 
 [node name="Pause Menu" type="Control" parent="." unique_id=1429672028]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

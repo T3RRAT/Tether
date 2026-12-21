@@ -62,7 +62,7 @@ var wireLerpPos
 
 
 var powerDrainMultipler = 1
-var powerDrainSpeed = 0.1
+var powerDrainSpeed = 0.6
 
 var tetherDrainMultipler = 10
 
@@ -173,15 +173,19 @@ func _process(delta: float) -> void:
 	# Power Overlays
 	systemsOverlaySize = Vector2(systems_Power.size.x * (systemsPower / 100), systems_Power.size.y)
 	percent_overlay_systems.size = systemsOverlaySize
+	percent_overlay_systems.position = Vector2(0, 0)
 	
 	securityOverlaySize = Vector2(security_Power.size.x * (securityPower / 100), security_Power.size.y)
 	percent_overlay_security.size = securityOverlaySize
+	percent_overlay_security.position = Vector2(0, 0)
 	
 	commsOverlaySize = Vector2(communications_Power.size.x * (communicationsPower / 100), communications_Power.size.y)
 	percent_overlay_comms.size = commsOverlaySize
+	percent_overlay_comms.position = Vector2(0, 0)
 	
 	collectOverlaySize = Vector2(collection_Power.size.x * (collectionPower / 100), 36)
 	percent_overlay_collect.size = collectOverlaySize
+	percent_overlay_collect.position = Vector2(0, 0)
 	
 	# fix this later i just cant rn (i cna rn) (nvm) (reworked!)
 	if tetherPower <= 30:
@@ -189,7 +193,7 @@ func _process(delta: float) -> void:
 		percent_overlay_tether.modulate = lerp(Color(1.0,0,0,0), Color(1,0,0,0.8 * value), 1)
 	else:
 		percent_overlay_tether.modulate = Color(1,0,0,0)
-		
+	
 	
 	
 	

@@ -22,8 +22,20 @@ var rButtonLerp
 
 var playerPosition
 var playerRotation
+
+
+
+
+
+
 var tut = true
-var paused = false
+
+
+
+
+
+
+
 
 var tether_Power_Drain = 0
 var powerTransfering = false
@@ -46,7 +58,11 @@ var monster_Alt_Active_Position : Array[bool] = [false,false,false]
 
 
 # Misc Objects
+@onready var main = $Main
+
 @onready var ambiance = $"Player Camera/Ambiance"
+@onready var click_move_section_node = $"Click Move Section"
+@onready var norm_listener = $"Player Camera/Normal Listener"
 
 # Monster 1 Objects
 @onready var monsterOne = $"Monster1 Items/Monster"
@@ -93,13 +109,12 @@ var pulseCount = 0
 var meshArray
 
 # Computer Objects
+@onready var computer_items = $"Computer Items"
 @onready var computer = $"Computer Items/Computer"
 @onready var computerDownPos = $"Computer Items/Computer Down Pos"
 @onready var computerUpPos = $"Computer Items/Computer Up Pos"
 
 # 2D Objects
-@onready var buttonLeft = $"2D Overlay/Control/CanvasLayer/Left Button"
-@onready var buttonRight = $"2D Overlay/Control/CanvasLayer/Right Button"
 @onready var buttonComputer = $"2D Overlay/Control/CanvasLayer/ComputerButton"
 
 
@@ -115,8 +130,11 @@ var colourMult = 0
 
 
 # Tutorial Items
+@onready var tut_items = $"Click Move Section/Tutorial Items"
+@onready var tut_items2d = $"Click Move Section/Tutorial Items/2D Tutorial Stuff"
 @onready var tutorial_Cam = $"Click Move Section/Tutorial Items/Tut Cam"
 @onready var tut_lerp = $"Click Move Section/Tutorial Items/Tut Camera Lerp"
+@onready var tut_listener = $"Click Move Section/Tutorial Items/Tut Cam/tut listener"
 
 
 
@@ -128,7 +146,18 @@ func _ready() -> void:
 	
 	
 	if tut == true:
+		tut_items.visible = true
+		tut_items2d.visible = true
+		tut_listener.make_current()
 		tutorial_Cam.make_current()
+		light_container.visible = false
+		computer_items.visible = false
+	else:
+		tut_items.visible = false
+		tut_items2d.visible = false
+		light_container.visible = true
+		norm_listener.make_current()
+	
 	
 	lightLeft.light_energy = 0
 	lightRight.light_energy = 0
@@ -140,11 +169,7 @@ func _ready() -> void:
 	computerButtonLerpIn = computerButtonOrgPos + Vector2(0, 580)
 	computerButtonLerpOut = computerButtonOrgPos - Vector2(0, 300)
 	
-	lButtonOrg = buttonLeft.position
-	rButtonOrg = buttonRight.position
 	
-	lButtonLerp = buttonLeft.position + Vector2(-120, 0)
-	rButtonLerp = buttonRight.position + Vector2(120, 0)
 	
 	# used later for accessing each layer of the mesh
 	meshArray = {
@@ -336,24 +361,8 @@ func _process(delta: float) -> void:
 	# Handle Camera Buttons
 	if inCutscene == true:
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut + Vector2(0, -200), delta * 6)
-		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
-		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
 	elif inUserInterface == true:
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
-		buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
-		buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
-	#elif inRight == false && inLeft == false:
-	#	buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
-	#	buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
-	#elif inRight == true && inLeft == true:
-	#	buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
-	#	buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
-	#elif inRight == true:
-	#	buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
-	#	buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
-	#elif inLeft == true:
-	#	buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
-	#	buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, delta * 6)
 	
 	
 	
@@ -502,9 +511,15 @@ func _process(delta: float) -> void:
 	
 	
 	if Input.is_action_just_pressed("Esc"):
-		paused = !paused
+		get_tree().paused
 		#get_tree().paused
 		
+	
+	
+	
+	
+	
+	# Handle Subtitles and Text
 	
 	
 	

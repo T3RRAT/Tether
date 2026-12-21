@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ba18p500231no" path="res://Scripts/cm_section_tut.gd" id="2_7nbq1"]
 [ext_resource type="Script" uid="uid://78kfiqyemgwu" path="res://Scripts/2d_overlay_game.gd" id="2_iivbl"]
 [ext_resource type="AudioStream" uid="uid://3j7r724r0f5" path="res://flash-beacon.mp3" id="2_qxrlw"]
+[ext_resource type="AudioStream" uid="uid://dw4q8xnsvh0he" path="res://Assets/Sounds/Sound Effects/step_dirt_walk_02.wav" id="3_7t8sx"]
 [ext_resource type="AudioStream" uid="uid://15mx85hov28j" path="res://Assets/Sounds/Ambience/amb_factory_loop_02.wav" id="3_exi56"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="3_rku1e"]
 [ext_resource type="PackedScene" uid="uid://ccpul2arf6dn3" path="res://Scenes/tether_ship_wip_9.tscn" id="4_1l0tm"]
@@ -457,36 +458,47 @@ emission = Color(1, 1, 1, 1)
 [node name="Game" type="Node3D" unique_id=314259388]
 script = ExtResource("1_ebmjs")
 
-[node name="Click Move Section" type="Node3D" parent="." unique_id=1947949019]
+[node name="Main" type="Node" parent="." unique_id=89289809]
+
+[node name="Click Move Section" type="Node3D" parent="Main" unique_id=1947949019]
 script = ExtResource("2_7nbq1")
 
-[node name="Tutorial Items" type="Node3D" parent="Click Move Section" unique_id=1886025973]
+[node name="Tutorial Items" type="Node3D" parent="Main/Click Move Section" unique_id=1886025973]
 
-[node name="Tut Cam" type="Camera3D" parent="Click Move Section/Tutorial Items" unique_id=1429589722]
+[node name="Tut Cam" type="Camera3D" parent="Main/Click Move Section/Tutorial Items" unique_id=1429589722]
 transform = Transform3D(1, 0, -1.3315805e-07, 0, 1, 0, 1.3315805e-07, 0, 1, 0, 0, 4.177)
+metadata/_edit_lock_ = true
 
-[node name="Tut Camera Lerp" type="MeshInstance3D" parent="Click Move Section/Tutorial Items" unique_id=1499282389]
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Main/Click Move Section/Tutorial Items/Tut Cam" unique_id=1812581660]
+transform = Transform3D(1, 0, 1.3315805e-07, 0, 1, 0, -1.3315805e-07, 0, 1, 0, 0, 0)
+stream = ExtResource("3_7t8sx")
+volume_db = -30.0
+
+[node name="tut listener" type="AudioListener3D" parent="Main/Click Move Section/Tutorial Items/Tut Cam" unique_id=1628695849]
+current = true
+
+[node name="Tut Camera Lerp" type="MeshInstance3D" parent="Main/Click Move Section/Tutorial Items" unique_id=1499282389]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 4.177)
 visible = false
 mesh = SubResource("BoxMesh_7nbq1")
 
-[node name="Door Area tut" type="Area3D" parent="Click Move Section/Tutorial Items" unique_id=1807404753]
+[node name="Door Area tut" type="Area3D" parent="Main/Click Move Section/Tutorial Items" unique_id=1807404753]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Click Move Section/Tutorial Items/Door Area tut" unique_id=1957470734]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Main/Click Move Section/Tutorial Items/Door Area tut" unique_id=1957470734]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1729126, 1.8)
 shape = SubResource("BoxShape3D_7nbq1")
 
-[node name="Marker3D" type="Marker3D" parent="Click Move Section/Tutorial Items/Door Area tut" unique_id=245983547]
+[node name="Marker3D" type="Marker3D" parent="Main/Click Move Section/Tutorial Items/Door Area tut" unique_id=245983547]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.309, 2.738)
 gizmo_extents = 0.9
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Click Move Section/Tutorial Items/Door Area tut" unique_id=1064782421]
+[node name="SpotLight3D" type="SpotLight3D" parent="Main/Click Move Section/Tutorial Items/Door Area tut" unique_id=1064782421]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 1.2887843, 2.2560532)
 light_energy = 0.3
 spot_attenuation = 3.05
 spot_angle = 35.61378
 
-[node name="2D Tutorial Stuff" type="Control" parent="Click Move Section/Tutorial Items" unique_id=2002495858]
+[node name="2D Tutorial Stuff" type="Control" parent="Main/Click Move Section/Tutorial Items" unique_id=2002495858]
 modulate = Color(1, 1, 1, 0.25500003)
 layout_mode = 3
 anchors_preset = 15
@@ -496,7 +508,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Use A & D" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=1324740308]
+[node name="Use A & D" type="Label" parent="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=1324740308]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -515,7 +527,7 @@ text = "Use A/D To Look Around"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Count" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D" unique_id=1707273629]
+[node name="Count" type="Label" parent="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D" unique_id=1707273629]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -534,10 +546,10 @@ text = "0/2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Finished p1" type="Timer" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D" unique_id=1269407585]
+[node name="Finished p1" type="Timer" parent="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D" unique_id=1269407585]
 one_shot = true
 
-[node name="Turnaround With S" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=425790573]
+[node name="Turnaround With S" type="Label" parent="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff" unique_id=425790573]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 7
@@ -557,7 +569,7 @@ text = "Turn Around Using S"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Count" type="Label" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S" unique_id=1804510236]
+[node name="Count" type="Label" parent="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S" unique_id=1804510236]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -576,16 +588,16 @@ text = "0/1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Finished p2" type="Timer" parent="Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S" unique_id=884130289]
+[node name="Finished p2" type="Timer" parent="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S" unique_id=884130289]
 
-[node name="tut animation" type="AnimationPlayer" parent="Click Move Section/Tutorial Items" unique_id=1701049623]
+[node name="tut animation" type="AnimationPlayer" parent="Main/Click Move Section/Tutorial Items" unique_id=1701049623]
 libraries/ = SubResource("AnimationLibrary_exi56")
 
-[node name="Door timer" type="Timer" parent="Click Move Section/Tutorial Items" unique_id=1594303681]
+[node name="Door timer" type="Timer" parent="Main/Click Move Section/Tutorial Items" unique_id=1594303681]
 wait_time = 6.0
 one_shot = true
 
-[node name="Unnessasary flash" type="ColorRect" parent="Click Move Section/Tutorial Items" unique_id=96974803]
+[node name="Unnessasary flash" type="ColorRect" parent="Main/Click Move Section/Tutorial Items" unique_id=96974803]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -594,7 +606,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Title Card or smthing" type="Label3D" parent="Click Move Section/Tutorial Items" unique_id=98536042]
+[node name="Title Card or smthing" type="Label3D" parent="Main/Click Move Section/Tutorial Items" unique_id=98536042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7332666, -5.4459696)
 visible = false
 pixel_size = 0.015
@@ -604,53 +616,50 @@ text = "Tet her"
 font_size = 300
 uppercase = true
 
-[node name="Title Timer" type="Timer" parent="Click Move Section/Tutorial Items/Title Card or smthing" unique_id=53069759]
+[node name="Title Timer" type="Timer" parent="Main/Click Move Section/Tutorial Items/Title Card or smthing" unique_id=53069759]
 wait_time = 2.5
 one_shot = true
 
-[node name="Final Timer" type="Timer" parent="Click Move Section/Tutorial Items" unique_id=1416218968]
+[node name="Final Timer" type="Timer" parent="Main/Click Move Section/Tutorial Items" unique_id=1416218968]
 wait_time = 2.0
 one_shot = true
 
-[node name="Area Lights" type="Node3D" parent="Click Move Section/Tutorial Items" unique_id=1697605402]
+[node name="Area Lights" type="Node3D" parent="Main/Click Move Section/Tutorial Items" unique_id=1697605402]
 
-[node name="AreaLight3D" type="AreaLight3D" parent="Click Move Section/Tutorial Items/Area Lights" unique_id=2028383097]
+[node name="AreaLight3D" type="AreaLight3D" parent="Main/Click Move Section/Tutorial Items/Area Lights" unique_id=2028383097]
 transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -2, 0.6, -2)
 light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
 light_energy = 2.0
 
-[node name="AreaLight3D2" type="AreaLight3D" parent="Click Move Section/Tutorial Items/Area Lights" unique_id=660066970]
+[node name="AreaLight3D2" type="AreaLight3D" parent="Main/Click Move Section/Tutorial Items/Area Lights" unique_id=660066970]
 transform = Transform3D(-0.7071068, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, -0.7071068, 2, 0.6, -2)
 light_color = Color(0.21172845, 0.14233077, 0.46538895, 1)
 light_energy = 2.0
 
-[node name="Footsteps" type="AudioStreamPlayer3D" parent="Click Move Section/Tutorial Items" unique_id=1812581660]
+[node name="Rustling for looking" type="AudioStreamPlayer3D" parent="Main/Click Move Section/Tutorial Items" unique_id=405986545]
 
-[node name="Rustling for looking" type="AudioStreamPlayer3D" parent="Click Move Section/Tutorial Items" unique_id=405986545]
+[node name="Player Timers" type="Node" parent="Main" unique_id=1981865248]
 
-[node name="Player Timers" type="Node" parent="." unique_id=1981865248]
-
-[node name="Cam Move Timer" type="Timer" parent="Player Timers" unique_id=252281486]
+[node name="Cam Move Timer" type="Timer" parent="Main/Player Timers" unique_id=252281486]
 unique_name_in_owner = true
 wait_time = 0.3
 
-[node name="Pulse Timer" type="Timer" parent="Player Timers" unique_id=2049504237]
+[node name="Pulse Timer" type="Timer" parent="Main/Player Timers" unique_id=2049504237]
 
-[node name="Pulse Count Timer" type="Timer" parent="Player Timers" unique_id=30837792]
+[node name="Pulse Count Timer" type="Timer" parent="Main/Player Timers" unique_id=30837792]
 wait_time = 0.1
 
-[node name="Player Lerp Position" type="MeshInstance3D" parent="." unique_id=1867483037]
+[node name="Player Lerp Position" type="MeshInstance3D" parent="Main" unique_id=1867483037]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0)
 visible = false
 mesh = SubResource("CapsuleMesh_g4v7s")
 
-[node name="Player Camera" type="Camera3D" parent="." unique_id=952425825]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30869603, 0)
-visible = false
+[node name="Player Camera" type="Camera3D" parent="Main" unique_id=952425825]
+transform = Transform3D(1, 0, 0, 0, 0.9659259, -0.25881907, 0, 0.25881907, 0.9659258, 0, 0.30869603, 0)
 current = true
 script = SubResource("GDScript_1l0tm")
 
-[node name="Ambiance" type="AudioStreamPlayer3D" parent="Player Camera" unique_id=1972565399]
+[node name="Ambiance" type="AudioStreamPlayer3D" parent="Main/Player Camera" unique_id=1972565399]
 transform = Transform3D(1, 0, -1.3315805e-07, 0, 1, 0, 1.3315805e-07, 0, 1, -2.8995373e-07, 0, 2.1775155)
 stream = ExtResource("3_exi56")
 volume_db = -16.073
@@ -658,10 +667,14 @@ panning_strength = 3.0
 bus = &"Music"
 playback_type = 1
 
-[node name="2D Overlay" type="Node2D" parent="." unique_id=1101883087]
+[node name="Normal Listener" type="AudioListener3D" parent="Main/Player Camera" unique_id=1179562327]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881907, 0, -0.25881907, 0.9659259, 0, -0.29817745, 0.07989642)
+current = true
+
+[node name="2D Overlay" type="Node2D" parent="Main" unique_id=1101883087]
 script = ExtResource("2_iivbl")
 
-[node name="Control" type="Control" parent="2D Overlay" unique_id=1281495045]
+[node name="Control" type="Control" parent="Main/2D Overlay" unique_id=1281495045]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -669,9 +682,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay/Control" unique_id=1219470983]
+[node name="CanvasLayer" type="CanvasLayer" parent="Main/2D Overlay/Control" unique_id=1219470983]
 
-[node name="Left Button" type="Button" parent="2D Overlay/Control/CanvasLayer" unique_id=534802264]
+[node name="Left Button" type="Button" parent="Main/2D Overlay/Control/CanvasLayer" unique_id=534802264]
 visible = false
 anchors_preset = 4
 anchor_top = 0.5
@@ -684,7 +697,7 @@ scale = Vector2(0.7, 0.8)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/normal = SubResource("StyleBoxFlat_piu5q")
 
-[node name="Right Button" type="Button" parent="2D Overlay/Control/CanvasLayer" unique_id=288830261]
+[node name="Right Button" type="Button" parent="Main/2D Overlay/Control/CanvasLayer" unique_id=288830261]
 visible = false
 anchors_preset = 6
 anchor_left = 1.0
@@ -700,7 +713,7 @@ scale = Vector2(0.7, 0.8)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/normal = SubResource("StyleBoxFlat_461db")
 
-[node name="ComputerButton" type="Button" parent="2D Overlay/Control/CanvasLayer" unique_id=1433246067]
+[node name="ComputerButton" type="Button" parent="Main/2D Overlay/Control/CanvasLayer" unique_id=1433246067]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -712,25 +725,88 @@ offset_bottom = 104.0
 grow_horizontal = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_tn5d3")
 
-[node name="Cursor Sprite" type="Sprite2D" parent="2D Overlay" unique_id=2125843429]
+[node name="Cursor Sprite" type="Sprite2D" parent="Main/2D Overlay" unique_id=2125843429]
 z_index = 3
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("3_rku1e")
 offset = Vector2(54, 54)
 
-[node name="Gradient" type="Sprite2D" parent="2D Overlay" unique_id=1193009234]
+[node name="Gradient" type="Sprite2D" parent="Main/2D Overlay" unique_id=1193009234]
 z_index = 15
 position = Vector2(640, -512)
 rotation = 1.5707964
 scale = Vector2(1.4, 1280)
 texture = SubResource("GradientTexture1D_g4v7s")
 
-[node name="Black" type="Sprite2D" parent="2D Overlay/Gradient" unique_id=1369883769]
+[node name="Black" type="Sprite2D" parent="Main/2D Overlay/Gradient" unique_id=1369883769]
 position = Vector2(-756.9428, 0)
 scale = Vector2(3.1011157, 1)
 texture = SubResource("GradientTexture1D_yf5fn")
 
-[node name="FlashLightLeft" type="SpotLight3D" parent="." unique_id=1914040452]
+[node name="Subtitles" type="Control" parent="Main" unique_id=664552580]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Subtitles 1" type="RichTextLabel" parent="Main/Subtitles" unique_id=2124956661]
+visible = false
+clip_contents = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -342.0
+offset_top = -40.0
+offset_right = 342.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -126)
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+theme_override_font_sizes/bold_italics_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_font_sizes/mono_font_size = 40
+bbcode_enabled = true
+text = "Test Stuff [wave amp=50.0 freq=2.0 connected=1]text[/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitles 2" type="RichTextLabel" parent="Main/Subtitles" unique_id=743725530]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -342.0
+offset_top = -40.0
+offset_right = 342.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -126)
+theme_override_font_sizes/normal_font_size = 40
+theme_override_font_sizes/bold_font_size = 40
+theme_override_font_sizes/bold_italics_font_size = 40
+theme_override_font_sizes/italics_font_size = 40
+theme_override_font_sizes/mono_font_size = 40
+bbcode_enabled = true
+text = "[wave amp=50.0 freq=2.0 connected=1]  I think this is a bit stupid  [/wave]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text Audio" type="AudioStreamPlayer3D" parent="Main/Subtitles" unique_id=2061918577]
+
+[node name="FlashLightLeft" type="SpotLight3D" parent="Main" unique_id=1914040452]
 unique_name_in_owner = true
 transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -0.4, -0.869, -2.165)
 visible = false
@@ -741,7 +817,7 @@ distance_fade_begin = 100.0
 spot_range = 50.0
 spot_angle = 10.0
 
-[node name="FlashLightRight" type="SpotLight3D" parent="." unique_id=1755514085]
+[node name="FlashLightRight" type="SpotLight3D" parent="Main" unique_id=1755514085]
 unique_name_in_owner = true
 transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 0.4, -0.869, -2.165)
 visible = false
@@ -752,45 +828,41 @@ distance_fade_begin = 100.0
 spot_range = 50.0
 spot_angle = 10.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2073344733]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Main" unique_id=2073344733]
 environment = SubResource("Environment_g4v7s")
 
-[node name="Ship" type="Node3D" parent="." unique_id=2125485946]
+[node name="Ship" type="Node3D" parent="Main" unique_id=2125485946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
 
-[node name="Tether Ship wip18" parent="Ship" unique_id=1007080931 instance=ExtResource("4_7nbq1")]
+[node name="Tether Ship wip18" parent="Main/Ship" unique_id=1007080931 instance=ExtResource("4_7nbq1")]
 
-[node name="Flash Sound" type="AudioStreamPlayer3D" parent="Ship" unique_id=826372398]
+[node name="Flash Sound" type="AudioStreamPlayer3D" parent="Main/Ship" unique_id=826372398]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6191205, -1.637995)
 visible = false
 stream = ExtResource("2_qxrlw")
 bus = &"SFX"
 
-[node name="AudioListener3D" type="AudioListener3D" parent="Ship" unique_id=1179562327]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7)
-current = true
-
-[node name="Tether Ship wip9" parent="Ship" unique_id=1559811814 instance=ExtResource("4_1l0tm")]
+[node name="Tether Ship wip9" parent="Main/Ship" unique_id=1559811814 instance=ExtResource("4_1l0tm")]
 visible = false
 
-[node name="Prism" type="MeshInstance3D" parent="Ship" unique_id=451739118]
+[node name="Prism" type="MeshInstance3D" parent="Main/Ship" unique_id=451739118]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.195396)
 mesh = SubResource("PrismMesh_g4v7s")
 
-[node name="Door Not in use" type="MeshInstance3D" parent="Ship" unique_id=147052770]
+[node name="Door Not in use" type="MeshInstance3D" parent="Main/Ship" unique_id=147052770]
 transform = Transform3D(130, 0, 0, 0, 130, -5.6824806e-06, 0, 5.6824806e-06, 130, 0, 0.4, 2.6)
 visible = false
 mesh = SubResource("ArrayMesh_h4fw4")
 
-[node name="Door" type="MeshInstance3D" parent="Ship" unique_id=2034759334]
+[node name="Door" type="MeshInstance3D" parent="Main/Ship" unique_id=2034759334]
 transform = Transform3D(130, 0, 0, 0, 130, -5.6824806e-06, 0, 5.6824806e-06, 130, 0, 0.4, 2.6)
 mesh = SubResource("ArrayMesh_7nbq1")
 surface_material_override/1 = SubResource("StandardMaterial3D_exi56")
 
-[node name="Lights" type="Node3D" parent="Ship" unique_id=1621687367]
+[node name="Lights" type="Node3D" parent="Main/Ship" unique_id=1621687367]
 visible = false
 
-[node name="Light Front" type="AreaLight3D" parent="Ship/Lights" unique_id=986365459]
+[node name="Light Front" type="AreaLight3D" parent="Main/Ship/Lights" unique_id=986365459]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.966663, 1.727072)
 visible = false
 light_color = Color(0.60807794, 0.59392583, 1, 1)
@@ -798,7 +870,7 @@ light_bake_mode = 1
 shadow_enabled = true
 area_range = 3.051
 
-[node name="Light Front2" type="AreaLight3D" parent="Ship/Lights" unique_id=145910651]
+[node name="Light Front2" type="AreaLight3D" parent="Main/Ship/Lights" unique_id=145910651]
 transform = Transform3D(1, 0, 0, 0, 0.12998958, 0.99151534, 0, -0.99151534, 0.12998958, 0, 1.808503, 3.1534212)
 visible = false
 light_color = Color(0.87025595, 0.6218875, 0.96399003, 1)
@@ -806,12 +878,12 @@ light_bake_mode = 1
 shadow_enabled = true
 area_range = 3.0
 
-[node name="Purple Light2" type="OmniLight3D" parent="Ship/Lights" unique_id=655640410]
+[node name="Purple Light2" type="OmniLight3D" parent="Main/Ship/Lights" unique_id=655640410]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7011389, 8.006902)
 visible = false
 light_color = Color(0.36862746, 0, 0.62352943, 1)
 
-[node name="Purple Light" type="OmniLight3D" parent="Ship/Lights" unique_id=348939154]
+[node name="Purple Light" type="OmniLight3D" parent="Main/Ship/Lights" unique_id=348939154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58870506, 4.7507505)
 light_color = Color(0.36862746, 0, 0.62352943, 1)
 light_energy = 1.5
@@ -819,144 +891,144 @@ light_size = 0.1
 omni_range = 10.0
 omni_attenuation = 2.0
 
-[node name="Yellow Light" type="OmniLight3D" parent="Ship/Lights" unique_id=16834530]
+[node name="Yellow Light" type="OmniLight3D" parent="Main/Ship/Lights" unique_id=16834530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 1)
 light_color = Color(0.9254354, 0.7659061, 0.73975813, 1)
 
-[node name="Computer Items" type="Node3D" parent="." unique_id=1150376009]
+[node name="Computer Items" type="Node3D" parent="Main" unique_id=1150376009]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
 
-[node name="Computer" parent="Computer Items" unique_id=129153883 instance=ExtResource("4_wowpa")]
+[node name="Computer" parent="Main/Computer Items" unique_id=129153883 instance=ExtResource("4_wowpa")]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 0, 1.35, -1.5)
 
-[node name="Computer Up Pos" type="MeshInstance3D" parent="Computer Items" unique_id=1698906977]
+[node name="Computer Up Pos" type="MeshInstance3D" parent="Main/Computer Items" unique_id=1698906977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1.5)
 visible = false
 mesh = SubResource("SphereMesh_yf5fn")
 
-[node name="Computer Down Pos" type="MeshInstance3D" parent="Computer Items" unique_id=1378832576]
+[node name="Computer Down Pos" type="MeshInstance3D" parent="Main/Computer Items" unique_id=1378832576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -1.5)
 visible = false
 mesh = SubResource("SphereMesh_yf5fn")
 
-[node name="Monster1 Items" type="Node3D" parent="." unique_id=13616945]
+[node name="Monster1 Items" type="Node3D" parent="Main" unique_id=13616945]
 
-[node name="Monster" parent="Monster1 Items" unique_id=52509860 instance=ExtResource("5_wowpa")]
+[node name="Monster" parent="Main/Monster1 Items" unique_id=52509860 instance=ExtResource("5_wowpa")]
 transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 0, -150, 0)
 
-[node name="Inactive Position" type="MeshInstance3D" parent="Monster1 Items" unique_id=308802788]
+[node name="Inactive Position" type="MeshInstance3D" parent="Main/Monster1 Items" unique_id=308802788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -150, 0)
 visible = false
 mesh = SubResource("TorusMesh_g4v7s")
 
-[node name="Active Position" type="MeshInstance3D" parent="Monster1 Items" unique_id=152537375]
+[node name="Active Position" type="MeshInstance3D" parent="Main/Monster1 Items" unique_id=152537375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 visible = false
 mesh = SubResource("TorusMesh_yf5fn")
 
-[node name="Monster1 Timers" type="Node" parent="Monster1 Items" unique_id=1836175048]
+[node name="Monster1 Timers" type="Node" parent="Main/Monster1 Items" unique_id=1836175048]
 
-[node name="Monster Timer" type="Timer" parent="Monster1 Items/Monster1 Timers" unique_id=673639333]
+[node name="Monster Timer" type="Timer" parent="Main/Monster1 Items/Monster1 Timers" unique_id=673639333]
 wait_time = 5.0
 
-[node name="Monster Kill" type="Timer" parent="Monster1 Items/Monster1 Timers" unique_id=636602924]
+[node name="Monster Kill" type="Timer" parent="Main/Monster1 Items/Monster1 Timers" unique_id=636602924]
 wait_time = 5.0
 
-[node name="Monster Disappear" type="Timer" parent="Monster1 Items/Monster1 Timers" unique_id=1355332993]
+[node name="Monster Disappear" type="Timer" parent="Main/Monster1 Items/Monster1 Timers" unique_id=1355332993]
 wait_time = 0.6
 one_shot = true
 
-[node name="AudioCue" type="AudioStreamPlayer3D" parent="Monster1 Items" unique_id=1331949831]
+[node name="AudioCue" type="AudioStreamPlayer3D" parent="Main/Monster1 Items" unique_id=1331949831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.317244)
 stream = ExtResource("6_i6g32")
 volume_db = -15.0
 
-[node name="Monster2 Items" type="Node3D" parent="." unique_id=513290752]
+[node name="Monster2 Items" type="Node3D" parent="Main" unique_id=513290752]
 
-[node name="Position1" type="MeshInstance3D" parent="Monster2 Items" unique_id=734222919]
+[node name="Position1" type="MeshInstance3D" parent="Main/Monster2 Items" unique_id=734222919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -50)
 mesh = SubResource("BoxMesh_7numd")
 
-[node name="Position2" type="MeshInstance3D" parent="Monster2 Items" unique_id=1094507317]
+[node name="Position2" type="MeshInstance3D" parent="Main/Monster2 Items" unique_id=1094507317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 mesh = SubResource("BoxMesh_p1u0y")
 
-[node name="Position3" type="MeshInstance3D" parent="Monster2 Items" unique_id=1913516363]
+[node name="Position3" type="MeshInstance3D" parent="Main/Monster2 Items" unique_id=1913516363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -50)
 mesh = SubResource("BoxMesh_5s0fj")
 
-[node name="Computer Tether Cam" parent="." unique_id=2107467460 instance=ExtResource("8_v158k")]
+[node name="Computer Tether Cam" parent="Main" unique_id=2107467460 instance=ExtResource("8_v158k")]
 transform = Transform3D(-0.37058797, -0.0747751, -0.58317935, -0.03912964, 0.69096476, -0.06372993, 0.5866502, -0.0011480917, -0.3726464, 1.6138719, 0.37774342, 0.78111815)
 
-[node name="Cosmic Web Full" type="MeshInstance3D" parent="." unique_id=696241645]
+[node name="Cosmic Web Full" type="MeshInstance3D" parent="Main" unique_id=696241645]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_7xdn5")
 mesh = SubResource("ArrayMesh_81klo")
 
-[node name="Cosmic Web" type="Node3D" parent="." unique_id=719769931]
+[node name="Cosmic Web" type="Node3D" parent="Main" unique_id=719769931]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 
-[node name="Layer1" type="MeshInstance3D" parent="Cosmic Web" unique_id=887636457]
+[node name="Layer1" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=887636457]
 material_override = SubResource("ORMMaterial3D_rvt02")
 mesh = ExtResource("10_85qyi")
 
-[node name="Layer2" type="MeshInstance3D" parent="Cosmic Web" unique_id=352408061]
+[node name="Layer2" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=352408061]
 material_override = SubResource("ORMMaterial3D_vnlfp")
 mesh = ExtResource("11_iivbl")
 
-[node name="Layer3" type="MeshInstance3D" parent="Cosmic Web" unique_id=1013268712]
+[node name="Layer3" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=1013268712]
 material_override = SubResource("ORMMaterial3D_c7dt6")
 mesh = ExtResource("12_7nbq1")
 
-[node name="Layer4" type="MeshInstance3D" parent="Cosmic Web" unique_id=955761307]
+[node name="Layer4" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=955761307]
 material_override = SubResource("ORMMaterial3D_n3l5v")
 mesh = ExtResource("13_exi56")
 
-[node name="Layer5" type="MeshInstance3D" parent="Cosmic Web" unique_id=971269771]
+[node name="Layer5" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=971269771]
 material_override = SubResource("ORMMaterial3D_qaesm")
 mesh = ExtResource("14_7t8sx")
 
-[node name="Layer6" type="MeshInstance3D" parent="Cosmic Web" unique_id=636233833]
+[node name="Layer6" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=636233833]
 material_override = SubResource("ORMMaterial3D_md2fn")
 mesh = ExtResource("15_mg4q0")
 
-[node name="Layer7" type="MeshInstance3D" parent="Cosmic Web" unique_id=1519624591]
+[node name="Layer7" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=1519624591]
 material_override = SubResource("ORMMaterial3D_6dsmq")
 mesh = ExtResource("16_vm72l")
 
-[node name="Layer8" type="MeshInstance3D" parent="Cosmic Web" unique_id=923950118]
+[node name="Layer8" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=923950118]
 material_override = SubResource("ORMMaterial3D_7latr")
 mesh = ExtResource("17_22asu")
 
-[node name="Layer9" type="MeshInstance3D" parent="Cosmic Web" unique_id=75341020]
+[node name="Layer9" type="MeshInstance3D" parent="Main/Cosmic Web" unique_id=75341020]
 material_override = SubResource("ORMMaterial3D_aotrj")
 mesh = ExtResource("18_fkdbe")
 
-[node name="SubViewport" type="SubViewport" parent="Cosmic Web" unique_id=857112082]
+[node name="SubViewport" type="SubViewport" parent="Main/Cosmic Web" unique_id=857112082]
 
-[node name="Colour Control" type="ColorRect" parent="Cosmic Web/SubViewport" unique_id=415930747]
+[node name="Colour Control" type="ColorRect" parent="Main/Cosmic Web/SubViewport" unique_id=415930747]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
-[connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]
-[connection signal="timeout" from="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D/Finished p1" to="Click Move Section" method="_on_finished_p_1_timeout"]
-[connection signal="timeout" from="Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S/Finished p2" to="Click Move Section" method="_on_finished_p_2_timeout"]
-[connection signal="animation_finished" from="Click Move Section/Tutorial Items/tut animation" to="Click Move Section" method="_on_tut_animation_animation_finished"]
-[connection signal="timeout" from="Click Move Section/Tutorial Items/Door timer" to="Click Move Section" method="_on_door_timer_timeout"]
-[connection signal="timeout" from="Click Move Section/Tutorial Items/Title Card or smthing/Title Timer" to="Click Move Section" method="_on_title_timer_timeout"]
-[connection signal="timeout" from="Click Move Section/Tutorial Items/Final Timer" to="Click Move Section" method="_on_final_timer_timeout"]
-[connection signal="timeout" from="Player Timers/Cam Move Timer" to="." method="_on_cam_move_timer_timeout"]
-[connection signal="timeout" from="Player Timers/Pulse Timer" to="." method="_on_pulse_timer_timeout"]
-[connection signal="timeout" from="Player Timers/Pulse Count Timer" to="." method="_on_pulse_count_timer_timeout"]
-[connection signal="mouse_entered" from="2D Overlay/Control/CanvasLayer/Left Button" to="." method="_on_left_button_mouse_entered"]
-[connection signal="mouse_entered" from="2D Overlay/Control/CanvasLayer/Right Button" to="." method="_on_right_button_mouse_entered"]
-[connection signal="mouse_entered" from="2D Overlay/Control/CanvasLayer/ComputerButton" to="." method="_on_up_button_mouse_entered"]
-[connection signal="finished" from="Ship/Flash Sound" to="." method="_on_flash_sound_finished"]
-[connection signal="timeout" from="Monster1 Items/Monster1 Timers/Monster Timer" to="." method="_on_monster_timer_timeout"]
-[connection signal="timeout" from="Monster1 Items/Monster1 Timers/Monster Kill" to="." method="_on_monster_kill_timeout"]
-[connection signal="timeout" from="Monster1 Items/Monster1 Timers/Monster Disappear" to="." method="_on_monster_disappear_timeout"]
+[connection signal="mouse_entered" from="Main/Click Move Section/Tutorial Items/Door Area tut" to="Main/Click Move Section" method="_on_door_area_mouse_entered"]
+[connection signal="mouse_exited" from="Main/Click Move Section/Tutorial Items/Door Area tut" to="Main/Click Move Section" method="_on_door_area_mouse_exited"]
+[connection signal="timeout" from="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D/Finished p1" to="Main/Click Move Section" method="_on_finished_p_1_timeout"]
+[connection signal="timeout" from="Main/Click Move Section/Tutorial Items/2D Tutorial Stuff/Turnaround With S/Finished p2" to="Main/Click Move Section" method="_on_finished_p_2_timeout"]
+[connection signal="animation_finished" from="Main/Click Move Section/Tutorial Items/tut animation" to="Main/Click Move Section" method="_on_tut_animation_animation_finished"]
+[connection signal="timeout" from="Main/Click Move Section/Tutorial Items/Door timer" to="Main/Click Move Section" method="_on_door_timer_timeout"]
+[connection signal="timeout" from="Main/Click Move Section/Tutorial Items/Title Card or smthing/Title Timer" to="Main/Click Move Section" method="_on_title_timer_timeout"]
+[connection signal="timeout" from="Main/Click Move Section/Tutorial Items/Final Timer" to="Main/Click Move Section" method="_on_final_timer_timeout"]
+[connection signal="timeout" from="Main/Player Timers/Cam Move Timer" to="." method="_on_cam_move_timer_timeout"]
+[connection signal="timeout" from="Main/Player Timers/Pulse Timer" to="." method="_on_pulse_timer_timeout"]
+[connection signal="timeout" from="Main/Player Timers/Pulse Count Timer" to="." method="_on_pulse_count_timer_timeout"]
+[connection signal="mouse_entered" from="Main/2D Overlay/Control/CanvasLayer/Left Button" to="." method="_on_left_button_mouse_entered"]
+[connection signal="mouse_entered" from="Main/2D Overlay/Control/CanvasLayer/Right Button" to="." method="_on_right_button_mouse_entered"]
+[connection signal="mouse_entered" from="Main/2D Overlay/Control/CanvasLayer/ComputerButton" to="." method="_on_up_button_mouse_entered"]
+[connection signal="finished" from="Main/Ship/Flash Sound" to="." method="_on_flash_sound_finished"]
+[connection signal="timeout" from="Main/Monster1 Items/Monster1 Timers/Monster Timer" to="." method="_on_monster_timer_timeout"]
+[connection signal="timeout" from="Main/Monster1 Items/Monster1 Timers/Monster Kill" to="." method="_on_monster_kill_timeout"]
+[connection signal="timeout" from="Main/Monster1 Items/Monster1 Timers/Monster Disappear" to="." method="_on_monster_disappear_timeout"]

@@ -8,6 +8,7 @@ extends Node3D
 # Game Items
 @onready var game = $".."
 var rim_mat = preload("res://Scenes/Hovering Material.material")
+@onready var computer_items = $"../Computer Items"
 
 # Tutorial Items
 @onready var cam_base_pos = $"Tutorial Items/Tut Camera Lerp"
@@ -62,6 +63,7 @@ func _ready() -> void:
 	print(cam_base_pos.global_position)
 	unnessasary_flash_rect.color = trans
 	unnessasary_flash_rect.visible = true
+	camera.position = cam_base_pos.position
 	
 	pass # Replace with function body.
 
@@ -196,6 +198,7 @@ func _on_tut_animation_animation_finished(anim_name: StringName) -> void:
 	game.cam.make_current()
 	game.computer.visible = true
 	at_final_pos = true
+	computer_items.visible = true
 	
 	pass # Replace with function body.
 

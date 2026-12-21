@@ -36,6 +36,27 @@ corner_radius_bottom_left = 50
 corner_detail = 20
 shadow_offset = Vector2(20, 20)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycay6"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.2)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_07cxn"]
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Gradient" id="Gradient_sb2u5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x2pfe"]
+gradient = SubResource("Gradient_sb2u5")
+width = 740
+height = 720
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pro70"]
 bg_color = Color(1, 1, 1, 0)
 border_width_top = 10
@@ -130,7 +151,7 @@ offset_right = 454.0
 offset_bottom = 171.0
 theme_override_font_sizes/normal_font_size = 24
 text = "---------------------
-Textra OS vWeek9
+Textra OS vWeek10
 ---------------------
 Press [ESC] to exit
 Type \"HELP\" for info
@@ -451,27 +472,76 @@ position = Vector2(845.71423, 665.7143)
 scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("2_s2fxq")
 
-[node name="VScrollBar" type="VScrollBar" parent="Pause Menu/Normal Settings/Panel/Settings" unique_id=1272721831]
+[node name="Safezone" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings" unique_id=1618934147]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-min_value = 0.05
-value = 1.42
+scale = Vector2(0.9, 0.9)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar" unique_id=1256731567]
+[node name="Scrollbar" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=721764980]
 layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Bar" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar" unique_id=1476327755]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ycay6")
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar" unique_id=938619779]
+visible = false
+layout_mode = 0
+offset_left = -4.0
+offset_right = 16.0
+offset_bottom = 20.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_07cxn")
+
+[node name="Visible" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=486200744]
+clip_children = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Full Settings" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible" unique_id=1631214513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings" unique_id=1189366704]
+clip_children = 1
+oversampling_with_scale = 2
+position = Vector2(362.22226, 360.00003)
+texture = SubResource("GradientTexture2D_x2pfe")
+
+[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D" unique_id=82838904]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00006
-offset_top = -245.00003
-offset_right = -138.0
-offset_bottom = -229.00003
+offset_left = -823.3332
+offset_top = -628.66675
+offset_right = -623.3331
+offset_bottom = -612.66675
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -482,7 +552,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Master Slider" unique_id=1401918487]
+[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Master Slider" unique_id=1566784136]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -498,7 +568,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Master Slider" unique_id=1466593084]
+[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Master Slider" unique_id=1182086539]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -515,17 +585,16 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar" unique_id=191235267]
-layout_mode = 1
+[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D" unique_id=419305549]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00012
-offset_top = -8.0000305
-offset_right = -138.0
-offset_bottom = 7.9999695
+offset_left = -823.33325
+offset_top = -391.66672
+offset_right = -623.3331
+offset_bottom = -375.66672
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -536,7 +605,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Music Slider" unique_id=1380862229]
+[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Music Slider" unique_id=1516859067]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -552,7 +621,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Music Slider" unique_id=988228248]
+[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Music Slider" unique_id=1262059312]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -569,17 +638,16 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar" unique_id=306521614]
-layout_mode = 1
+[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D" unique_id=78424581]
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00006
-offset_top = 228.99988
-offset_right = -138.0
-offset_bottom = 244.99988
+offset_left = -823.3332
+offset_top = -154.6668
+offset_right = -623.3331
+offset_bottom = -138.6668
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -590,7 +658,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/SFX Slider" unique_id=114109312]
+[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/SFX Slider" unique_id=1977604220]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -606,7 +674,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/SFX Slider" unique_id=1436392352]
+[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/SFX Slider" unique_id=2066036709]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -699,6 +767,7 @@ theme_override_font_sizes/font_size = 60
 text = "Quit"
 
 [node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=399387478]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

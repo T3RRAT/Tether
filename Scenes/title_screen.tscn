@@ -248,6 +248,7 @@ text = "Settings"
 [node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
 
 [node name="CRT Filter Adjusred" type="ColorRect" parent="2D Overlay/CanvasLayer" unique_id=2043746991]
+visible = false
 top_level = true
 material = SubResource("ShaderMaterial_g4v7s")
 anchors_preset = 15
@@ -262,7 +263,6 @@ mouse_filter = 2
 libraries/ = SubResource("AnimationLibrary_ycay6")
 
 [node name="Settings Panel" type="Control" parent="2D Overlay/CanvasLayer" unique_id=1799291107]
-visible = false
 top_level = true
 visibility_layer = 2
 z_index = 4
@@ -297,7 +297,6 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -311,6 +310,188 @@ visible = false
 position = Vector2(845.71423, 665.7143)
 scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("9_o1e67")
+
+[node name="VScrollBar" type="VScrollBar" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1332278115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rounded = true
+
+[node name="Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar" unique_id=1740131495]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 162.85718
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control" unique_id=500457173]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -318.57138
+offset_top = 62.285706
+offset_right = -118.57129
+offset_bottom = 78.285706
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Master Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control/Master Slider" unique_id=236488583]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "100"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Master Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control/Master Slider" unique_id=1746481438]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Music Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control" unique_id=1702531403]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -318.57135
+offset_top = 299.2857
+offset_right = -118.57123
+offset_bottom = 315.2857
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+min_value = -9.045
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Music Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control/Music Slider" unique_id=1478047036]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Music Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control/Music Slider" unique_id=1610897864]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "Music Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="SFX Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control" unique_id=1832453659]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -318.57138
+offset_top = 536.28564
+offset_right = -118.57129
+offset_bottom = 552.28564
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+min_value = -9.045
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control/SFX Slider" unique_id=964353821]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/VScrollBar/Control/SFX Slider" unique_id=668119563]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "SFX Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
 visible = false

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d0qqr3qgc2il7" path="res://Assets/Unused/gtfo-terminal.jpg" id="3_sb2u5"]
 [ext_resource type="Texture2D" uid="uid://be82rufk2v2ik" path="res://Assets/Unused/gtfo panel commands.webp" id="4_86cso"]
 [ext_resource type="FontFile" uid="uid://kjmjcpjfw3c1" path="res://Assets/monogram-extended-italic.ttf" id="5_s2fxq"]
+[ext_resource type="FontFile" uid="uid://dxy3j6qv3juoa" path="res://Assets/monogram.ttf" id="6_86cso"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_5fbd4"]
 viewport_path = NodePath("SubViewport")
@@ -25,6 +26,21 @@ size = Vector2(1.28, 0.72)
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_3cxpa"]
 data = PackedVector3Array(0.705, -0.405, 0, -0.705, -0.405, 0, 0.705, 0.405, 0, -0.705, -0.405, 0, -0.705, 0.405, 0, 0.705, 0.405, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l855t"]
+bg_color = Color(0.099985994, 0.09998601, 0.099985965, 0.5019608)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+corner_detail = 20
+shadow_offset = Vector2(20, 20)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pro70"]
+bg_color = Color(1, 1, 1, 0)
+border_width_top = 10
+border_width_bottom = 10
+border_color = Color(1, 1, 1, 1)
 
 [node name="Computer Pause" type="Node3D" unique_id=129153883]
 script = ExtResource("1_iowqx")
@@ -68,6 +84,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Linux Settings" type="Control" parent="Pause Menu" unique_id=969847301]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -150,6 +167,7 @@ fit_content = true
 autowrap_mode = 2
 
 [node name="Settings" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=1740987224]
+visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_right = 238.0
@@ -170,7 +188,69 @@ AUDIO
 
 
 
+
+
 MISC"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Gameplay1" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=609640319]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_right = 238.0
+offset_bottom = 495.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "BACK
+
+REBIND
+
+
+
+
+
+
+
+
+RESTORE
+
+QUERY
+
+
+
+
+
+
+
+
+
+
+PAGE2"
+fit_content = true
+autowrap_mode = 2
+
+[node name="Gameplay2" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=1029503939]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 238.0
+offset_bottom = 495.0
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+text = "BACK
+
+PAGE1
+
+JUMPSCARE
+
+
+"
 fit_content = true
 autowrap_mode = 2
 
@@ -201,14 +281,16 @@ Opens Settings panel
 Exit terminal and resume game
 
 Query for detailed information about certain objects or objectives
-Usage: QUERY [Name]
+Usage: 
+	QUERY [Name]
 Attributes:
-[Name]
+	[Name] = \"Tether\", ...
 Example: QUERY Tether"
 fit_content = true
 autowrap_mode = 0
 
 [node name="Settings" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=1247919627]
+visible = false
 layout_mode = 0
 offset_right = 873.0
 offset_bottom = 358.0
@@ -229,10 +311,76 @@ Opens gameplay screen
 
 Changes audio level of listed bus
 Usage: AUDIO [BUS],[LEVEL]
-[color= red]Attributes: [/color]
-[Bus]: \"Master\", \"SFX\", \"Music\"
-[Level]: 1-100
-Example: AUDIO Master,67"
+Attributes: 
+[BUS] 
+	\"Master\", \"SFX\", \"Music\"
+[LEVEL]
+	1-100
+Example: AUDIO Master,67
+
+Open misc screen"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Gameplay1" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=1773272125]
+visible = false
+layout_mode = 0
+offset_right = 873.0
+offset_bottom = 358.0
+theme_override_fonts/italics_font = ExtResource("5_s2fxq")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+bbcode_enabled = true
+text = "Return to previous bin
+
+Rebind certain key actions
+Usage: 
+	REBIND [ACTION],[KEY]
+Attributes: 
+	[ACTION] = \"Turn_Left\", \"Turn_Right\", \"Special_Action\", \"Pull_Down_Computer\"\"
+	[KEY] = \"a\", \"d\", \" (spacebar)\", \"s\"
+Example:
+	REBIND Special_Action, spacebar
+
+Restore keybinds to original settings
+
+Query for detailed information about a certain object or objectives
+Usage: 
+	QUERY [Name]
+Attributes:
+	[NAME] = \"Special_Action\", \"Tether\", ...
+Example:
+	QUERY Special_Action
+Return:
+	Special_Action, used to close door, pulse, and is a shortcut for several actions.
+	Currently mapped to: spacebar
+
+Shows second page of gameplay settings"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Gameplay2" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=1967239025]
+layout_mode = 0
+offset_right = 873.0
+offset_bottom = 358.0
+theme_override_fonts/italics_font = ExtResource("5_s2fxq")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/bold_italics_font_size = 24
+theme_override_font_sizes/italics_font_size = 24
+theme_override_font_sizes/mono_font_size = 24
+bbcode_enabled = true
+text = "Return to previous bin
+
+Return to page 1 of gameplay settings
+
+Toggles jumpscares and jumpscare noises
+Current Value: True
+
+"
 fit_content = true
 autowrap_mode = 0
 
@@ -259,6 +407,310 @@ grow_horizontal = 0
 grow_vertical = 2
 
 [node name="Normal Settings" type="Control" parent="Pause Menu" unique_id=452486713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Close Settings Button" type="Button" parent="Pause Menu/Normal Settings" unique_id=405361318]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = -2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings" unique_id=375380355]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/panel = SubResource("StyleBoxFlat_l855t")
+
+[node name="Settings" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=1649089913]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ref" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings" unique_id=561034489]
+visible = false
+position = Vector2(845.71423, 665.7143)
+scale = Vector2(0.4794791, 0.4794791)
+texture = ExtResource("2_s2fxq")
+
+[node name="VScrollBar" type="VScrollBar" parent="Pause Menu/Normal Settings/Panel/Settings" unique_id=1272721831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = 0.05
+value = 1.42
+
+[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar" unique_id=1256731567]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -338.00006
+offset_top = -245.00003
+offset_right = -138.0
+offset_bottom = -229.00003
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Master Slider" unique_id=1401918487]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "100"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Master Slider" unique_id=1466593084]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar" unique_id=191235267]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -338.00012
+offset_top = -8.0000305
+offset_right = -138.0
+offset_bottom = 7.9999695
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Music Slider" unique_id=1380862229]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/Music Slider" unique_id=988228248]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "Music Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar" unique_id=306521614]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -338.00006
+offset_top = 228.99988
+offset_right = -138.0
+offset_bottom = 244.99988
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/SFX Slider" unique_id=114109312]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/VScrollBar/SFX Slider" unique_id=1436392352]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "SFX Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Quit to Menu" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=1675569326]
+visible = false
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 540.0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Button Control" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=530838440]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -360.0
+offset_right = 540.0
+offset_bottom = 360.0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Resume Game" type="Button" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=1062300456]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -149.5
+offset_right = 100.0
+offset_bottom = -74.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "Unpauses game"
+theme_override_fonts/font = ExtResource("6_86cso")
+theme_override_font_sizes/font_size = 60
+text = "Resume
+"
+
+[node name="Settings" type="Button" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=1952100152]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.00001
+offset_top = -37.5
+offset_right = 100.00001
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+theme_override_font_sizes/font_size = 60
+text = "Settings"
+
+[node name="Quit to Menu" type="Button" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=1567614375]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 74.5
+offset_right = 100.0
+offset_bottom = 149.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "Quits back to menu"
+theme_override_fonts/font = ExtResource("6_86cso")
+theme_override_font_sizes/font_size = 60
+text = "Quit"
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=399387478]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -115.0
+offset_top = -183.0
+offset_right = 115.0
+offset_bottom = 183.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pro70")

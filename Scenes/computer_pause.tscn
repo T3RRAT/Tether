@@ -508,20 +508,12 @@ grow_vertical = 2
 scale = Vector2(0.9, 0.9)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Full Settings" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=1631214513]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Clip Mask" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings" unique_id=1189366704]
+[node name="Clip Mask" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=1189366704]
 oversampling_with_scale = 2
-position = Vector2(363.88892, 360.00003)
+position = Vector2(363.88892, 360.00006)
 texture = SubResource("GradientTexture2D_x2pfe")
 
-[node name="Control" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask" unique_id=374894581]
+[node name="Control" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=374894581]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -533,7 +525,7 @@ offset_bottom = 420.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Gameplay Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control" unique_id=778964142]
+[node name="Gameplay Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control" unique_id=778964142]
 z_index = 1
 layout_mode = 0
 offset_left = 6.0
@@ -542,7 +534,7 @@ offset_right = 740.0
 offset_bottom = 444.00003
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
 
-[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings" unique_id=709980075]
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings" unique_id=709980075]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -556,7 +548,7 @@ text = "Gameplay"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings" unique_id=1183806787]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings" unique_id=1183806787]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -571,7 +563,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
 
-[node name="Jumpscare" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=3051224]
+[node name="Jumpscare" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=3051224]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 24.0
@@ -581,22 +573,22 @@ theme_override_font_sizes/font_size = 32
 text = "Disable Jumpscares"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare" unique_id=121264797]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare" unique_id=121264797]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -7.3333664
 offset_right = 374.0
-offset_bottom = 20.0
+offset_bottom = 7.3333664
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare" unique_id=260284306]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare" unique_id=260284306]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -610,7 +602,7 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Disable Custom Cusor" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=979670068]
+[node name="Custom Cursor" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=979670068]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 69.99997
@@ -620,22 +612,22 @@ theme_override_font_sizes/font_size = 32
 text = "Disable Custom Cursor"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Disable Custom Cusor" unique_id=742654966]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Custom Cursor" unique_id=742654966]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -6.6666565
 offset_right = 60.0
-offset_bottom = 20.0
+offset_bottom = 6.6666565
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Disable Custom Cusor" unique_id=503871238]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Custom Cursor" unique_id=503871238]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -648,7 +640,7 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Reduced Motion" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=1703655740]
+[node name="Reduced Motion" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=1703655740]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 116.0
@@ -658,22 +650,23 @@ theme_override_font_sizes/font_size = 32
 text = "Reduced Motion"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion" unique_id=421564709]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion" unique_id=421564709]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -7.1111298
 offset_right = 60.0
-offset_bottom = 20.0
+offset_bottom = 7.1111298
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Certain animations have less screen shake."
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion" unique_id=216684038]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion" unique_id=216684038]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -686,7 +679,7 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Reduced Flashing" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=909714586]
+[node name="Reduced Flashing" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=909714586]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 162.0
@@ -696,22 +689,23 @@ theme_override_font_sizes/font_size = 32
 text = "Reduced Flashing"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=1063126831]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=1063126831]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -6.4444733
 offset_right = 60.0
-offset_bottom = 20.0
+offset_bottom = 6.4444733
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Certain transitions and events (such as light flickering) will have a fade rather then a flash"
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=491629587]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=491629587]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -724,7 +718,7 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Enable Mouse Movements" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=611464567]
+[node name="Mouse Movements" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=611464567]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 208.0
@@ -734,22 +728,23 @@ theme_override_font_sizes/font_size = 32
 text = "Enable Mouse Movements"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Enable Mouse Movements" unique_id=1183615552]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Mouse Movements" unique_id=1183615552]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -6.888916
 offset_right = 60.0
-offset_bottom = 20.0
+offset_bottom = 6.888916
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Enables buttons on the sides of the screens that allow navigation instead of using only keybinds"
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Enable Mouse Movements" unique_id=266578488]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Mouse Movements" unique_id=266578488]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -762,32 +757,33 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Optimize Pulse Mesh" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=554567216]
+[node name="Lock Mouse" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=554567216]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 254.0
 offset_right = 554.0
 offset_bottom = 280.0
 theme_override_font_sizes/font_size = 32
-text = "Optimized Pulse Mesh"
+text = "Lock Mouse In Window"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Optimize Pulse Mesh" unique_id=1839260230]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Lock Mouse" unique_id=1839260230]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -7.333374
 offset_right = 60.0
-offset_bottom = 20.0
+offset_bottom = 7.333374
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Mouse will no longer naturally exit the window"
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Optimize Pulse Mesh" unique_id=2004216352]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Lock Mouse" unique_id=2004216352]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -800,7 +796,7 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Ice Cream" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=613522933]
+[node name="Skip Intro" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=613522933]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 299.99997
@@ -810,22 +806,23 @@ theme_override_font_sizes/font_size = 32
 text = "Skip Intro"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Ice Cream" unique_id=339640714]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Skip Intro" unique_id=339640714]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -24.0
-offset_top = -20.0
+offset_top = -6.666687
 offset_right = 60.0
-offset_bottom = 20.0
+offset_bottom = 6.666687
 grow_horizontal = 2
 grow_vertical = 2
+tooltip_text = "Skips intro night cutscene"
 theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Ice Cream" unique_id=1527983942]
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Skip Intro" unique_id=1527983942]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -838,44 +835,37 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Audio Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control" unique_id=305212400]
+[node name="Audio Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control" unique_id=305212400]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 443.0
 offset_right = 740.0
-offset_bottom = 1043.0
+offset_bottom = 1107.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
 
-[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings" unique_id=1068479726]
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings" unique_id=1068479726]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -126.0
 offset_right = 126.0
-offset_bottom = 38.000015
+offset_bottom = 38.00003
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 48
-text = "Audio Settings"
+text = "Audio"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings" unique_id=861642286]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -307.0
-offset_top = -239.99997
-offset_right = 307.0
-offset_bottom = 210.00003
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings" unique_id=861642286]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 674.0
+offset_bottom = 604.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
 
-[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel" unique_id=82838904]
+[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=82838904]
 layout_mode = 0
 offset_left = 216.0
 offset_top = 76.0
@@ -889,7 +879,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1566784136]
+[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1566784136]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -905,7 +895,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1182086539]
+[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1182086539]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -922,7 +912,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1074471229]
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1074471229]
 layout_mode = 0
 offset_left = 204.0
 offset_top = -12.0
@@ -931,7 +921,7 @@ offset_bottom = 28.0
 scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel" unique_id=419305549]
+[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=419305549]
 layout_mode = 0
 offset_left = 216.0
 offset_top = 176.0
@@ -945,7 +935,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1516859067]
+[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1516859067]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -961,7 +951,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1262059312]
+[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1262059312]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -978,7 +968,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1310118073]
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1310118073]
 layout_mode = 0
 offset_left = 204.0
 offset_top = -12.0
@@ -987,7 +977,7 @@ offset_bottom = 28.0
 scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel" unique_id=78424581]
+[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=78424581]
 layout_mode = 0
 offset_left = 216.0
 offset_top = 276.0
@@ -1001,7 +991,7 @@ rounded = true
 tick_count = 5
 ticks_on_borders = true
 
-[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=1977604220]
+[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=1977604220]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -1017,7 +1007,7 @@ placeholder_text = "Empty"
 alignment = 1
 virtual_keyboard_enabled = false
 
-[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=2066036709]
+[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=2066036709]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -1034,7 +1024,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
-[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=672751669]
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=672751669]
 layout_mode = 0
 offset_left = 204.0
 offset_top = -12.0
@@ -1043,7 +1033,624 @@ offset_bottom = 28.0
 scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask" unique_id=1312199580]
+[node name="VO Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=960453514]
+layout_mode = 0
+offset_left = 215.99997
+offset_top = 376.0
+offset_right = 416.00003
+offset_bottom = 392.0
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="VO Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/VO Slider" unique_id=375917085]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="VO Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/VO Slider" unique_id=690127393]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "Voice Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/VO Slider" unique_id=470339001]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -12.0
+offset_right = 244.0
+offset_bottom = 28.0
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Subtitles" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=1797642460]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 450.33337
+offset_right = 554.0
+offset_bottom = 476.33337
+theme_override_font_sizes/font_size = 32
+text = "Enable Subtitles"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Subtitles" unique_id=569893366]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.666687
+offset_right = 60.0
+offset_bottom = 6.666687
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Disables subtitles that appear for voicelines"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Subtitles" unique_id=306751200]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Jumpscare Sounds" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=1896894398]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 498.11115
+offset_right = 554.0
+offset_bottom = 524.11115
+theme_override_font_sizes/font_size = 32
+text = "Jumpscare Sounds"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=1199477703]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.666687
+offset_right = 60.0
+offset_bottom = 6.666687
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Doesn't do anything if jumpscares are disabled"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=167137763]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -121.22217
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Normal"
+
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=1011037007]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -28.222168
+offset_top = -13.0
+offset_right = -2.222168
+offset_bottom = 13.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 32
+text = "^"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Misc Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control" unique_id=1558672997]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 1106.6667
+offset_right = 740.0
+offset_bottom = 1770.6667
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
+
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings" unique_id=2115638942]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_right = 126.0
+offset_bottom = 38.00003
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Misc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Normal" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings" unique_id=1052509286]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 60.0
+offset_right = 674.0
+offset_bottom = 184.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
+
+[node name="Linux" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal" unique_id=54220335]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 554.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 32
+text = "Enable Linux"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Linux" unique_id=1192766358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.6666565
+offset_right = 60.0
+offset_bottom = 6.6666565
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Have fun"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Linux" unique_id=229346939]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Visual Indicators" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal" unique_id=931963763]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 70.0
+offset_right = 554.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 32
+text = "Enable Visual Indicators"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Visual Indicators" unique_id=1916667170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.6666565
+offset_right = 60.0
+offset_bottom = 6.6666565
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Enables visual indicators if its too hard to hear certain sound cues"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Visual Indicators" unique_id=1873128768]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Goofy" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings" unique_id=870502471]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 184.0
+offset_right = 674.0
+offset_bottom = 622.22205
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
+
+[node name="Bass" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=469953063]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 554.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 32
+text = "Bass Mode"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Bass" unique_id=1124696700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.6666565
+offset_right = 60.0
+offset_bottom = 6.6666565
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Bass" unique_id=2007064867]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Car" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1990031684]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 70.0
+offset_right = 554.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 32
+text = "Car Mode"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Car" unique_id=634322274]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.6666565
+offset_right = 60.0
+offset_bottom = 6.6666565
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Enables visual indicators if its too hard to hear certain sound cues"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Car" unique_id=1850675671]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Disco" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1336686772]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 116.0
+offset_right = 554.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 32
+text = "Disco Mode"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Disco" unique_id=184428728]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.6666565
+offset_right = 60.0
+offset_bottom = 6.6666565
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Enables visual indicators if its too hard to hear certain sound cues"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Disco" unique_id=1594406234]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Holiday" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1066077582]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 162.0
+offset_right = 554.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 32
+text = "Holiday"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Holiday" unique_id=1757215172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.6666565
+offset_right = 60.0
+offset_bottom = 6.6666565
+grow_horizontal = 2
+grow_vertical = 2
+tooltip_text = "Enables visual indicators if its too hard to hear certain sound cues"
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Holiday" unique_id=1215749634]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Narrator" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=233809055]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 554.0
+offset_bottom = 234.0
+theme_override_font_sizes/font_size = 32
+text = "Narrator"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Narrator" unique_id=1163449857]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.888916
+offset_right = 60.0
+offset_bottom = 6.888916
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Narrator" unique_id=1280995760]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Pun Button" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=919814357]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 254.0
+offset_right = 554.0
+offset_bottom = 280.0
+theme_override_font_sizes/font_size = 32
+text = "Pun Button"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button" unique_id=391985521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -7.333374
+offset_right = 60.0
+offset_bottom = 7.333374
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button" unique_id=1293533024]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Star" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1246272656]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 299.99997
+offset_right = 554.0
+offset_bottom = 325.99997
+theme_override_font_sizes/font_size = 32
+text = "Star of the Show"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Star" unique_id=1111864855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.666687
+offset_right = 60.0
+offset_bottom = 6.666687
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Star" unique_id=1655278361]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="UI--" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=106110319]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 346.0
+offset_right = 554.0
+offset_bottom = 372.0
+theme_override_font_sizes/font_size = 32
+text = "UI--"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI--" unique_id=1504983020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.666687
+offset_right = 60.0
+offset_bottom = 6.666687
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI--" unique_id=296734982]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="UI++" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=169658875]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 392.0
+offset_right = 554.0
+offset_bottom = 418.0
+theme_override_font_sizes/font_size = 32
+text = "UI++"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI++" unique_id=1156018588]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -6.666687
+offset_right = 60.0
+offset_bottom = 6.666687
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI++" unique_id=336861623]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1312199580]
 visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-3, -296)
@@ -1051,7 +1658,7 @@ rotation = 1.5707964
 scale = Vector2(0.5, 734)
 texture = SubResource("GradientTexture1D_vqgqr")
 
-[node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask" unique_id=1889677807]
+[node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1889677807]
 visible = false
 z_index = 2
 position = Vector2(-3, 296)

@@ -297,6 +297,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -334,9 +335,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00006
+offset_left = -428.57135
 offset_top = -245.00003
-offset_right = -138.0
+offset_right = -228.57129
 offset_bottom = -229.00003
 grow_horizontal = 0
 grow_vertical = 2
@@ -388,10 +389,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00012
-offset_top = -8.0000305
-offset_right = -138.0
-offset_bottom = 7.9999695
+offset_left = -428.5714
+offset_top = -137.14285
+offset_right = -228.57129
+offset_bottom = -121.14285
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -442,10 +443,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -338.00006
-offset_top = 228.99988
-offset_right = -138.0
-offset_bottom = 244.99988
+offset_left = -428.57135
+offset_top = -24.285675
+offset_right = -228.57129
+offset_bottom = -8.285675
 grow_horizontal = 0
 grow_vertical = 2
 scale = Vector2(2, 2)
@@ -489,8 +490,61 @@ horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 
+[node name="VO Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=1237002555]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -428.57135
+offset_top = 87.14288
+offset_right = -228.57129
+offset_bottom = 103.14288
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/VO Slider" unique_id=733477169]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/VO Slider" unique_id=647549788]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("5_6vd4x")
+text = "Voiceline Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
 [node name="Misc Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=821258297]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -498,6 +552,33 @@ anchor_bottom = 1.0
 offset_left = 540.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control" unique_id=326939400]
+layout_mode = 0
+offset_right = 431.4286
+offset_bottom = 470.0
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Possible Settings: (locked)
+Disco mode
+Wingdings mode
+Blind Mode
+UI--
+UI++ (Now with cybernetics!)
+Star of the Show
+Narrator
+Holiday
+Deaf Mode (ACTUALLY HELPFUL)
+Press 100 times for prize
+Nothing? (slightly tint screen)
+Bass Mode (fish)
+Gravity (slider that does ___)
+Car Mode (car go brm)
+Pun Button (I ran out of puns)
+Recipe Button (FULL AUDIO CLIP)"
 
 [node name="Info Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=835586931]
 visible = false

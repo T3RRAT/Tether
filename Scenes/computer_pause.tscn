@@ -36,6 +36,40 @@ corner_radius_bottom_left = 50
 corner_detail = 20
 shadow_offset = Vector2(20, 20)
 
+[sub_resource type="Gradient" id="Gradient_sb2u5"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x2pfe"]
+gradient = SubResource("Gradient_sb2u5")
+width = 740
+height = 720
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k1y01"]
+bg_color = Color(0.15170373, 0.15170373, 0.15170373, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2pfe"]
+bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.2)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ia2x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1hrlb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8b6m"]
+
+[sub_resource type="Gradient" id="Gradient_86cso"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vqgqr"]
+gradient = SubResource("Gradient_86cso")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycay6"]
 bg_color = Color(0.60038817, 0.60038817, 0.60038817, 0.2)
 corner_radius_top_left = 20
@@ -48,14 +82,6 @@ corner_radius_top_left = 12
 corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
-
-[sub_resource type="Gradient" id="Gradient_sb2u5"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_x2pfe"]
-gradient = SubResource("Gradient_sb2u5")
-width = 740
-height = 720
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pro70"]
 bg_color = Color(1, 1, 1, 0)
@@ -216,7 +242,6 @@ fit_content = true
 autowrap_mode = 2
 
 [node name="Gameplay1" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=609640319]
-visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_right = 238.0
@@ -255,6 +280,7 @@ fit_content = true
 autowrap_mode = 2
 
 [node name="Gameplay2" type="RichTextLabel" parent="Pause Menu/Linux Settings/Left Panel Bot" unique_id=1029503939]
+visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_right = 238.0
@@ -344,7 +370,6 @@ fit_content = true
 autowrap_mode = 0
 
 [node name="Gameplay1" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=1773272125]
-visible = false
 layout_mode = 0
 offset_right = 873.0
 offset_bottom = 358.0
@@ -384,6 +409,7 @@ fit_content = true
 autowrap_mode = 0
 
 [node name="Gameplay2" type="RichTextLabel" parent="Pause Menu/Linux Settings/Middle Panel" unique_id=1967239025]
+visible = false
 layout_mode = 0
 offset_right = 873.0
 offset_bottom = 358.0
@@ -482,6 +508,557 @@ grow_vertical = 2
 scale = Vector2(0.9, 0.9)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
+[node name="Full Settings" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=1631214513]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Clip Mask" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings" unique_id=1189366704]
+oversampling_with_scale = 2
+position = Vector2(363.88892, 360.00003)
+texture = SubResource("GradientTexture2D_x2pfe")
+
+[node name="Control" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask" unique_id=374894581]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -376.0
+offset_top = -360.0
+offset_right = -376.0
+offset_bottom = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Gameplay Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control" unique_id=778964142]
+z_index = 1
+layout_mode = 0
+offset_left = 6.0
+offset_top = -3.0517578e-05
+offset_right = 740.0
+offset_bottom = 444.00003
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
+
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings" unique_id=709980075]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_right = 126.0
+offset_bottom = 38.000015
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Gameplay"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings" unique_id=1183806787]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = -162.0
+offset_right = 307.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
+
+[node name="Jumpscare" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=3051224]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 24.0
+offset_right = 132.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 32
+text = "Disable Jumpscares"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare" unique_id=121264797]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 374.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare" unique_id=260284306]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 314.0
+offset_top = -20.0
+offset_right = 354.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Disable Custom Cusor" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=979670068]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 69.99997
+offset_right = 554.0
+offset_bottom = 95.99997
+theme_override_font_sizes/font_size = 32
+text = "Disable Custom Cursor"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Disable Custom Cusor" unique_id=742654966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Disable Custom Cusor" unique_id=503871238]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Reduced Motion" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=1703655740]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 116.0
+offset_right = 554.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 32
+text = "Reduced Motion"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion" unique_id=421564709]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion" unique_id=216684038]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Reduced Flashing" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=909714586]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 162.0
+offset_right = 554.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 32
+text = "Reduced Flashing"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=1063126831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=491629587]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Enable Mouse Movements" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=611464567]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 208.0
+offset_right = 554.0
+offset_bottom = 234.0
+theme_override_font_sizes/font_size = 32
+text = "Enable Mouse Movements"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Enable Mouse Movements" unique_id=1183615552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Enable Mouse Movements" unique_id=266578488]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Optimize Pulse Mesh" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=554567216]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 254.0
+offset_right = 554.0
+offset_bottom = 280.0
+theme_override_font_sizes/font_size = 32
+text = "Optimized Pulse Mesh"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Optimize Pulse Mesh" unique_id=1839260230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Optimize Pulse Mesh" unique_id=2004216352]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Ice Cream" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel" unique_id=613522933]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 299.99997
+offset_right = 554.0
+offset_bottom = 325.99997
+theme_override_font_sizes/font_size = 32
+text = "Skip Intro"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Ice Cream" unique_id=339640714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 60.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Gameplay Settings/Panel/Ice Cream" unique_id=1527983942]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Audio Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control" unique_id=305212400]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 443.0
+offset_right = 740.0
+offset_bottom = 1043.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
+
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings" unique_id=1068479726]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_right = 126.0
+offset_bottom = 38.000015
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Audio Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings" unique_id=861642286]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = -239.99997
+offset_right = 307.0
+offset_bottom = 210.00003
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
+
+[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel" unique_id=82838904]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 76.0
+offset_right = 416.00006
+offset_bottom = 92.0
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1566784136]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "100"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1182086539]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "Master Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Master Slider" unique_id=1074471229]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -12.0
+offset_right = 244.0
+offset_bottom = 28.0
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel" unique_id=419305549]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 176.0
+offset_right = 416.00012
+offset_bottom = 192.0
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1516859067]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1262059312]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "Music Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/Music Slider" unique_id=1310118073]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -12.0
+offset_right = 244.0
+offset_bottom = 28.0
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel" unique_id=78424581]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 276.0
+offset_right = 416.00006
+offset_bottom = 292.0
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
+value = 50.0
+rounded = true
+tick_count = 5
+ticks_on_borders = true
+
+[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=1977604220]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -20.0
+offset_right = -5.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "50"
+placeholder_text = "Empty"
+alignment = 1
+virtual_keyboard_enabled = false
+
+[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=2066036709]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.714294
+offset_top = -30.0
+offset_right = 99.714294
+offset_bottom = -7.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("6_86cso")
+text = "SFX Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="Reset Volume" type="TextureButton" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask/Control/Audio Settings/Panel/SFX Slider" unique_id=672751669]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -12.0
+offset_right = 244.0
+offset_bottom = 28.0
+scale = Vector2(0.6, 0.6)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask" unique_id=1312199580]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-3, -296)
+rotation = 1.5707964
+scale = Vector2(0.5, 734)
+texture = SubResource("GradientTexture1D_vqgqr")
+
+[node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Full Settings/Clip Mask" unique_id=1889677807]
+visible = false
+z_index = 2
+position = Vector2(-3, 296)
+rotation = -1.5707964
+scale = Vector2(0.5, 734)
+texture = SubResource("GradientTexture1D_vqgqr")
+
 [node name="Scrollbar" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=721764980]
 layout_mode = 1
 anchors_preset = 11
@@ -502,194 +1079,12 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ycay6")
 
 [node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar" unique_id=938619779]
-visible = false
+z_index = 1
 layout_mode = 0
 offset_left = -4.0
 offset_right = 16.0
 offset_bottom = 20.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_07cxn")
-
-[node name="Visible" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=486200744]
-clip_children = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Full Settings" type="Control" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible" unique_id=1631214513]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings" unique_id=1189366704]
-clip_children = 1
-oversampling_with_scale = 2
-position = Vector2(362.22226, 360.00003)
-texture = SubResource("GradientTexture2D_x2pfe")
-
-[node name="Master Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D" unique_id=82838904]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -823.3332
-offset_top = -628.66675
-offset_right = -623.3331
-offset_bottom = -612.66675
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="Master Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Master Slider" unique_id=1566784136]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("6_86cso")
-text = "100"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="Master Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Master Slider" unique_id=1182086539]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("6_86cso")
-text = "Master Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-
-[node name="Music Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D" unique_id=419305549]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -823.33325
-offset_top = -391.66672
-offset_right = -623.3331
-offset_bottom = -375.66672
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="Music Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Music Slider" unique_id=1516859067]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("6_86cso")
-text = "50"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="Music Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/Music Slider" unique_id=1262059312]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("6_86cso")
-text = "Music Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-
-[node name="SFX Slider" type="HSlider" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D" unique_id=78424581]
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -823.3332
-offset_top = -154.6668
-offset_right = -623.3331
-offset_bottom = -138.6668
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="SFX Text" type="LineEdit" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/SFX Slider" unique_id=1977604220]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("6_86cso")
-text = "50"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="SFX Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Visible/Full Settings/Sprite2D/SFX Slider" unique_id=2066036709]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("6_86cso")
-text = "SFX Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
 
 [node name="Quit to Menu" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=1675569326]
 visible = false

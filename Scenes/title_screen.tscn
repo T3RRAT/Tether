@@ -312,6 +312,7 @@ scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("9_o1e67")
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
+visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0

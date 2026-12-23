@@ -10,7 +10,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
+# Gameplay Setting Buttons
 func jumpscare_toggle() -> void:
 	Settings.disable_jumpscares = !Settings.disable_jumpscares
 func cursor_toggle() -> void:
@@ -23,7 +23,13 @@ func mouse_movements_toggle() -> void:
 	Settings.enable_mouse_movements = !Settings.enable_mouse_movements
 func lock_mouse_toggle() -> void:
 	Settings.lock_mouse_in_window = !Settings.lock_mouse_in_window
-
-
 func skip_intro_toggle() -> void:
+	Settings.skip_intro = !Settings.skip_intro
+
+# Audio Settings Buttons
+func subtitles_toggle() -> void:
+	Settings.subtitles = !Settings.subtitles
+
+
+func linux_toggle() -> void:
 	pass # Replace with function body.

@@ -519,9 +519,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -376.0
-offset_top = -360.0
+offset_top = -359.94446
 offset_right = -376.0
-offset_bottom = 420.0
+offset_bottom = 691.05554
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1651,7 +1651,6 @@ grow_horizontal = 0
 grow_vertical = 2
 
 [node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1312199580]
-visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-3, -296)
 rotation = 1.5707964
@@ -1659,7 +1658,6 @@ scale = Vector2(0.5, 734)
 texture = SubResource("GradientTexture1D_vqgqr")
 
 [node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1889677807]
-visible = false
 z_index = 2
 position = Vector2(-3, 296)
 rotation = -1.5707964
@@ -1785,3 +1783,6 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pro70")
+
+[connection signal="button_down" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Button" to="." method="_on_button_button_up"]

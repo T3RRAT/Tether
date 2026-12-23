@@ -2,24 +2,6 @@ extends Node3D
 
 
 
-# Plan: 
-	# the idea is simple
-	# When game is paused, this node shall be inside of a node that is always running
-	# we flip this thing down and this has the menu stuff ig?
-	# Commands are
-		# Resume
-		# Settings
-		# Back to Main Menu
-	# We shall have the like, linus commands?
-	# Linux. not linus
-	# search how linux commands are formatted
-	# or learn fomr gtfo
-	# we shall use a line edit note and check what is in it when enter is pressed
-	# 
-	# when resuming the game will unpause and the computer will lerp back up and turn off visibility
-	# maybe we could have a secret command later on for funsies
-	# 
-
 @onready var output_text = $"Pause Menu/Linux Settings/Middle Panel/Output Text"
 
 var start_text : Array
@@ -29,6 +11,20 @@ var settings_text : Array
 var quit_to_menu_text : Array
 
 var random_delay : float
+
+
+# Settings Stuff
+
+
+# Linux Stuff
+var linux = false
+
+# Scrollbar variables
+@onready var control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control"
+var scroll_Button_Pressed = false
+var scroll_Button_Distance
+var scroll
+
 
 
 
@@ -75,3 +71,11 @@ func _process(delta: float) -> void:
 	
 	
 	pass
+
+
+func _on_button_button_down() -> void:
+	pass # Replace with function body.
+
+
+func _on_button_button_up() -> void:
+	pass # Replace with function body.

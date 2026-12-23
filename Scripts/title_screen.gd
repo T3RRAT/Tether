@@ -34,14 +34,21 @@ extends Node3D
 
 # Audio Items
 @onready var music_Player = $Music
-@onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider"
-@onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider/Master Text"
+@onready var master_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Master Slider"
+@onready var master_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Master Slider/Master Text"
+@onready var master_vol_reset_button = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Master Slider/Reset Volume"
 
-@onready var music_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider"
-@onready var music_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider/Music Text"
+@onready var music_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Music Slider"
+@onready var music_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Music Slider/Music Text"
+@onready var music_vol_reset_button = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Music Slider/Reset Volume"
 
-@onready var sfx_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider"
-@onready var sfx_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider/SFX Text"
+@onready var sfx_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/SFX Slider"
+@onready var sfx_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/SFX Slider/SFX Text"
+@onready var sfx_vol_reset_button = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/SFX Slider/Reset Volume"
+
+@onready var voice_vol_slider = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/VO Slider"
+@onready var voice_vol_text := $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/VO Slider/VO Text"
+@onready var voice_vol_reset_button = $"2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/VO Slider/Reset Volume"
 
 var center_Vision = Vector2(0,0)
 var target_Vision = Vector2(0,0)
@@ -84,10 +91,12 @@ var titleScreenVersion = 0
 var masterBus
 var musicBus
 var sfxBus
+var voiceBus
 
 var masBusIndex = AudioServer.get_bus_index("Master")
 var musBusIndex = AudioServer.get_bus_index("Music")
 var sfxBusIndex = AudioServer.get_bus_index("SFX")
+var voiBusIndex = AudioServer.get_bus_index("Voice")
 
 
 
@@ -120,6 +129,7 @@ func _ready() -> void:
 	masterBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Master"))
 	musicBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Music"))
 	sfxBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("SFX"))
+	voiceBus = AudioServer.get_bus_channels(AudioServer.get_bus_index("Voice"))
 	
 	settings_Control.reparent(c_and_p_canvas)
 	
@@ -177,11 +187,18 @@ func _process(delta: float) -> void:
 	else:
 		sfx_vol_text.text = str(sfx_vol_slider.value)
 	
+	if voice_vol_text.is_editing() == true:
+		voice_vol_slider.value = float(voice_vol_text.text)
+	else:
+		voice_vol_text.text = str(voice_vol_slider.value)
+	
+	
 	
 	
 	AudioServer.set_bus_volume_linear(masBusIndex, float(master_vol_text.text) / 100.0)
 	AudioServer.set_bus_volume_linear(musBusIndex, float(music_vol_text.text) / 100.0)
 	AudioServer.set_bus_volume_linear(sfxBusIndex, float(sfx_vol_text.text) / 100.0)
+	AudioServer.set_bus_volume_linear(voiBusIndex, float(voice_vol_text.text) / 100.0)
 	
 	
 	# i dont even know if this works

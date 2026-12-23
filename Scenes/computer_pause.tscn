@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://be82rufk2v2ik" path="res://Assets/Unused/gtfo panel commands.webp" id="4_86cso"]
 [ext_resource type="FontFile" uid="uid://kjmjcpjfw3c1" path="res://Assets/monogram-extended-italic.ttf" id="5_s2fxq"]
 [ext_resource type="FontFile" uid="uid://dxy3j6qv3juoa" path="res://Assets/monogram.ttf" id="6_86cso"]
+[ext_resource type="Texture2D" uid="uid://dj6ccrw8u8tgv" path="res://Assets/checkmark.png" id="6_ovfs8"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_5fbd4"]
 viewport_path = NodePath("SubViewport")
@@ -519,14 +520,13 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -376.0
-offset_top = -359.94446
+offset_top = -360.0
 offset_right = -376.0
-offset_bottom = 691.05554
+offset_bottom = 691.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Gameplay Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control" unique_id=778964142]
-z_index = 1
 layout_mode = 0
 offset_left = 6.0
 offset_top = -3.0517578e-05
@@ -602,6 +602,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare/Panel" unique_id=1350632305]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Custom Cursor" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=979670068]
 layout_mode = 0
 offset_left = 24.0
@@ -639,6 +644,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Custom Cursor/Panel" unique_id=1448532635]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="Reduced Motion" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=1703655740]
 layout_mode = 0
@@ -679,6 +689,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion/Panel" unique_id=2006177587]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Reduced Flashing" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=909714586]
 layout_mode = 0
 offset_left = 24.0
@@ -717,6 +732,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing/Panel" unique_id=521307994]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="Mouse Movements" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=611464567]
 layout_mode = 0
@@ -757,6 +777,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Mouse Movements/Panel" unique_id=459215836]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Lock Mouse" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=554567216]
 layout_mode = 0
 offset_left = 24.0
@@ -796,6 +821,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Lock Mouse/Panel" unique_id=203067991]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Skip Intro" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel" unique_id=613522933]
 layout_mode = 0
 offset_left = 24.0
@@ -834,6 +864,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Skip Intro/Panel" unique_id=1191216022]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="Audio Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control" unique_id=305212400]
 layout_mode = 0
@@ -1128,6 +1163,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Subtitles/Panel" unique_id=1207535648]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Jumpscare Sounds" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=1896894398]
 layout_mode = 0
 offset_left = 24.0
@@ -1258,6 +1298,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Linux/Panel" unique_id=503142986]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Visual Indicators" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal" unique_id=931963763]
 layout_mode = 0
 offset_left = 24.0
@@ -1296,6 +1341,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Visual Indicators/Panel" unique_id=1745002748]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="Goofy" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings" unique_id=870502471]
 layout_mode = 0
@@ -1343,6 +1393,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Bass/Panel" unique_id=1720651135]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Car" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1990031684]
 layout_mode = 0
 offset_left = 24.0
@@ -1381,6 +1436,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Car/Panel" unique_id=347361055]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="Disco" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1336686772]
 layout_mode = 0
@@ -1421,6 +1481,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Disco/Panel" unique_id=712044893]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Holiday" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1066077582]
 layout_mode = 0
 offset_left = 24.0
@@ -1460,6 +1525,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Holiday/Panel" unique_id=1363606733]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Narrator" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=233809055]
 layout_mode = 0
 offset_left = 24.0
@@ -1497,6 +1567,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Narrator/Panel" unique_id=292879505]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="Pun Button" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=919814357]
 layout_mode = 0
@@ -1536,6 +1611,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=1748841674]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Star" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=1246272656]
 layout_mode = 0
 offset_left = 24.0
@@ -1573,6 +1653,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Star/Panel" unique_id=198655821]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
 
 [node name="UI--" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=106110319]
 layout_mode = 0
@@ -1612,6 +1697,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI--/Panel" unique_id=1116501942]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="UI++" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy" unique_id=169658875]
 layout_mode = 0
 offset_left = 24.0
@@ -1650,7 +1740,13 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI++/Panel" unique_id=2090093691]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("6_ovfs8")
+offset = Vector2(500, 440)
+
 [node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1312199580]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-3, -296)
 rotation = 1.5707964
@@ -1658,6 +1754,7 @@ scale = Vector2(0.5, 734)
 texture = SubResource("GradientTexture1D_vqgqr")
 
 [node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1889677807]
+visible = false
 z_index = 2
 position = Vector2(-3, 296)
 rotation = -1.5707964

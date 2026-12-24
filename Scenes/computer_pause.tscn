@@ -65,6 +65,12 @@ corner_radius_bottom_left = 20
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8b6m"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_86cso"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ovfs8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l855t"]
+
 [sub_resource type="Gradient" id="Gradient_86cso"]
 colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
 
@@ -1168,7 +1174,7 @@ scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_ovfs8")
 offset = Vector2(500, 440)
 
-[node name="Jumpscare Sounds" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=1896894398]
+[node name="Jumpscare Sounds" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel" unique_id=355642425]
 layout_mode = 0
 offset_left = 24.0
 offset_top = 498.11115
@@ -1178,7 +1184,7 @@ theme_override_font_sizes/font_size = 32
 text = "Jumpscare Sounds"
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=1199477703]
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=586432337]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1190,36 +1196,20 @@ offset_bottom = 6.666687
 grow_horizontal = 2
 grow_vertical = 2
 tooltip_text = "Doesn't do anything if jumpscares are disabled"
-theme_override_styles/normal = SubResource("StyleBoxEmpty_2ia2x")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_1hrlb")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_q8b6m")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_86cso")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ovfs8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_l855t")
 
-[node name="Panel" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=167137763]
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Button" unique_id=418295757]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -121.22217
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "Normal"
-
-[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=1011037007]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -28.222168
+offset_left = -48.22235
 offset_top = -13.0
-offset_right = -2.222168
+offset_right = -22.222351
 offset_bottom = 13.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -1228,6 +1218,148 @@ theme_override_font_sizes/font_size = 32
 text = "^"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=2029789401]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -121.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=166775162]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Normal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=644375969]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Normal" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=425290248]
+z_index = 1
+layout_mode = 0
+offset_top = 49.0
+offset_right = 161.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal" unique_id=356422805]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Normal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal" unique_id=492191919]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Quiet" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=101206310]
+z_index = 1
+layout_mode = 0
+offset_top = 89.0
+offset_right = 161.0
+offset_bottom = 129.0
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet" unique_id=995295426]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Quite"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet" unique_id=1761884560]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fun" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=285299127]
+z_index = 1
+layout_mode = 0
+offset_top = 128.88882
+offset_right = 161.0
+offset_bottom = 168.88882
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun" unique_id=315507526]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Fun!!!!!!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun" unique_id=1546994314]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Misc Settings" type="Panel" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control" unique_id=1558672997]
 layout_mode = 0

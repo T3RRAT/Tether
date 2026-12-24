@@ -4,22 +4,36 @@ extends Control
 
 # Audio Settings
 var jumpscare_sounds_dropdown_active = false
-@onready var panel_normal = $"Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal"
-@onready var button_normal = $"Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal/Button"
+var panel_normal
+var button_normal
 var normal_lerp_pos
-@onready var panel_quiet = $"Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet"
-@onready var button_quiet = $"Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet/Button"
+var panel_quiet
+var button_quiet
 var quiet_lerp_pos
-@onready var panel_fun = $"Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun"
-@onready var button_fun = $"Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun/Button"
+var panel_fun
+var button_fun
 var fun_lerp_pos
+
+# Misc Settings
+var pun_label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
+	panel_normal = find_child("Normal")
+	button_normal = find_child("Normal").find_child("Button")
+	
+	panel_quiet = find_child("Quiet")
+	button_quiet = find_child("Quiet").find_child("Button")
+	
+	panel_fun = find_child("Fun")
+	button_fun = find_child("Fun").find_child("Button")
+	
 	normal_lerp_pos = panel_normal.position
 	quiet_lerp_pos = panel_quiet.position
 	fun_lerp_pos = panel_fun.position
+	
+	pun_label = find_child("Pun Button").find_child("Label")
 	
 	pass # Replace with function body.
 
@@ -139,7 +153,22 @@ func _process(delta: float) -> void:
 	elif Settings.narrator == false:
 		find_child("Narrator").find_child("CheckMark").visible = false
 	
+	pun_label.text = str(Settings.pun_button)
 	
+	if Settings.star_of_the_show == true:
+		find_child("Star").find_child("CheckMark").visible = true
+	elif Settings.star_of_the_show == false:
+		find_child("Star").find_child("CheckMark").visible = false
+	
+	if Settings.ui_minus == true:
+		find_child("UI--").find_child("CheckMark").visible = true
+	elif Settings.ui_minus == false:
+		find_child("UI--").find_child("CheckMark").visible = true
+	
+	if Settings.ui_plus == true:
+		find_child("UI++").find_child("CheckMark").visible = true
+	elif Settings.ui_plus == false:
+		find_child("UI++").find_child("CheckMark").visible = true
 	
 	pass
 
@@ -177,6 +206,8 @@ func fun_jumpscare_sounds_pressed() -> void:
 	# Normal
 func linux_toggled() -> void:
 	Settings.linux = !Settings.linux
+func visual_indicators_toggled() -> void:
+	Settings.enable_visual_indicators = !Settings.enable_visual_indicators
 
 	# Goofy
 func bass_toggled() -> void:
@@ -195,8 +226,3 @@ func star_toggled() -> void:
 	Settings.star_of_the_show = !Settings.star_of_the_show
 func ui_minus_toggled() -> void:
 	Settings.ui_minus = !Settings.ui_minus
-
-
-
-func visual_indicators_toggled() -> void:
-	pass # Replace with function body.

@@ -358,6 +358,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -718,7 +719,6 @@ texture = ExtResource("10_x2pfe")
 offset = Vector2(500, 440)
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
-visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -1609,7 +1609,20 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=1920547639]
+[node name="Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=743260860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=846319375]
+visible = false
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("10_x2pfe")
 offset = Vector2(500, 440)
@@ -2063,6 +2076,16 @@ wait_time = 1.5
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="normal_jumpscare_sounds_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="quiet_jumpscare_sounds_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="fun_jumpscare_sounds_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Normal/Linux/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="linux_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Normal/Visual Indicators/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="visual_indicators_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Bass/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="bass_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Car/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="car_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Disco/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="disco_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Holiday/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="holiday_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Narrator/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="narrator_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Pun Button/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="pun_button_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Star/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="star_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/UI--/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="ui_minus_toggled"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Gameplay Settings" to="." method="_on_gameplay_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Audio Settings" to="." method="_on_audio_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Misc Settings" to="." method="_on_misc_settings_pressed"]

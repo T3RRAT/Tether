@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://be82rufk2v2ik" path="res://Assets/Unused/gtfo panel commands.webp" id="4_86cso"]
 [ext_resource type="FontFile" uid="uid://kjmjcpjfw3c1" path="res://Assets/monogram-extended-italic.ttf" id="5_s2fxq"]
 [ext_resource type="FontFile" uid="uid://dxy3j6qv3juoa" path="res://Assets/monogram.ttf" id="6_86cso"]
+[ext_resource type="Script" uid="uid://booftacff4akw" path="res://Scripts/settings_panel.gd" id="6_l855t"]
 [ext_resource type="Texture2D" uid="uid://dj6ccrw8u8tgv" path="res://Assets/checkmark.png" id="6_ovfs8"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_5fbd4"]
@@ -467,18 +468,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Close Settings Button" type="Button" parent="Pause Menu/Normal Settings" unique_id=405361318]
-visible = false
-modulate = Color(1, 1, 1, 0)
-z_index = -2
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("6_l855t")
 
 [node name="Panel" type="Panel" parent="Pause Menu/Normal Settings" unique_id=375380355]
 layout_mode = 1
@@ -2013,5 +2003,15 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pro70")
 
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare/Button" to="Pause Menu/Normal Settings" method="jumpscare_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Custom Cursor/Button" to="Pause Menu/Normal Settings" method="cursor_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Motion/Button" to="Pause Menu/Normal Settings" method="reduced_motion_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Reduced Flashing/Button" to="Pause Menu/Normal Settings" method="reduced_flashing_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Mouse Movements/Button" to="Pause Menu/Normal Settings" method="mouse_movements_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Lock Mouse/Button" to="Pause Menu/Normal Settings" method="lock_mouse_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Skip Intro/Button" to="Pause Menu/Normal Settings" method="skip_intro_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Subtitles/Button" to="Pause Menu/Normal Settings" method="subtitles_toggle"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Button" to="Pause Menu/Normal Settings" method="jumpscare_sounds_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Button" to="Pause Menu/Normal Settings" method="jumpscare_sounds_pressed"]
 [connection signal="button_down" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Button" to="." method="_on_button_button_down"]
 [connection signal="button_up" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Button" to="." method="_on_button_button_up"]

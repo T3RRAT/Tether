@@ -193,8 +193,6 @@ func subtitles_toggle() -> void:
 	Settings.subtitles = !Settings.subtitles
 func jumpscare_sounds_pressed() -> void:
 	jumpscare_sounds_dropdown_active = !jumpscare_sounds_dropdown_active
-func jumpscare_sounds_dropdown() -> void:
-	jumpscare_sounds_dropdown_active = !jumpscare_sounds_dropdown_active
 func normal_jumpscare_sounds_pressed() -> void:
 	Settings.jumpscare_sounds = 0
 func quiet_jumpscare_sounds_pressed() -> void:

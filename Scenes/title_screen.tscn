@@ -1045,6 +1045,7 @@ text = "Jumpscare Sounds"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=1666067073]
+z_index = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2071,7 +2072,7 @@ wait_time = 1.5
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Lock Mouse/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="lock_mouse_toggle"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Skip Intro/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="skip_intro_toggle"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Subtitles/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="subtitles_toggle"]
-[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_sounds_dropdown"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_sounds_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_sounds_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="normal_jumpscare_sounds_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="quiet_jumpscare_sounds_pressed"]

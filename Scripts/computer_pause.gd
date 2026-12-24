@@ -34,7 +34,8 @@ var fade_distance
 var top_fade_mult
 var bot_fade_mult
 
-
+var scroll_step
+var control_step
 
 
 # Called when the node enters the scene tree for the first time.
@@ -92,12 +93,20 @@ func _process(delta: float) -> void:
 			
 		elif Input.is_action_pressed("Scroll Down"):
 			
-			scroll_button.position.y += 5
+			scroll_button.position.y -= 5
+			
 			
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
 	
 	# We check if the button is being used to scroll. if so we disregard input from scroll wheel
+	# Else we check if they are scrolling up or down (AND IF IN AREA)
+	# We shall add the step amount to the control and the button but those scroll at different rates
+	# So we have 2 different variables, a ctrl step and a button step.
+	# So when scrolling we step everytime the scroll happens?
+	# Also we have a clamp that makes sure the button stays on the scroll wheel
+	# We minus the y position of the control and add the y position of the scroll button
 	# 
+	
 	
 	
 	pass
@@ -109,3 +118,11 @@ func _on_button_button_down() -> void:
 
 func _on_button_button_up() -> void:
 	button_scrolling = false
+
+
+func _on_safezone_mouse_entered() -> void:
+	pass # Replace with function body.
+
+
+func _on_safezone_mouse_exited() -> void:
+	pass # Replace with function body.

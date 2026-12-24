@@ -9,10 +9,11 @@
 [ext_resource type="Shader" uid="uid://cvltpilpbwy8h" path="res://Scripts/title_screen.gdshader" id="5_12m1t"]
 [ext_resource type="Texture2D" uid="uid://jlmvgft400h0" path="res://Assets/cursor placeholder.png" id="7_n82rj"]
 [ext_resource type="Shader" uid="uid://ccsqya2nbhx2y" path="res://Scripts/blur.gdshader" id="7_sqelc"]
+[ext_resource type="Script" uid="uid://booftacff4akw" path="res://Scripts/settings_panel.gd" id="8_07cxn"]
 [ext_resource type="ArrayMesh" uid="uid://c13qinhrf4f0o" path="res://Assets/Tether Ship wip14.obj" id="9_0061g"]
 [ext_resource type="Texture2D" uid="uid://cvibl2ok65msu" path="res://Assets/Unused/XeroLinux-Desktop-1600x905.webp" id="9_o1e67"]
-[ext_resource type="Texture2D" uid="uid://cg4cjqnn1vj7a" path="res://icon.svg" id="9_ycay6"]
 [ext_resource type="AudioStream" uid="uid://cy7wosbk5qq0t" path="res://Assets/Jean-Michel - Rocket Science.mp3" id="10_8mikk"]
+[ext_resource type="Texture2D" uid="uid://dj6ccrw8u8tgv" path="res://Assets/checkmark.png" id="10_x2pfe"]
 [ext_resource type="PackedScene" uid="uid://iws4m742wxdk" path="res://Scenes/tether_ship_wip_18.tscn" id="12_ycay6"]
 
 [sub_resource type="Environment" id="Environment_p3fck"]
@@ -325,13 +326,13 @@ libraries/ = SubResource("AnimationLibrary_ycay6")
 [node name="Settings Panel" type="Control" parent="2D Overlay/CanvasLayer" unique_id=1799291107]
 top_level = true
 visibility_layer = 2
-z_index = 4
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("8_07cxn")
 
 [node name="Close Settings Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel" unique_id=595191839]
 visible = false
@@ -357,7 +358,6 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -373,7 +373,6 @@ scale = Vector2(0.4794791, 0.4794791)
 texture = ExtResource("9_o1e67")
 
 [node name="Gameplay Settings" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control" unique_id=1918472620]
-visible = false
 z_index = 1
 layout_mode = 0
 offset_left = 6.0
@@ -450,6 +449,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Jumpscare/Panel" unique_id=1731275068]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Custom Cursor" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel" unique_id=161543720]
 layout_mode = 0
 offset_left = 24.0
@@ -487,6 +491,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Custom Cursor/Panel" unique_id=1814792405]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
 
 [node name="Reduced Motion" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel" unique_id=250431387]
 layout_mode = 0
@@ -527,6 +536,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Reduced Motion/Panel" unique_id=1752489732]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Reduced Flashing" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel" unique_id=575526224]
 layout_mode = 0
 offset_left = 24.0
@@ -566,6 +580,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Reduced Flashing/Panel" unique_id=1556921820]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Mouse Movements" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel" unique_id=60551635]
 layout_mode = 0
 offset_left = 24.0
@@ -584,7 +603,7 @@ anchor_bottom = 1.0
 offset_left = -24.0
 offset_top = -6.888916
 offset_right = 60.0
-offset_bottom = 6.888916
+offset_bottom = 6.8889465
 grow_horizontal = 2
 grow_vertical = 2
 tooltip_text = "Enables buttons on the sides of the screens that allow navigation instead of using only keybinds"
@@ -604,6 +623,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Mouse Movements/Panel" unique_id=2108315448]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
 
 [node name="Lock Mouse" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel" unique_id=1878577563]
 layout_mode = 0
@@ -644,6 +668,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Lock Mouse/Panel" unique_id=751832103]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Skip Intro" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel" unique_id=1634172137]
 layout_mode = 0
 offset_left = 24.0
@@ -683,7 +712,13 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Skip Intro/Panel" unique_id=622418626]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
+visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -697,226 +732,6 @@ grow_horizontal = 0
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 1
-
-[node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=230441626]
-visible = false
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -428.57135
-offset_top = -245.00003
-offset_right = -228.57129
-offset_bottom = -229.00003
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="Master Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider" unique_id=1453329228]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "100"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="Master Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Master Slider" unique_id=610939878]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "Master Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-
-[node name="Music Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=1927185047]
-visible = false
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -428.5714
-offset_top = -137.14285
-offset_right = -228.57129
-offset_bottom = -121.14285
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="Music Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider" unique_id=130246438]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "50"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="Music Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Music Slider" unique_id=1748746167]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "Music Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-
-[node name="SFX Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=118265729]
-visible = false
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -428.57135
-offset_top = -24.285675
-offset_right = -228.57129
-offset_bottom = -8.285675
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider" unique_id=1648306359]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "50"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/SFX Slider" unique_id=226031848]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "SFX Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
-
-[node name="VO Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=1237002555]
-visible = false
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -428.57135
-offset_top = 87.14288
-offset_right = -228.57129
-offset_bottom = 103.14288
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-tooltip_text = "This Slider changes the Master Volume. You can additionally manually type the level."
-value = 50.0
-rounded = true
-tick_count = 5
-ticks_on_borders = true
-
-[node name="SFX Text" type="LineEdit" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/VO Slider" unique_id=733477169]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -20.0
-offset_right = -5.0
-offset_bottom = 20.0
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "50"
-placeholder_text = "Empty"
-alignment = 1
-virtual_keyboard_enabled = false
-
-[node name="SFX Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/VO Slider" unique_id=647549788]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -99.714294
-offset_top = -30.0
-offset_right = 99.714294
-offset_bottom = -7.0
-grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_fonts/font = ExtResource("5_6vd4x")
-text = "Voiceline Volume"
-horizontal_alignment = 1
-vertical_alignment = 1
-clip_text = true
 
 [node name="Audio Settings" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control" unique_id=561576455]
 layout_mode = 0
@@ -948,6 +763,7 @@ offset_bottom = 604.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_vqgqr")
 
 [node name="Master Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel" unique_id=1667998159]
+oversampling_with_scale = 2
 layout_mode = 0
 offset_left = 216.0
 offset_top = 76.0
@@ -1004,6 +820,7 @@ scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Music Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel" unique_id=821488618]
+oversampling_with_scale = 2
 layout_mode = 0
 offset_left = 216.0
 offset_top = 176.0
@@ -1060,6 +877,7 @@ scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="SFX Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel" unique_id=913133706]
+oversampling_with_scale = 2
 layout_mode = 0
 offset_left = 216.0
 offset_top = 276.0
@@ -1116,6 +934,7 @@ scale = Vector2(0.6, 0.6)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="VO Slider" type="HSlider" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel" unique_id=52317740]
+oversampling_with_scale = 2
 layout_mode = 0
 offset_left = 215.99997
 offset_top = 376.0
@@ -1210,6 +1029,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Subtitles/Panel" unique_id=151699728]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Jumpscare Sounds" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel" unique_id=1666144343]
 layout_mode = 0
 offset_left = 24.0
@@ -1236,32 +1060,16 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_pcucl")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_2txeq")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_2ia2x")
 
-[node name="Panel" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=2119722408]
+[node name="Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Button" unique_id=2099779702]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -121.22217
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
-grow_horizontal = 0
-grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "Normal"
-
-[node name="Label" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=2099779702]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -28.222168
+offset_left = -48.22235
 offset_top = -13.0
-offset_right = -2.222168
+offset_right = -22.222351
 offset_bottom = 13.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -1270,6 +1078,145 @@ theme_override_font_sizes/font_size = 32
 text = "^"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds" unique_id=1493734014]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -121.0
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=1234001046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Normal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=703161896]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Normal" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=678764902]
+layout_mode = 0
+offset_top = 49.0
+offset_right = 161.0
+offset_bottom = 89.0
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal" unique_id=314397023]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Normal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal" unique_id=1425851543]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Quiet" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=650162]
+layout_mode = 0
+offset_top = 89.0
+offset_right = 161.0
+offset_bottom = 129.0
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet" unique_id=1902416985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Quite"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet" unique_id=2002623940]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fun" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=783459882]
+layout_mode = 0
+offset_top = 128.88882
+offset_right = 161.0
+offset_bottom = 168.88882
+mouse_filter = 2
+
+[node name="Panel Label" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun" unique_id=1798934796]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Fun!!!!!!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun" unique_id=1987008044]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Misc Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=821258297]
 visible = false
@@ -1349,6 +1296,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Normal/Linux/Panel" unique_id=1389709992]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Visual Indicators" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Normal" unique_id=1119817178]
 layout_mode = 0
 offset_left = 24.0
@@ -1387,6 +1339,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Normal/Visual Indicators/Panel" unique_id=1585690329]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
 
 [node name="Goofy" type="Panel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings" unique_id=2078299634]
 layout_mode = 0
@@ -1434,6 +1391,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Bass/Panel" unique_id=1624687618]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Car" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=1355865150]
 layout_mode = 0
 offset_left = 24.0
@@ -1472,6 +1434,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Car/Panel" unique_id=839026297]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
 
 [node name="Disco" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=878222767]
 layout_mode = 0
@@ -1512,6 +1479,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Disco/Panel" unique_id=807207274]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Holiday" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=1418692334]
 layout_mode = 0
 offset_left = 24.0
@@ -1551,6 +1523,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Holiday/Panel" unique_id=1425216594]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Narrator" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=1732824011]
 layout_mode = 0
 offset_left = 24.0
@@ -1588,6 +1565,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Narrator/Panel" unique_id=763246606]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
 
 [node name="Pun Button" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=744439386]
 layout_mode = 0
@@ -1627,6 +1609,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=1920547639]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Star" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=757710435]
 layout_mode = 0
 offset_left = 24.0
@@ -1664,6 +1651,11 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Star/Panel" unique_id=797974074]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
 
 [node name="UI--" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=864213714]
 layout_mode = 0
@@ -1703,6 +1695,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/UI--/Panel" unique_id=1028125084]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="UI++" type="Label" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy" unique_id=1026545043]
 layout_mode = 0
 offset_left = 24.0
@@ -1741,6 +1738,11 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="CheckMark" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/UI++/Panel" unique_id=1650548078]
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("10_x2pfe")
+offset = Vector2(500, 440)
+
 [node name="Info Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=835586931]
 visible = false
 anchors_preset = 0
@@ -1755,19 +1757,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 150.0
-offset_top = -311.42856
-offset_right = 278.0
-offset_bottom = -183.42856
+offset_left = -361.42853
+offset_top = 171.42859
+offset_right = -224.2857
+offset_bottom = 217.14288
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_font_sizes/font_size = 52
 text = "Itch.io"
 uri = "https://textralazy.itch.io/tether"
-
-[node name="Sprite2D" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control/Itch io link" unique_id=1488771865]
-position = Vector2(64, 64)
-texture = ExtResource("9_ycay6")
 
 [node name="Github Link" type="LinkButton" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control" unique_id=1601467581]
 layout_mode = 1
@@ -1776,19 +1775,32 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 150.0
-offset_top = -137.14285
-offset_right = 278.0
-offset_bottom = -9.142853
+offset_left = -361.42853
+offset_top = 262.85718
+offset_right = -144.28577
+offset_bottom = 308.57147
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-text = "Github"
+theme_override_font_sizes/font_size = 52
+text = "Github Repo"
 uri = "https://github.com/T3RRAT/Tether"
 
-[node name="Sprite2D" type="Sprite2D" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control/Github Link" unique_id=1525482758]
-position = Vector2(64, 64)
-texture = ExtResource("9_ycay6")
+[node name="RichTextLabel" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Info Control" unique_id=309750344]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+text = "yeah so this game is pretty not poggers. a total not rizzy cake fruit stuff something uh. 67? i dunno. go do something"
+fit_content = true
 
 [node name="Button Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=1881770844]
 layout_mode = 1
@@ -1991,7 +2003,7 @@ font = ExtResource("5_6vd4x")
 font_size = 40
 
 [node name="Cursor & Panel Canvas" type="CanvasLayer" parent="." unique_id=226149668]
-layer = 2
+layer = 4
 
 [node name="Cursor Sprite Norm" type="Sprite2D" parent="Cursor & Panel Canvas" unique_id=344621794]
 top_level = true
@@ -2038,6 +2050,19 @@ wait_time = 1.5
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Jumpscare/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Custom Cursor/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="cursor_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Reduced Motion/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="reduced_motion_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Reduced Flashing/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="reduced_flashing_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Mouse Movements/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="mouse_movements_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Lock Mouse/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="lock_mouse_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Skip Intro/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="skip_intro_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Subtitles/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="subtitles_toggle"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_sounds_dropdown"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_sounds_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="normal_jumpscare_sounds_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="quiet_jumpscare_sounds_pressed"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="fun_jumpscare_sounds_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Gameplay Settings" to="." method="_on_gameplay_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Audio Settings" to="." method="_on_audio_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Misc Settings" to="." method="_on_misc_settings_pressed"]

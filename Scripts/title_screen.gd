@@ -316,7 +316,3 @@ func _on_info_panel_pressed() -> void:
 func _on_title_to_game_timer_timeout() -> void:
 	get_tree().change_scene_to_file("res://Scenes/game.tscn")
 	pass # Replace with function body.
-
-
-func subtitles_toggle() -> void:
-	pass # Replace with function body.

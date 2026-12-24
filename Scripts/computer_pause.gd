@@ -83,14 +83,29 @@ func _process(delta: float) -> void:
 	
 	random_delay = randf_range(0.1, 1.1)
 	
+	if button_scrolling == true:
+		scroll_button.position.y = settings_control.get_global_mouse_position().y
+	elif button_scrolling == false:
+		if Input.is_action_pressed("Scroll Up"):
+			
+			scroll_button.position.y += 5
+			
+		elif Input.is_action_pressed("Scroll Down"):
+			
+			scroll_button.position.y += 5
+			
+	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
+	
+	# We check if the button is being used to scroll. if so we disregard input from scroll wheel
+	# 
 	
 	
 	pass
 
 
 func _on_button_button_down() -> void:
-	pass # Replace with function body.
+	button_scrolling = true
 
 
 func _on_button_button_up() -> void:
-	pass # Replace with function body.
+	button_scrolling = false

@@ -358,7 +358,6 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -422,6 +421,7 @@ text = "Disable Jumpscares"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Jumpscare" unique_id=1708369038]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -466,6 +466,7 @@ text = "Disable Custom Cursor"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Custom Cursor" unique_id=1147242433]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -509,6 +510,7 @@ text = "Reduced Motion"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Reduced Motion" unique_id=478013012]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -553,6 +555,7 @@ text = "Reduced Flashing"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Reduced Flashing" unique_id=425534629]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -597,6 +600,7 @@ text = "Enable Mouse Movements"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Mouse Movements" unique_id=972621949]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -641,6 +645,7 @@ text = "Lock Mouse In Window"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Lock Mouse" unique_id=1986995769]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -685,6 +690,7 @@ text = "Skip Intro"
 vertical_alignment = 1
 
 [node name="Button" type="Button" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Skip Intro" unique_id=202718182]
+z_index = 3
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -719,6 +725,7 @@ texture = ExtResource("10_x2pfe")
 offset = Vector2(500, 440)
 
 [node name="Audio Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=86257833]
+visible = false
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0

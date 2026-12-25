@@ -22,7 +22,7 @@ var settings_ctrl_node_distance_max
 
 	# Scrollbar variables
 @onready var scroll_bar = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar"
-@onready var scroll_button = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Button"
+@onready var scroll_button = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Scroll Button"
 var scroll_Button_Pressed = false
 var scroll_button_distance = 0 # how far down the button cirlc thing on the scrollbar is
 var scroll_button_distance_max
@@ -84,7 +84,7 @@ func _ready() -> void:
 		"Pass"
 	]
 	
-	output_text.append_text("Textra OS")
+	#output_text.append_text("Textra OS")
 	
 	pass # Replace with function body.
 
@@ -124,7 +124,18 @@ func _process(delta: float) -> void:
 		# the position of the button shall be updated using steps?
 	# We also shall multiply the modulate from being cis or smthing
 	# Depending on how many steps have passed, or how many steps are remaining then we can fade it?
-	# or maybe we go by position
+	# or maybe we go by y position of the thing?
+	# so if we reach a certain threshold we can fade the thing
+	# same thing goes for the bottom fade as well
+	# we shall find how much is remaining
+	# based on how large the position is away the control setting from the max distance
+	# we shall multiply the a number based on that to the modulate
+	# larger difference shall reduce so it will eventually turn the modulate to 0
+	# we can apply that knowledge to the top bar as well
+	# bot code would be
+		# settings_ctrl_node_distance_max - settings_control.position.y = some positive number (x)
+		# s
+	
 	
 	
 	

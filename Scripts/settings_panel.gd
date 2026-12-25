@@ -153,7 +153,7 @@ func _process(delta: float) -> void:
 	elif Settings.narrator == false:
 		find_child("Narrator").find_child("CheckMark").visible = false
 	
-	pun_label.text = str(Settings.pun_button)
+	pun_label.text = Settings.pun_button.to_string()
 	
 	if Settings.star_of_the_show == true:
 		find_child("Star").find_child("CheckMark").visible = true

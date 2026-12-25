@@ -15,6 +15,7 @@ var random_delay : float
 
 
 # Scrollbar variables
+var initial_settings_ctrl_pos
 @onready var safe_zone_control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone"
 @onready var settings_control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control"
 var settings_ctrl_node_distance = 0 # how far down the control with all settings is
@@ -33,7 +34,7 @@ var in_scrollable_region = false
 	# Misc Variables
 @onready var top_fade = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Fade Top"
 @onready var bot_fade = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Fade Bot"
-var fade_distance
+var fade_distance = 200
 var top_fade_mult
 var bot_fade_mult
 
@@ -41,8 +42,14 @@ var scroll_step
 var control_step
 
 
+var cis = Color(1,1,1,1)
+var trans = Color(1,1,1,0)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#
+	initial_settings_ctrl_pos = settings_control.position
+	
 	# We get how long the settings thing is and minus the safe zone control size else the bottom would be nothing
 	settings_ctrl_node_distance_max = settings_control.size.y - safe_zone_control.size.y
 	# Since the button is long, we minus the button size so that the button doesnt pass the bar length
@@ -97,7 +104,7 @@ func _process(delta: float) -> void:
 	
 	if button_scrolling == true:
 		scroll_button.position.y = settings_control.get_global_mouse_position().y
-		settings_control.position.y = scroll_button.position.y * control_step
+		settings_control.position.y = -(scroll_button.position.y * control_step)
 	elif button_scrolling == false:
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
 			
@@ -116,7 +123,7 @@ func _process(delta: float) -> void:
 		
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
-	settings_control.position.y = clamp(settings_control.position.y, 0, settings_ctrl_node_distance_max)
+	settings_control.position.y = clamp(settings_control.position.y, -(settings_ctrl_node_distance_max + initial_settings_ctrl_pos.y), initial_settings_ctrl_pos.y)
 	
 	# We check if the button scrolling is happening
 	# If not, we shall check if we have scroll input
@@ -135,10 +142,25 @@ func _process(delta: float) -> void:
 	# we can apply that knowledge to the top bar as well
 	# bot code would be
 		# settings_ctrl_node_distance_max - settings_control.position.y = some positive number (x)
-		# s
+			# What is this positive number?
+				# We have settings max minus the settings control pos
+				# actually no dont we just need to use the settings control position?
+				# because its going to be the exact position offset needed to like
+			# this positive number will ensure that scroll wont scroll past the thing
+		# 
 	
+	# If settings control is above the top thing
+	if settings_control.position < 200:
+		top_fade.modulate = cis
+	else:
+		top_fade.modulate = trans
 	
-	
+	# If settings control is below the bot thing
+	if settings_control.position > 200:
+		bot_fade.modulate = cis
+	else:
+		bot_fade.modulate = cis.a
+		# We need to mult the thing by the
 	
 	pass
 

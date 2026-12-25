@@ -15,6 +15,7 @@ var random_delay : float
 
 
 # Scrollbar variables
+@onready var safe_zone_control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone"
 @onready var settings_control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control"
 var settings_ctrl_node_distance = 0 # how far down the control with all settings is
 var settings_ctrl_node_distance_max
@@ -26,6 +27,8 @@ var scroll_Button_Pressed = false
 var scroll_button_distance = 0 # how far down the button cirlc thing on the scrollbar is
 var scroll_button_distance_max
 var button_scrolling = false # checks if we are using the little circle thingie or the scrollbar. true if so
+
+var in_scrollable_region = false
 
 	# Misc Variables
 @onready var top_fade = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Fade Top"
@@ -40,11 +43,18 @@ var control_step
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	settings_ctrl_node_distance_max = settings_control.size.y
-	scroll_button_distance_max = scroll_bar.size.y
+	# We get how long the settings thing is and minus the safe zone control size else the bottom would be nothing
+	settings_ctrl_node_distance_max = settings_control.size.y - safe_zone_control.size.y
+	# Since the button is long, we minus the button size so that the button doesnt pass the bar length
+	scroll_button_distance_max = scroll_bar.size.y - scroll_button.size.y
 	top_fade_mult = 0
 	bot_fade_mult = 1
+	
+	# We get the pixel ratio between 1 pixel on scroll bar and x pixels for the control step
+	# we minus the scroll button size to the scroll bar size else the button would need to go farther than the bar
+	control_step = settings_control.size.y / (scroll_bar.size.y - scroll_button.size.y)
+	
+	
 	
 	
 	start_text = [
@@ -82,30 +92,39 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
+	# Generates a random number. this will be used in linux when loading commands
 	random_delay = randf_range(0.1, 1.1)
 	
 	if button_scrolling == true:
 		scroll_button.position.y = settings_control.get_global_mouse_position().y
 	elif button_scrolling == false:
-		if Input.is_action_pressed("Scroll Up"):
+		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
 			
-			scroll_button.position.y += 5
+			# This will make the settings control go up
+			settings_control.position.y += control_step
 			
-		elif Input.is_action_pressed("Scroll Down"):
+		elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
 			
-			scroll_button.position.y -= 5
+			# This will make the settings control go down
+			settings_control.position.y -= control_step
 			
-			
-	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
+		
+		# We have the button control also move based on how many steps the settings control is
+		# We do that by dividing the settings control position by the step size to get how many steps
+		scroll_button.position.y = settings_control.position.y / control_step
+		
 	
-	# We check if the button is being used to scroll. if so we disregard input from scroll wheel
-	# Else we check if they are scrolling up or down (AND IF IN AREA)
-	# We shall add the step amount to the control and the button but those scroll at different rates
-	# So we have 2 different variables, a ctrl step and a button step.
-	# So when scrolling we step everytime the scroll happens?
-	# Also we have a clamp that makes sure the button stays on the scroll wheel
-	# We minus the y position of the control and add the y position of the scroll button
-	# 
+	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
+	settings_control.position.y = clamp(settings_control.position.y, 0, settings_ctrl_node_distance_max)
+	
+	# We check if the button scrolling is happening
+	# If not, we shall check if we have scroll input
+		# While scrolling we shall add a step to the ctrl node's y position
+		# And we have the scroll button position update
+		# the position of the button shall be updated using steps?
+	# We also shall multiply the modulate from being cis or smthing
+	# Depending on how many steps have passed, or how many steps are remaining then we can fade it?
+	# or maybe we go by position
 	
 	
 	
@@ -121,8 +140,8 @@ func _on_button_button_up() -> void:
 
 
 func _on_safezone_mouse_entered() -> void:
-	pass # Replace with function body.
+	in_scrollable_region = true
 
 
 func _on_safezone_mouse_exited() -> void:
-	pass # Replace with function body.
+	in_scrollable_region = false

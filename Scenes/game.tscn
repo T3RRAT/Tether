@@ -22,6 +22,7 @@
 [ext_resource type="ArrayMesh" uid="uid://cy5svo68eg4rw" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 7.obj" id="16_vm72l"]
 [ext_resource type="ArrayMesh" uid="uid://bvcdcwsduv622" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 8.obj" id="17_22asu"]
 [ext_resource type="ArrayMesh" uid="uid://d0favp8h1pwu0" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 9.obj" id="18_fkdbe"]
+[ext_resource type="PackedScene" uid="uid://yh8c3r78w887" path="res://Scenes/computer_pause.tscn" id="23_mg4q0"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7nbq1"]
 
@@ -1054,6 +1055,8 @@ grow_vertical = 2
 
 [node name="Pause Worker" type="Node" parent="." unique_id=89289809]
 process_mode = 3
+
+[node name="Computer Pause" parent="Pause Worker" unique_id=1736944747 instance=ExtResource("23_mg4q0")]
 
 [connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
 [connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]

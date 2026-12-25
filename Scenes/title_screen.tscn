@@ -358,6 +358,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
 
 [node name="Gameplay Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=225890339]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1227,7 +1228,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Misc Control" type="Control" parent="2D Overlay/CanvasLayer/Settings Panel/Panel" unique_id=821258297]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

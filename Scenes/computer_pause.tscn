@@ -1735,6 +1735,18 @@ offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
 
+[node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=1041340135]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=1748841674]
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("6_ovfs8")

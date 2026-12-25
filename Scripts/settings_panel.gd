@@ -35,6 +35,9 @@ func _ready() -> void:
 	
 	pun_label = find_child("Pun Button").find_child("Label")
 	
+	if get_tree().root.name == "Computer Pause":
+		reparent(get_tree().root.find_child("SubViewport"))
+	
 	pass # Replace with function body.
 
 
@@ -153,7 +156,16 @@ func _process(delta: float) -> void:
 	elif Settings.narrator == false:
 		find_child("Narrator").find_child("CheckMark").visible = false
 	
-	pun_label.text = Settings.pun_button.to_string()
+	# Problem is that im using str(...) on a null instance?
+	# It does exist tho and everything else is running fine
+	# The value is 0 so maybe thats the problem
+	# So that means either ive gotten str wrong or maybe accessing variables between scripts works weird???
+	# so ill need to do some testing???
+	# WTF IS THE PROBLEM MAN
+	# sorry language
+	# adding a colon did nothing
+	# so printing the thing and it seems that the fild child is the problem here
+	pun_label.text = str(Settings.pun_button)
 	
 	if Settings.star_of_the_show == true:
 		find_child("Star").find_child("CheckMark").visible = true

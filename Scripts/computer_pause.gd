@@ -97,6 +97,7 @@ func _process(delta: float) -> void:
 	
 	if button_scrolling == true:
 		scroll_button.position.y = settings_control.get_global_mouse_position().y
+		settings_control.position.y = scroll_button.position.y * control_step
 	elif button_scrolling == false:
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
 			
@@ -105,7 +106,7 @@ func _process(delta: float) -> void:
 			
 		elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
 			
-			# This will make the settings control go down
+			# This will make the settings control go down hopefully
 			settings_control.position.y -= control_step
 			
 		

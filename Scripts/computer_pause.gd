@@ -64,7 +64,7 @@ func _ready() -> void:
 	
 	# We get the pixel ratio between 1 pixel on scroll bar and x pixels for the control step
 	# we minus the scroll button size to the scroll bar size else the button would need to go farther than the bar
-	control_step = settings_control.size.y / (scroll_bar.size.y + 60)
+	control_step = settings_control.size.y / (scroll_bar.size.y + 60) # 60 is the magic number
 	# We are having issues of it scrolling late but when it reaches the end its the end now
 	# So that means what? Is this the plus c from ap stats all over again?
 	# So maybe the issue is in the actual scrolling stuff

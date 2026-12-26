@@ -1889,6 +1889,7 @@ scale = Vector2(0.5, 734)
 texture = SubResource("GradientTexture1D_vqgqr")
 
 [node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1889677807]
+visible = false
 z_index = 2
 position = Vector2(-3, 296)
 rotation = -1.5707964

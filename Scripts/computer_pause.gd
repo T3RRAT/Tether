@@ -1,7 +1,7 @@
 extends Node3D
 
 
-
+@onready var pause_menu = $"Pause Menu"
 @onready var output_text = $"Pause Menu/Linux Settings/Middle Panel/Output Text"
 
 var start_text : Array
@@ -11,6 +11,8 @@ var settings_text : Array
 var quit_to_menu_text : Array
 
 var random_delay : float
+
+var of = Vector2(0.0,0.0)
 
 
 
@@ -59,7 +61,7 @@ func _ready() -> void:
 	
 	# We get the pixel ratio between 1 pixel on scroll bar and x pixels for the control step
 	# we minus the scroll button size to the scroll bar size else the button would need to go farther than the bar
-	control_step = settings_control.size.y / (scroll_bar.size.y - scroll_button.size.y)
+	control_step = settings_control.size.y / scroll_bar.size.y
 	
 	
 	
@@ -93,6 +95,8 @@ func _ready() -> void:
 	
 	#output_text.append_text("Textra OS")
 	
+	
+	
 	pass # Replace with function body.
 
 
@@ -103,16 +107,14 @@ func _process(delta: float) -> void:
 	random_delay = randf_range(0.1, 1.1)
 	
 	if button_scrolling == true:
-		scroll_button.position.y = settings_control.get_global_mouse_position().y
+		scroll_button.position.y = settings_control.get_global_mouse_position().y - of.y
 		settings_control.position.y = -(scroll_button.position.y * control_step)
 	elif button_scrolling == false:
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
-			
 			# This will make the settings control go up
 			settings_control.position.y += control_step
 			
 		elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
-			
 			# This will make the settings control go down hopefully
 			settings_control.position.y -= control_step
 			
@@ -123,7 +125,7 @@ func _process(delta: float) -> void:
 		
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
-	settings_control.position.y = clamp(settings_control.position.y, -(settings_ctrl_node_distance_max + initial_settings_ctrl_pos.y), initial_settings_ctrl_pos.y)
+	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y, initial_settings_ctrl_pos.y)
 	
 	# We check if the button scrolling is happening
 	# If not, we shall check if we have scroll input
@@ -149,24 +151,30 @@ func _process(delta: float) -> void:
 			# this positive number will ensure that scroll wont scroll past the thing
 		# 
 	
+	
+	
+	
+	
+	
 	# If settings control is above the top thing
-	if settings_control.position < 200:
-		top_fade.modulate = cis
+	if settings_control.position.y < 200:
+		top_fade.modulate.a = cis.a
 	else:
-		top_fade.modulate = trans
+		top_fade.modulate.a = cis.a
 	
 	# If settings control is below the bot thing
-	if settings_control.position > 200:
-		bot_fade.modulate = cis
+	if settings_control.position.y > 200:
+		bot_fade.modulate.a = cis.a
 	else:
-		bot_fade.modulate = cis.a
-		# We need to mult the thing by the
+		bot_fade.modulate.a = cis.a
+		# We basically multiply 
 	
 	pass
 
 
 func _on_button_button_down() -> void:
 	button_scrolling = true
+	of = scroll_button.get_local_mouse_position() - scroll_button.position
 
 
 func _on_button_button_up() -> void:

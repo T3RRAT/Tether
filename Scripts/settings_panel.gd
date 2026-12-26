@@ -35,9 +35,6 @@ func _ready() -> void:
 	
 	pun_label = find_child("Pun Button").find_child("Label")
 	
-	if get_tree().root.name == "Computer Pause":
-		reparent(get_tree().root.find_child("SubViewport"))
-	
 	pass # Replace with function body.
 
 

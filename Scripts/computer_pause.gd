@@ -64,10 +64,15 @@ func _ready() -> void:
 	
 	# We get the pixel ratio between 1 pixel on scroll bar and x pixels for the control step
 	# we minus the scroll button size to the scroll bar size else the button would need to go farther than the bar
-	control_step = settings_control.size.y / (scroll_bar.size.y - scroll_button.size.y)
+	control_step = settings_control.size.y / (scroll_bar.size.y + 60)
 	# We are having issues of it scrolling late but when it reaches the end its the end now
 	# So that means what? Is this the plus c from ap stats all over again?
 	# So maybe the issue is in the actual scrolling stuff
+	# The step is wrong so yeah
+	# seems the step is overstepping so maybe
+	# with only scrollbar size it is nearly the right size but slightly undershooting it
+	# Why is it undershooting? rounding error maybe?
+	# ill have a magic number for now as a fix
 	
 	
 	
@@ -194,7 +199,7 @@ func _process(delta: float) -> void:
 
 func _on_button_button_down() -> void:
 	button_scrolling = true
-	of = scroll_button.get_local_mouse_position() - scroll_button.position
+	of = scroll_button.get_global_mouse_position() - scroll_button.position
 
 
 func _on_button_button_up() -> void:

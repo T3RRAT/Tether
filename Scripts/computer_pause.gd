@@ -113,6 +113,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
+	print(in_scrollable_region)
+	
 	# Generates a random number. this will be used in linux when loading commands
 	random_delay = randf_range(0.1, 1.1)
 	
@@ -127,12 +129,14 @@ func _process(delta: float) -> void:
 		# 
 	elif button_scrolling == false:
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
-			# This will make the settings control go up
-			settings_control.position.y += control_step
+			# This will make the settings control go up by adding a step for every 
+			settings_control.position.y -= control_step
+			print("Scrolling up")
 			
 		elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
 			# This will make the settings control go down hopefully
-			settings_control.position.y -= control_step
+			settings_control.position.y += control_step
+			print("Scrolling down")
 			
 		# We have the button control also move based on how many steps the settings control is
 		# We do that by dividing the settings control position by the step size to get how many steps
@@ -213,6 +217,10 @@ func _on_button_button_up() -> void:
 
 func _on_safezone_mouse_entered() -> void:
 	in_scrollable_region = true
+	# This isnt working. I dont know why but the control isnt detecting if im in a scrolling region
+	# The layer doesnt have an effect as listed
+		# I checked the control and it seems that mouse filter or z index dont do nothing
+		# nvm after converting everyting to pass mouse filter it works now
 
 
 func _on_safezone_mouse_exited() -> void:

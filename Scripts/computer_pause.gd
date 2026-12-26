@@ -119,6 +119,7 @@ func _process(delta: float) -> void:
 		# So what is the issue?
 		# I added the init which fixed the start but the end having the same issue
 		# So that means the steps are larger than needed and the clamp is wrong
+		# 
 	elif button_scrolling == false:
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
 			# This will make the settings control go up
@@ -134,7 +135,7 @@ func _process(delta: float) -> void:
 		
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
-	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y, initial_settings_ctrl_pos.y)
+	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y - initial_settings_ctrl_pos.y, initial_settings_ctrl_pos.y)
 	# I think the problem lies here maybe the clamp is not working as intended.
 	# perhaps maybe i did it wrong? maybe the set up was weird
 	# Walkin through this, I have the settings position. I then clamp that value
@@ -142,6 +143,8 @@ func _process(delta: float) -> void:
 	# and its initial position (so it doesnt scroll above its inital pos which is top of gameplay settings)
 	# So i dont think its the clamp thats causing problems
 	# So its not the clamp. It has to be inside of the actuall button scrolling code
+	# Im back to say the clamp is problems
+	# So the clamp is overshooting should be an easy fixt its just the init position!!! OMG IM a geninuas
 	
 	
 	# We check if the button scrolling is happening

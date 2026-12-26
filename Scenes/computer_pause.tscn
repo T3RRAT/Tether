@@ -1919,7 +1919,7 @@ z_index = 1
 layout_mode = 0
 offset_left = -4.0
 offset_right = 16.0
-offset_bottom = 256.0
+offset_bottom = 255.99992
 theme_override_styles/normal = SubResource("StyleBoxFlat_07cxn")
 
 [node name="Quit to Menu" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=1675569326]

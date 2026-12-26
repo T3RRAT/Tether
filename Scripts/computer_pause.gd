@@ -25,6 +25,7 @@ var settings_ctrl_node_distance_max
 
 	# Scrollbar variables
 @onready var scroll_bar = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar"
+var initial_scroll_button_pos
 @onready var scroll_button = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Scroll Button"
 var scroll_Button_Pressed = false
 var scroll_button_distance = 0 # how far down the button cirlc thing on the scrollbar is
@@ -49,8 +50,10 @@ var trans = Color(1,1,1,0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#
+	# inital positions for these nodes used later
 	initial_settings_ctrl_pos = settings_control.position
+	initial_scroll_button_pos = scroll_button.position
+	
 	
 	# We get how long the settings thing is and minus the safe zone control size else the bottom would be nothing
 	settings_ctrl_node_distance_max = settings_control.size.y - safe_zone_control.size.y
@@ -61,8 +64,10 @@ func _ready() -> void:
 	
 	# We get the pixel ratio between 1 pixel on scroll bar and x pixels for the control step
 	# we minus the scroll button size to the scroll bar size else the button would need to go farther than the bar
-	control_step = settings_control.size.y / scroll_bar.size.y
-	
+	control_step = settings_control.size.y / (scroll_bar.size.y - scroll_button.size.y)
+	# We are having issues of it scrolling late but when it reaches the end its the end now
+	# So that means what? Is this the plus c from ap stats all over again?
+	# So maybe the issue is in the actual scrolling stuff
 	
 	
 	
@@ -108,7 +113,12 @@ func _process(delta: float) -> void:
 	
 	if button_scrolling == true:
 		scroll_button.position.y = settings_control.get_global_mouse_position().y - of.y
-		settings_control.position.y = -(scroll_button.position.y * control_step)
+		settings_control.position.y = initial_settings_ctrl_pos.y - (scroll_button.position.y * control_step)
+		# seems to be working but this is where the problem lies
+		# the first part of the code works but the second part is questionable
+		# So what is the issue?
+		# I added the init which fixed the start but the end having the same issue
+		# So that means the steps are larger than needed and the clamp is wrong
 	elif button_scrolling == false:
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
 			# This will make the settings control go up
@@ -118,7 +128,6 @@ func _process(delta: float) -> void:
 			# This will make the settings control go down hopefully
 			settings_control.position.y -= control_step
 			
-		
 		# We have the button control also move based on how many steps the settings control is
 		# We do that by dividing the settings control position by the step size to get how many steps
 		scroll_button.position.y = settings_control.position.y / control_step
@@ -126,6 +135,14 @@ func _process(delta: float) -> void:
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
 	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y, initial_settings_ctrl_pos.y)
+	# I think the problem lies here maybe the clamp is not working as intended.
+	# perhaps maybe i did it wrong? maybe the set up was weird
+	# Walkin through this, I have the settings position. I then clamp that value
+	# To ensure that its between the max size (so it doesnt scroll offscreen)
+	# and its initial position (so it doesnt scroll above its inital pos which is top of gameplay settings)
+	# So i dont think its the clamp thats causing problems
+	# So its not the clamp. It has to be inside of the actuall button scrolling code
+	
 	
 	# We check if the button scrolling is happening
 	# If not, we shall check if we have scroll input

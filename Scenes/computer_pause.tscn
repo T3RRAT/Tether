@@ -1882,6 +1882,7 @@ texture = ExtResource("6_ovfs8")
 offset = Vector2(500, 440)
 
 [node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1312199580]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-3, -296)
 rotation = 1.5707964

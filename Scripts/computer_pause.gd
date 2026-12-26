@@ -136,7 +136,12 @@ func _process(delta: float) -> void:
 			
 		# We have the button control also move based on how many steps the settings control is
 		# We do that by dividing the settings control position by the step size to get how many steps
-		scroll_button.position.y = settings_control.position.y / control_step
+		scroll_button.position.y = (settings_control.position.y - initial_settings_ctrl_pos.y) / -control_step
+		# Problem here:
+		# scroll button auto goes back to like 0.
+		# FIXExD IT HAHAHAHAHAH
+		# Basically i just had to add the negative initial settings position to the settings position
+		# hahahaha i love sleep so much
 		
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)

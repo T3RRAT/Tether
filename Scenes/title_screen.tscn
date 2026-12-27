@@ -2017,6 +2017,7 @@ parameters/looping = true
 
 [node name="Test Label" type="Label3D" parent="." unique_id=533662865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75434196, 0, 0)
+visible = false
 pixel_size = 0.03
 texture_filter = 0
 text = "Stufff"
@@ -2094,6 +2095,7 @@ wait_time = 1.5
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Pun Button/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="pun_button_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/Star/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="star_toggled"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/UI--/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="ui_minus_toggled"]
+[connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Misc Control/Misc Settings/Goofy/UI++/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="ui_plus_toggled"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Gameplay Settings" to="." method="_on_gameplay_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Audio Settings" to="." method="_on_audio_settings_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Button Control/Misc Settings" to="." method="_on_misc_settings_pressed"]

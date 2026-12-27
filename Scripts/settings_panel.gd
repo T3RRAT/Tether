@@ -325,3 +325,5 @@ func star_toggled() -> void:
 	Settings.star_of_the_show = !Settings.star_of_the_show
 func ui_minus_toggled() -> void:
 	Settings.ui_minus = !Settings.ui_minus
+func ui_plus_toggled() -> void:
+	Settings.ui_plus = !Settings.ui_plus

@@ -1365,7 +1365,7 @@ offset_left = 6.0
 offset_top = 1106.6667
 offset_right = 740.0
 offset_bottom = 1770.6667
-mouse_filter = 1
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
 
 [node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings" unique_id=2115638942]
@@ -1891,7 +1891,6 @@ texture = ExtResource("6_ovfs8")
 offset = Vector2(500, 440)
 
 [node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1312199580]
-visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(-3, -296)
 rotation = 1.5707964
@@ -1899,7 +1898,6 @@ scale = Vector2(0.5, 734)
 texture = SubResource("GradientTexture1D_vqgqr")
 
 [node name="Fade Bot" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1889677807]
-visible = false
 z_index = 2
 position = Vector2(-3, 296)
 rotation = -1.5707964
@@ -2038,5 +2036,19 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pro70")
 [connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Subtitles/Button" to="Pause Menu/Normal Settings" method="subtitles_toggle"]
 [connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Button" to="Pause Menu/Normal Settings" method="jumpscare_sounds_pressed"]
 [connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Button" to="Pause Menu/Normal Settings" method="jumpscare_sounds_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Normal/Button" to="Pause Menu/Normal Settings" method="normal_jumpscare_sounds_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Quiet/Button" to="Pause Menu/Normal Settings" method="quiet_jumpscare_sounds_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Audio Settings/Panel/Jumpscare Sounds/Panel/Fun/Button" to="Pause Menu/Normal Settings" method="fun_jumpscare_sounds_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Linux/Button" to="Pause Menu/Normal Settings" method="linux_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Visual Indicators/Button" to="Pause Menu/Normal Settings" method="visual_indicators_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Bass/Button" to="Pause Menu/Normal Settings" method="bass_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Car/Button" to="Pause Menu/Normal Settings" method="car_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Disco/Button" to="Pause Menu/Normal Settings" method="disco_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Holiday/Button" to="Pause Menu/Normal Settings" method="holiday_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Narrator/Button" to="Pause Menu/Normal Settings" method="narrator_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button/Button" to="Pause Menu/Normal Settings" method="pun_button_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Star/Button" to="Pause Menu/Normal Settings" method="star_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI--/Button" to="Pause Menu/Normal Settings" method="ui_minus_toggled"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI++/Button" to="Pause Menu/Normal Settings" method="ui_plus_toggled"]
 [connection signal="button_down" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Scroll Button" to="." method="_on_button_button_down"]
 [connection signal="button_up" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Scroll Button" to="." method="_on_button_button_up"]

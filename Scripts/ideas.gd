@@ -38,7 +38,10 @@ func _process(delta: float) -> void:
 
 
 
-
+# TODO LIST
+# Scroll button lerping thing
+# Some of the Settings Panel settings being functional
+# 
 
 
 # Things to do
@@ -63,7 +66,7 @@ func _process(delta: float) -> void:
 
 
 # Things Done In Devlog
-# pause menu work
+# 
 
 
 # Convo 1:

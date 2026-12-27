@@ -161,19 +161,21 @@ func _process(delta: float) -> void:
 	# fixed by adding a negative at the end but it gets too dark now
 	# 										Will Equal 0							divide by - pos so
 	top_fade_mult = -(settings_control.position.y - initial_settings_ctrl_pos.y) / -initial_settings_ctrl_pos.y
-	bot_fade_mult = (settings_control.position.y - initial_settings_ctrl_pos.y) / -initial_settings_ctrl_pos.y
+	bot_fade_mult = (settings_control.position.y + (settings_ctrl_node_distance_max - initial_settings_ctrl_pos.y)) / -initial_settings_ctrl_pos.y
 	
 	top_fade_mult = clamp(top_fade_mult, 0, 1)
-	clamp(bot_fade_mult, 0, 1)
+	bot_fade_mult = clamp(bot_fade_mult, 0, 1)
 	
 	top_fade.modulate = Color(1,1,1, 1 * top_fade_mult)
 	bot_fade.modulate = Color(1,1,1, 1 * bot_fade_mult)
 	
-	print(top_fade_mult)
-	print(top_fade.modulate)
+	print(bot_fade_mult)
+	
 	# Issues here
 	# Seems the clamp isnt doing all too much as its getting darker then expected
 	# the clamp isnt working ig. OMG HOW AM I THIS STUPID
+	# I could have either clamped the top fade mult inside of the thing or what im doing now
+	# clamping the value itself before using it
 	
 	
 	

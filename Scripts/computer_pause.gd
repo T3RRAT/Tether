@@ -128,10 +128,16 @@ func _process(delta: float) -> void:
 		# So that means the steps are larger than needed and the clamp is wrong
 		# 
 	elif button_scrolling == false:
+		if InputEventMouseButton:
+			
+				
+				pass
 		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
 			# This will make the settings control go up by adding a step for every 
 			settings_control.position.y -= control_step
 			print("Scrolling up")
+			# Issue here.
+			# So its detecting
 			
 		elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
 			# This will make the settings control go down hopefully
@@ -141,50 +147,10 @@ func _process(delta: float) -> void:
 		# We have the button control also move based on how many steps the settings control is
 		# We do that by dividing the settings control position by the step size to get how many steps
 		scroll_button.position.y = (settings_control.position.y - initial_settings_ctrl_pos.y) / -control_step
-		# Problem here:
-		# scroll button auto goes back to like 0.
-		# FIXExD IT HAHAHAHAHAH
-		# Basically i just had to add the negative initial settings position to the settings position
-		# hahahaha i love sleep so much
 		
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
 	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y - initial_settings_ctrl_pos.y, initial_settings_ctrl_pos.y)
-	# I think the problem lies here maybe the clamp is not working as intended.
-	# perhaps maybe i did it wrong? maybe the set up was weird
-	# Walkin through this, I have the settings position. I then clamp that value
-	# To ensure that its between the max size (so it doesnt scroll offscreen)
-	# and its initial position (so it doesnt scroll above its inital pos which is top of gameplay settings)
-	# So i dont think its the clamp thats causing problems
-	# So its not the clamp. It has to be inside of the actuall button scrolling code
-	# Im back to say the clamp is problems
-	# So the clamp is overshooting should be an easy fixt its just the init position!!! OMG IM a geninuas
-	
-	
-	# We check if the button scrolling is happening
-	# If not, we shall check if we have scroll input
-		# While scrolling we shall add a step to the ctrl node's y position
-		# And we have the scroll button position update
-		# the position of the button shall be updated using steps?
-	# We also shall multiply the modulate from being cis or smthing
-	# Depending on how many steps have passed, or how many steps are remaining then we can fade it?
-	# or maybe we go by y position of the thing?
-	# so if we reach a certain threshold we can fade the thing
-	# same thing goes for the bottom fade as well
-	# we shall find how much is remaining
-	# based on how large the position is away the control setting from the max distance
-	# we shall multiply the a number based on that to the modulate
-	# larger difference shall reduce so it will eventually turn the modulate to 0
-	# we can apply that knowledge to the top bar as well
-	# bot code would be
-		# settings_ctrl_node_distance_max - settings_control.position.y = some positive number (x)
-			# What is this positive number?
-				# We have settings max minus the settings control pos
-				# actually no dont we just need to use the settings control position?
-				# because its going to be the exact position offset needed to like
-			# this positive number will ensure that scroll wont scroll past the thing
-		# 
-	
 	
 	
 	
@@ -204,6 +170,26 @@ func _process(delta: float) -> void:
 		# We basically multiply 
 	
 	pass
+
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP:
+			
+			settings_control.position.y -= control_step * 10
+			print("UP UP UP THIS IS OUR MOMENT, KOREAN KOREAN KOREAN, GONNA BE GONNA BE GOLDEN")
+			
+		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			
+			settings_control.position.y += control_step * 10
+			print("ITS GOING DOWN, SOMETHING LYRICS AND DANCING, ITS GOING DOWN")
+			
+		
+	
+	pass
+
+
 
 
 func _on_button_button_down() -> void:

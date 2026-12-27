@@ -152,7 +152,6 @@ func _process(delta: float) -> void:
 		# We do that by dividing the settings control position by the step size to get how many steps
 		settings_control.position.y = lerp(settings_control.position.y, settings_ctrl_lerp_pos.y, delta * 5)
 		scroll_button.position.y = (settings_control.position.y - initial_settings_ctrl_pos.y) / -control_step
-		
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
 	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y - initial_settings_ctrl_pos.y, initial_settings_ctrl_pos.y)

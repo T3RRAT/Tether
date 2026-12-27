@@ -4,6 +4,10 @@ extends Control
 
 # Audio Settings
 var jumpscare_sounds_dropdown_active = false
+
+var jumpscare_panel_label
+var jumpscare_panel_label_arrow
+
 var panel_normal
 var button_normal
 var normal_lerp_pos
@@ -19,6 +23,9 @@ var pun_label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	jumpscare_panel_label = find_child("Jumpscare Sounds")
+	jumpscare_panel_label_arrow = find_child("Jumpscare Sounds").find_child("Label")
 	
 	panel_normal = find_child("Normal")
 	button_normal = find_child("Normal").find_child("Button")
@@ -45,6 +52,8 @@ func _process(delta: float) -> void:
 	
 	if jumpscare_sounds_dropdown_active == true:
 		
+		jumpscare_panel_label_arrow.rotation = lerp(jumpscare_panel_label_arrow.rotation, deg_to_rad(180), delta * 6)
+		
 		panel_normal.position = lerp(panel_normal.position, normal_lerp_pos, delta * 5)
 		panel_quiet.position = lerp(panel_quiet.position, quiet_lerp_pos, delta * 4)
 		panel_fun.position = lerp(panel_fun.position, fun_lerp_pos, delta * 3)
@@ -61,6 +70,8 @@ func _process(delta: float) -> void:
 		button_quiet.disabled = false
 		button_fun.disabled = false
 	else:
+		
+		jumpscare_panel_label_arrow.rotation = lerp(jumpscare_panel_label_arrow.rotation, deg_to_rad(0), delta * 6)
 		
 		panel_normal.position = lerp(panel_normal.position, Vector2(0,0), delta * 3)
 		panel_quiet.position = lerp(panel_quiet.position, Vector2(0,0), delta * 4)
@@ -153,15 +164,6 @@ func _process(delta: float) -> void:
 	elif Settings.narrator == false:
 		find_child("Narrator").find_child("CheckMark").visible = false
 	
-	# Problem is that im using str(...) on a null instance?
-	# It does exist tho and everything else is running fine
-	# The value is 0 so maybe thats the problem
-	# So that means either ive gotten str wrong or maybe accessing variables between scripts works weird???
-	# so ill need to do some testing???
-	# WTF IS THE PROBLEM MAN
-	# sorry language
-	# adding a colon did nothing
-	# so printing the thing and it seems that the fild child is the problem here
 	pun_label.text = str(Settings.pun_button)
 	
 	if Settings.star_of_the_show == true:

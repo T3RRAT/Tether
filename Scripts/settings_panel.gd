@@ -74,7 +74,7 @@ func _ready() -> void:
 	voice_bus = AudioServer.get_bus_channels(voice_bus_index)
 	
 	
-	jumpscare_panel_label = find_child("Jumpscare Sounds")
+	jumpscare_panel_label = find_child("Jumpscare Sounds").find_child("Panel").find_child("Panel Label")
 	jumpscare_panel_label_arrow = find_child("Jumpscare Sounds").find_child("Label")
 	
 	panel_normal = find_child("Normal")
@@ -290,10 +290,16 @@ func jumpscare_sounds_pressed() -> void:
 	jumpscare_sounds_dropdown_active = !jumpscare_sounds_dropdown_active
 func normal_jumpscare_sounds_pressed() -> void:
 	Settings.jumpscare_sounds = 0
+	jumpscare_panel_label.text = "Normal"
+	jumpscare_sounds_dropdown_active = false
 func quiet_jumpscare_sounds_pressed() -> void:
 	Settings.jumpscare_sounds = 1
+	jumpscare_panel_label.text = "Quiet"
+	jumpscare_sounds_dropdown_active = false
 func fun_jumpscare_sounds_pressed() -> void:
 	Settings.jumpscare_sounds = 2
+	jumpscare_panel_label.text = "\"Fun\""
+	jumpscare_sounds_dropdown_active = false
 
 # Misc Settings Buttons
 	# Normal

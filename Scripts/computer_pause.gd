@@ -122,26 +122,40 @@ func _process(delta: float) -> void:
 	random_delay = randf_range(0.1, 1.1)
 	
 	if button_scrolling == true:
-		scroll_button.position.y = settings_control.get_global_mouse_position().y - of.y
-		#settings_control.position.y = initial_settings_ctrl_pos.y - (scroll_button.position.y * control_step)
+		scroll_button.position.y = lerp(scroll_button.position.y, settings_control.get_global_mouse_position().y - of.y, delta * 5)
 		settings_ctrl_lerp_pos.y = initial_settings_ctrl_pos.y - (scroll_button.position.y * control_step)
 		settings_control.position.y = lerp(settings_control.position.y, settings_ctrl_lerp_pos.y, delta * 5)
-		# seems to be working but this is where the problem lies
-		# the first part of the code works but the second part is questionable
-		# So what is the issue?
-		# I added the init which fixed the start but the end having the same issue
-		# So that means the steps are larger than needed and the clamp is wrong
-	elif button_scrolling == false:
 		
+		# we need to add steps to the scroll bar then and then rely on lerpin the scroll bar
+		# 
+		# 
+	elif button_scrolling == false:
 		# We have the button control also move based on how many steps the settings control is
 		# We do that by dividing the settings control position by the step size to get how many steps
+		
+		
 		settings_control.position.y = lerp(settings_control.position.y, settings_ctrl_lerp_pos.y, delta * 5)
 		scroll_button.position.y = (settings_control.position.y - initial_settings_ctrl_pos.y) / -control_step
+		#scroll_button.position.y = lerp(scroll_button.position.y, )
+		
+		# Scrolling needs to be determinated by the previous scrolling work
+		# it scrolls using mouse but i need it also is choppy
+		# maybe a lerp? 2 layers of lerp
+		# we will get an additional lerp scrollbar position
+		# we then can adjust that one and have everything lerp?
+		
 		# There are issues here but. uggh
 		# When released it drags behind? sihaiga ighaig
 		# so maybe i have a lerp for that one as well
 		# We can check so that when we are using button scroll we lerp?
 		# else we just use the settings control
+		# maybe we can lerp the scroll to the mouse position?
+		# the issue seems to be because when i stop button scrolling
+		# maybe everything will rely on the scroll bar?
+		# instead of having seperate things i can just hsve everything rely on the scrollbar position
+		# this way, i dont have to make the scroll button position rely on the settings control position
+		# so thats the game plan
+		# 
 	
 	scroll_button.position.y = clamp(scroll_button.position.y, 0, scroll_button_distance_max)
 	settings_control.position.y = clamp(settings_control.position.y, -settings_control.size.y - initial_settings_ctrl_pos.y, initial_settings_ctrl_pos.y)
@@ -149,17 +163,6 @@ func _process(delta: float) -> void:
 	
 	
 	
-	
-	
-	# We need the mult. So to do that we start with the settings control position
-	# We subtract the initial position so we get 0. 
-	# We then divide by out inital settings position
-	# (We huck a negative sign because intial pos is negative)
-	# We will also put this into a clamp function so that the value is never negative and is or below 1
-	# Its not working
-	# It is completely transparent right now so uh.
-	# fixed by adding a negative at the end but it gets too dark now
-	# 										Will Equal 0							divide by - pos so
 	top_fade_mult = -(settings_control.position.y - initial_settings_ctrl_pos.y) / -initial_settings_ctrl_pos.y
 	bot_fade_mult = (settings_control.position.y + (settings_ctrl_node_distance_max - initial_settings_ctrl_pos.y)) / -initial_settings_ctrl_pos.y
 	
@@ -169,13 +172,6 @@ func _process(delta: float) -> void:
 	top_fade.modulate = Color(1,1,1, 1 * top_fade_mult)
 	bot_fade.modulate = Color(1,1,1, 1 * bot_fade_mult)
 	
-	print(bot_fade_mult)
-	
-	# Issues here
-	# Seems the clamp isnt doing all too much as its getting darker then expected
-	# the clamp isnt working ig. OMG HOW AM I THIS STUPID
-	# I could have either clamped the top fade mult inside of the thing or what im doing now
-	# clamping the value itself before using it
 	
 	
 	
@@ -189,12 +185,14 @@ func _input(event: InputEvent) -> void:
 			
 			#settings_control.position.y -= control_step * 10
 			settings_ctrl_lerp_pos.y -= control_step * 10
+			#scroll_button.position.y -= control_step * 5
 			print("UP UP UP THIS IS OUR MOMENT, KOREAN KOREAN KOREAN, GONNA BE GONNA BE GOLDEN")
 			
 		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			
 			#settings_control.position.y += control_step * 10
 			settings_ctrl_lerp_pos.y += control_step * 10
+			#scroll_button.position.y += control_step * 5
 			print("ITS GOING DOWN, SOMETHING LYRICS AND DANCING, ITS GOING DOWN")
 			
 		

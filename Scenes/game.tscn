@@ -1056,7 +1056,21 @@ grow_vertical = 2
 [node name="Pause Worker" type="Node" parent="." unique_id=89289809]
 process_mode = 3
 
-[node name="Computer Pause" parent="Pause Worker" unique_id=1736944747 instance=ExtResource("23_mg4q0")]
+[node name="Pause Items" type="Node3D" parent="Pause Worker" unique_id=1922244066]
+transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
+
+[node name="Computer Pause" parent="Pause Worker/Pause Items" unique_id=1736944747 instance=ExtResource("23_mg4q0")]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.35, -1.5)
+
+[node name="Computer Up Pos" type="MeshInstance3D" parent="Pause Worker/Pause Items" unique_id=1616732236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1.5)
+visible = false
+mesh = SubResource("SphereMesh_yf5fn")
+
+[node name="Computer Down Pos" type="MeshInstance3D" parent="Pause Worker/Pause Items" unique_id=678068738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -1.5)
+visible = false
+mesh = SubResource("SphereMesh_yf5fn")
 
 [connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
 [connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]

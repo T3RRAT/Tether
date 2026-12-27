@@ -37,12 +37,10 @@ func _process(delta: float) -> void:
 
 
 
-
 # TODO LIST
 # Scroll button lerping thing
 # Some of the Settings Panel settings being functional
-# Fixing various bugs
-# The top and bottom fade feature
+
 
 
 # Things to do

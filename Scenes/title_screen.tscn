@@ -1102,7 +1102,23 @@ grow_horizontal = 0
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel Label" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=1234001046]
+[node name="Panel Label 1" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=1234001046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+text = "Normal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel Label 2" type="RichTextLabel" parent="2D Overlay/CanvasLayer/Settings Panel/Panel/Audio Control/Audio Settings/Panel/Jumpscare Sounds/Panel" unique_id=1594470879]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

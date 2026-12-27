@@ -18,6 +18,7 @@ var of = Vector2(0.0,0.0)
 
 # Scrollbar variables
 var initial_settings_ctrl_pos
+var settings_ctrl_lerp_pos
 @onready var safe_zone_control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone"
 @onready var settings_control = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control"
 var settings_ctrl_node_distance = 0 # how far down the control with all settings is
@@ -52,6 +53,8 @@ var trans = Color(1,1,1,0)
 func _ready() -> void:
 	# inital positions for these nodes used later
 	initial_settings_ctrl_pos = settings_control.position
+	settings_ctrl_lerp_pos = settings_control.position
+	
 	initial_scroll_button_pos = scroll_button.position
 	
 	
@@ -120,32 +123,34 @@ func _process(delta: float) -> void:
 	
 	if button_scrolling == true:
 		scroll_button.position.y = settings_control.get_global_mouse_position().y - of.y
-		settings_control.position.y = initial_settings_ctrl_pos.y - (scroll_button.position.y * control_step)
+		#settings_control.position.y = initial_settings_ctrl_pos.y - (scroll_button.position.y * control_step)
+		settings_ctrl_lerp_pos.y = initial_settings_ctrl_pos.y - (scroll_button.position.y * control_step)
+		settings_control.position.y = lerp(settings_control.position.y, settings_ctrl_lerp_pos.y, delta * 5)
 		# seems to be working but this is where the problem lies
 		# the first part of the code works but the second part is questionable
 		# So what is the issue?
 		# I added the init which fixed the start but the end having the same issue
 		# So that means the steps are larger than needed and the clamp is wrong
-		# 
 	elif button_scrolling == false:
-		if InputEventMouseButton:
-			
-				
-				pass
-		if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
-			# This will make the settings control go up by adding a step for every 
-			settings_control.position.y -= control_step
-			print("Scrolling up")
-			# Issue here.
-			# So its detecting
-			
-		elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
-			# This will make the settings control go down hopefully
-			settings_control.position.y += control_step
-			print("Scrolling down")
+		#if event == InputEventMouseButton:
+		#	
+		#		
+		#		pass
+		#if Input.is_action_pressed("Scroll Up") && in_scrollable_region == true:
+		#	# This will make the settings control go up by adding a step for every 
+		#	settings_control.position.y -= control_step
+		#	print("Scrolling up")
+		#	# Issue here.
+		#	# So its detecting
+		#	
+		#elif Input.is_action_pressed("Scroll Down") && in_scrollable_region == true:
+		#	# This will make the settings control go down hopefully
+		#	settings_control.position.y += control_step
+		#	print("Scrolling down")
 			
 		# We have the button control also move based on how many steps the settings control is
 		# We do that by dividing the settings control position by the step size to get how many steps
+		settings_control.position.y = lerp(settings_control.position.y, settings_ctrl_lerp_pos.y, delta * 5)
 		scroll_button.position.y = (settings_control.position.y - initial_settings_ctrl_pos.y) / -control_step
 		
 	
@@ -177,12 +182,14 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP:
 			
-			settings_control.position.y -= control_step * 10
+			#settings_control.position.y -= control_step * 10
+			settings_ctrl_lerp_pos.y -= control_step * 10
 			print("UP UP UP THIS IS OUR MOMENT, KOREAN KOREAN KOREAN, GONNA BE GONNA BE GOLDEN")
 			
 		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			
-			settings_control.position.y += control_step * 10
+			#settings_control.position.y += control_step * 10
+			settings_ctrl_lerp_pos.y += control_step * 10
 			print("ITS GOING DOWN, SOMETHING LYRICS AND DANCING, ITS GOING DOWN")
 			
 		

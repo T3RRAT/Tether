@@ -91,6 +91,19 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ovfs8"]
+bg_color = Color(0.3106171, 0.31061712, 0.310617, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p356v"]
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pro70"]
 bg_color = Color(1, 1, 1, 0)
 border_width_top = 10
@@ -507,6 +520,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 1
 
 [node name="Clip Mask" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone" unique_id=1189366704]
+clip_children = 1
 oversampling_with_scale = 2
 z_as_relative = false
 position = Vector2(363.88892, 360.00006)
@@ -1429,6 +1443,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Linux/Panel" unique_id=503142986]
 scale = Vector2(0.04, 0.04)
@@ -1473,6 +1488,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Normal/Visual Indicators/Panel" unique_id=1745002748]
 scale = Vector2(0.04, 0.04)
@@ -1525,6 +1541,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Bass/Panel" unique_id=1720651135]
 scale = Vector2(0.04, 0.04)
@@ -1613,6 +1630,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Disco/Panel" unique_id=712044893]
 scale = Vector2(0.04, 0.04)
@@ -1657,6 +1675,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Holiday/Panel" unique_id=1363606733]
 scale = Vector2(0.04, 0.04)
@@ -1700,6 +1719,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Narrator/Panel" unique_id=292879505]
 scale = Vector2(0.04, 0.04)
@@ -1743,6 +1763,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Pun Button/Panel" unique_id=1041340135]
 layout_mode = 1
@@ -1798,6 +1819,7 @@ offset_right = 40.0
 offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="CheckMark" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/Star/Panel" unique_id=198655821]
 scale = Vector2(0.04, 0.04)
@@ -1891,7 +1913,6 @@ texture = ExtResource("6_ovfs8")
 offset = Vector2(500, 440)
 
 [node name="Fade Top" type="Sprite2D" parent="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask" unique_id=1312199580]
-modulate = Color(1, 1, 1, 0)
 position = Vector2(-3, -296)
 rotation = 1.5707964
 scale = Vector2(0.5, 734)
@@ -1930,6 +1951,8 @@ offset_left = -4.0
 offset_right = 16.0
 offset_bottom = 255.99992
 theme_override_styles/normal = SubResource("StyleBoxFlat_07cxn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ovfs8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p356v")
 
 [node name="Quit to Menu" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=1675569326]
 visible = false

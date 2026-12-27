@@ -97,6 +97,8 @@ func _ready() -> void:
 
 var trans = Color(1,1,1,0)
 var cis = Color(1,1,1,1)
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	

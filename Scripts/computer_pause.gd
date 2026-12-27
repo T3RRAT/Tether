@@ -118,8 +118,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	print(in_scrollable_region)
-	
 	# Generates a random number. this will be used in linux when loading commands
 	random_delay = randf_range(0.1, 1.1)
 	
@@ -152,18 +150,32 @@ func _process(delta: float) -> void:
 	
 	
 	
-	# If settings control is above the top thing
-	if settings_control.position.y < 200:
-		top_fade.modulate.a = cis.a
-	else:
-		top_fade.modulate.a = cis.a
 	
-	# If settings control is below the bot thing
-	if settings_control.position.y > 200:
-		bot_fade.modulate.a = cis.a
-	else:
-		bot_fade.modulate.a = cis.a
-		# We basically multiply 
+	# We need the mult. So to do that we start with the settings control position
+	# We subtract the initial position so we get 0. 
+	# We then divide by out inital settings position
+	# (We huck a negative sign because intial pos is negative)
+	# We will also put this into a clamp function so that the value is never negative and is or below 1
+	# Its not working
+	# It is completely transparent right now so uh.
+	# fixed by adding a negative at the end but it gets too dark now
+	# 										Will Equal 0							divide by - pos so
+	top_fade_mult = -(settings_control.position.y - initial_settings_ctrl_pos.y) / -initial_settings_ctrl_pos.y
+	bot_fade_mult = (settings_control.position.y - initial_settings_ctrl_pos.y) / -initial_settings_ctrl_pos.y
+	
+	top_fade_mult = clamp(top_fade_mult, 0, 1)
+	clamp(bot_fade_mult, 0, 1)
+	
+	top_fade.modulate = Color(1,1,1, 1 * top_fade_mult)
+	bot_fade.modulate = Color(1,1,1, 1 * bot_fade_mult)
+	
+	print(top_fade_mult)
+	print(top_fade.modulate)
+	# Issues here
+	# Seems the clamp isnt doing all too much as its getting darker then expected
+	# the clamp isnt working ig. OMG HOW AM I THIS STUPID
+	
+	
 	
 	pass
 

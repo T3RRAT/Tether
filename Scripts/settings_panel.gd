@@ -18,11 +18,61 @@ var panel_fun
 var button_fun
 var fun_lerp_pos
 
+var master_bus_index = AudioServer.get_bus_index("Master")
+var master_bus
+var master_vol_slider
+var master_vol_text
+var master_vol_reset
+
+var music_bus_index = AudioServer.get_bus_index("Music")
+var music_bus
+var music_vol_slider
+var music_vol_text
+var music_vol_reset
+
+var sfx_bus_index = AudioServer.get_bus_index("SFX")
+var sfx_bus
+var sfx_vol_slider
+var sfx_vol_text
+var sfx_vol_reset
+
+var voice_bus_index = AudioServer.get_bus_index("Voice")
+var voice_bus
+var voice_vol_slider
+var voice_vol_text
+var voice_vol_reset
+
+
+
+
 # Misc Settings
 var pun_label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	master_vol_slider = find_child("Master Slider")
+	master_vol_text = find_child("Master Text")
+	master_vol_reset = find_child("Master Slider").find_child("Reset Volume")
+	
+	music_vol_slider = find_child("Music Slider")
+	music_vol_text = find_child("Music Text")
+	music_vol_reset = find_child("Music Slider").find_child("Reset Volume")
+	
+	sfx_vol_slider = find_child("SFX Slider")
+	sfx_vol_text = find_child("SFX Text")
+	sfx_vol_reset = find_child("SFX Slider").find_child("Reset Volume")
+	
+	voice_vol_slider = find_child("VO Slider")
+	voice_vol_text = find_child("VO Text")
+	voice_vol_reset = find_child("VO Slider").find_child("Reset Volume")
+	
+	
+	master_bus = AudioServer.get_bus_channels(master_bus_index)
+	music_bus = AudioServer.get_bus_channels(music_bus_index)
+	sfx_bus = AudioServer.get_bus_channels(sfx_bus_index)
+	voice_bus = AudioServer.get_bus_channels(voice_bus_index)
+	
 	
 	jumpscare_panel_label = find_child("Jumpscare Sounds")
 	jumpscare_panel_label_arrow = find_child("Jumpscare Sounds").find_child("Label")
@@ -49,6 +99,40 @@ var trans = Color(1,1,1,0)
 var cis = Color(1,1,1,1)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
+	# Audio Settings
+	
+	if master_vol_text.is_editing() == true:
+		master_vol_slider.value = float(master_vol_text.text)
+	else:
+		master_vol_text.text = str(master_vol_slider.value)
+	
+	if music_vol_text.is_editing() == true:
+		music_vol_slider.value = float(music_vol_text.text)
+	else:
+		music_vol_text.text = str(music_vol_slider.value)
+	
+	if sfx_vol_text.is_editing() == true:
+		sfx_vol_slider.value = float(sfx_vol_text.text)
+	else:
+		sfx_vol_text.text = str(sfx_vol_slider.value)
+	
+	if voice_vol_text.is_editing() == true:
+		voice_vol_slider.value = float(voice_vol_text.text)
+	else:
+		voice_vol_text.text = str(voice_vol_slider.value)
+	
+	
+	
+	
+	AudioServer.set_bus_volume_linear(master_bus_index, float(master_vol_text.text) / 100.0)
+	AudioServer.set_bus_volume_linear(music_bus_index, float(music_vol_text.text) / 100.0)
+	AudioServer.set_bus_volume_linear(sfx_bus_index, float(sfx_vol_text.text) / 100.0)
+	AudioServer.set_bus_volume_linear(voice_bus_index, float(voice_vol_text.text) / 100.0)
+	
+	
+	
+	
 	
 	if jumpscare_sounds_dropdown_active == true:
 		

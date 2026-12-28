@@ -38,8 +38,9 @@ func _process(delta: float) -> void:
 
 
 # TODO LIST
-# Scroll button lerping thing
+# Scroll button lerping thing (not this time)
 # Some of the Settings Panel settings being functional
+# Get the pausing to work in game
 
 
 

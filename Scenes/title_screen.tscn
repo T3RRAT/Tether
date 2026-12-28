@@ -291,7 +291,7 @@ text = "Tether"
 [node name="Play" type="Button" parent="2D Overlay/2D Elements" unique_id=1441553469]
 offset_left = 840.0
 offset_top = 406.0
-offset_right = 962.0
+offset_right = 1040.0
 offset_bottom = 476.0
 theme_override_fonts/font = ExtResource("5_6vd4x")
 theme_override_font_sizes/font_size = 64
@@ -305,6 +305,15 @@ offset_bottom = 556.0
 theme_override_fonts/font = ExtResource("5_6vd4x")
 theme_override_font_sizes/font_size = 64
 text = "Settings"
+
+[node name="Quit" type="Button" parent="2D Overlay/2D Elements" unique_id=1330495800]
+offset_left = 1050.0
+offset_top = 406.0
+offset_right = 1154.0
+offset_bottom = 556.0
+theme_override_fonts/font = ExtResource("5_6vd4x")
+theme_override_font_sizes/font_size = 64
+text = "Quit"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="2D Overlay" unique_id=1505401229]
 
@@ -324,6 +333,7 @@ mouse_filter = 2
 libraries/ = SubResource("AnimationLibrary_ycay6")
 
 [node name="Settings Panel" type="Control" parent="2D Overlay/CanvasLayer" unique_id=1799291107]
+visible = false
 top_level = true
 visibility_layer = 2
 layout_mode = 3
@@ -2087,6 +2097,7 @@ wait_time = 1.5
 
 [connection signal="pressed" from="2D Overlay/2D Elements/Play" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="2D Overlay/2D Elements/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="2D Overlay/2D Elements/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Close Settings Button" to="." method="_on_close_settings_button_pressed"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Jumpscare/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="jumpscare_toggle"]
 [connection signal="pressed" from="2D Overlay/CanvasLayer/Settings Panel/Panel/Gameplay Control/Gameplay Settings/Panel/Custom Cursor/Button" to="2D Overlay/CanvasLayer/Settings Panel" method="cursor_toggle"]

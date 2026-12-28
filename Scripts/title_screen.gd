@@ -206,6 +206,11 @@ func _on_settings_pressed() -> void:
 	ani_Player.play("blur")
 	
 
+func _on_quit_pressed() -> void:
+	
+	print("YOU ARE QUITTING??? BUT WHYYY")
+	get_tree().quit()
+	
 
 func _on_close_settings_button_pressed() -> void:
 	

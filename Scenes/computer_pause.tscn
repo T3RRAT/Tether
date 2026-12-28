@@ -2058,6 +2058,79 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
+[node name="Gameplay Settings" type="Panel" parent="Pause Menu" unique_id=210972144]
+visible = false
+layout_mode = 0
+offset_left = 540.0
+offset_top = 142.0
+offset_right = 1274.0
+offset_bottom = 585.28
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_k1y01")
+
+[node name="Label" type="Label" parent="Pause Menu/Gameplay Settings" unique_id=2064348861]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -126.0
+offset_right = 126.0
+offset_bottom = 38.000015
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Are You Sure?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Pause Menu/Gameplay Settings" unique_id=1245037296]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -307.0
+offset_top = -162.0
+offset_right = 307.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2pfe")
+
+[node name="Button" type="Button" parent="Pause Menu/Gameplay Settings/Panel" unique_id=1950588445]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -23.0
+offset_right = -39.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Yes"
+
+[node name="Button2" type="Button" parent="Pause Menu/Gameplay Settings/Panel" unique_id=747924538]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 39.0
+offset_top = -23.0
+offset_right = 101.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Yes"
+
 [connection signal="mouse_entered" from="Pause Menu/Normal Settings/Panel/Settings/Safezone" to="." method="_on_safezone_mouse_entered"]
 [connection signal="mouse_exited" from="Pause Menu/Normal Settings/Panel/Settings/Safezone" to="." method="_on_safezone_mouse_exited"]
 [connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare/Button" to="Pause Menu/Normal Settings" method="jumpscare_toggle"]

@@ -243,9 +243,11 @@ func _process(delta: float) -> void:
 	
 	
 	if settings_opened == true:
-		button_control.global_position = lerp(button_control.global_position, button_control_side_pos, delta * 2)
+		settings_control.modulate = lerp(settings_control.modulate, cis, delta * 3)
+		
 	else:
-		button_control.global_position = lerp(button_control.global_position, center_position, delta * 2)
+		settings_control.modulate = lerp(settings_control.modulate, trans, delta * 3)
+		
 	
 	
 	
@@ -431,4 +433,8 @@ func _on_settings_pressed() -> void:
 func _on_quit_to_menu_pressed() -> void:
 	# Fade transition
 	# and then change scene thing
+	
+	# adjust this later
+	get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
+	
 	pass # Replace with function body.

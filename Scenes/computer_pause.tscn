@@ -1963,14 +1963,9 @@ offset_right = 1280.0
 offset_bottom = 720.0
 
 [node name="Button Control" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=530838440]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -360.0
+anchors_preset = 0
 offset_right = 540.0
-offset_bottom = 360.0
-grow_vertical = 2
+offset_bottom = 720.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Resume Game" type="Button" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=1062300456]
@@ -2048,6 +2043,21 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pro70")
 
+[node name="Center" type="Control" parent="Pause Menu/Normal Settings/Panel" unique_id=2054189445]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
 [connection signal="mouse_entered" from="Pause Menu/Normal Settings/Panel/Settings/Safezone" to="." method="_on_safezone_mouse_entered"]
 [connection signal="mouse_exited" from="Pause Menu/Normal Settings/Panel/Settings/Safezone" to="." method="_on_safezone_mouse_exited"]
 [connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Gameplay Settings/Panel/Jumpscare/Button" to="Pause Menu/Normal Settings" method="jumpscare_toggle"]
@@ -2076,3 +2086,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pro70")
 [connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Control/Misc Settings/Goofy/UI++/Button" to="Pause Menu/Normal Settings" method="ui_plus_toggled"]
 [connection signal="button_down" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Scroll Button" to="." method="_on_button_button_down"]
 [connection signal="button_up" from="Pause Menu/Normal Settings/Panel/Settings/Safezone/Scrollbar/Bar/Scroll Button" to="." method="_on_button_button_up"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Button Control/Resume Game" to="." method="_on_resume_game_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Button Control/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Pause Menu/Normal Settings/Panel/Button Control/Quit to Menu" to="." method="_on_quit_to_menu_pressed"]

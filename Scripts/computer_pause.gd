@@ -67,6 +67,13 @@ var button_scrolling = false # checks if we are using the little circle thingie 
 var in_scrollable_region = false
 
 	# Misc Variables
+
+var settings_opened = false
+
+@onready var button_control = $"Pause Menu/Normal Settings/Panel/Button Control"
+var button_control_side_pos
+var center_position
+
 @onready var top_fade = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Fade Top"
 @onready var bot_fade = $"Pause Menu/Normal Settings/Panel/Settings/Safezone/Clip Mask/Fade Bot"
 var fade_distance = 200
@@ -104,6 +111,10 @@ func _ready() -> void:
 	
 	
 	pause_menu.reparent(subviewport)
+	
+	
+	center_position = find_child("Center").global_position
+	button_control_side_pos = button_control.global_position
 	
 	
 	# inital positions for these nodes used later
@@ -226,6 +237,15 @@ func _process(delta: float) -> void:
 	top_fade.modulate = Color(1,1,1, 1 * top_fade_mult)
 	bot_fade.modulate = Color(1,1,1, 1 * bot_fade_mult)
 	
+	
+	
+	
+	
+	
+	if settings_opened == true:
+		button_control.global_position = lerp(button_control.global_position, button_control_side_pos, delta * 2)
+	else:
+		button_control.global_position = lerp(button_control.global_position, center_position, delta * 2)
 	
 	
 	
@@ -398,3 +418,17 @@ func _on_safezone_mouse_entered() -> void:
 
 func _on_safezone_mouse_exited() -> void:
 	in_scrollable_region = false
+
+
+func _on_resume_game_pressed() -> void:
+	get_tree().paused = false
+
+
+func _on_settings_pressed() -> void:
+	settings_opened = !settings_opened
+
+
+func _on_quit_to_menu_pressed() -> void:
+	# Fade transition
+	# and then change scene thing
+	pass # Replace with function body.

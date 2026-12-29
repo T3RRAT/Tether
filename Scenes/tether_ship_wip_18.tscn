@@ -6,6 +6,8 @@
 transparency = 1
 blend_mode = 2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22asu"]
+
 [node name="Tether Ship wip18" unique_id=1007080931 instance=ExtResource("1_dgrhv")]
 
 [node name="Armature" parent="." index="4" unique_id=1456442707]
@@ -76,3 +78,4 @@ visible = false
 
 [node name="Window Front" parent="." index="36" unique_id=1369775222]
 visible = false
+surface_material_override/0 = SubResource("StandardMaterial3D_22asu")

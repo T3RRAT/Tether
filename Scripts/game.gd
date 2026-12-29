@@ -207,7 +207,7 @@ func _process(delta: float) -> void:
 		gradient.position.y = lerp(gradient.position.y, 1080.0, 0.1)
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, 0.1)
 	
-	if Info:
+	if Info.expedition_portion == 0:
 		
 		# Camera Locations
 		if camLocation == 0:
@@ -447,7 +447,14 @@ func _process(delta: float) -> void:
 		
 		
 		# Handle Subtitles and Text
-	
+	elif Info.expedition_portion == 1:
+		if Input.is_action_just_pressed("Esc"):
+			
+			# Pause menu is handled in the pause worker script
+			#
+			
+			pass
+		pass
 	
 	
 	

@@ -459,6 +459,14 @@ emission = Color(1, 1, 1, 1)
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_vm72l"]
+
+[sub_resource type="Gradient" id="Gradient_22asu"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vm72l"]
+gradient = SubResource("Gradient_22asu")
+
 [node name="Game" type="Node3D" unique_id=314259388]
 process_mode = 1
 script = ExtResource("1_ebmjs")
@@ -1062,21 +1070,38 @@ grow_vertical = 2
 process_mode = 3
 script = ExtResource("23_vm72l")
 
-[node name="Pause Items" type="Node3D" parent="Pause Worker" unique_id=1922244066]
+[node name="Computer Items" type="Node3D" parent="Pause Worker" unique_id=1922244066]
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
 
-[node name="Computer Pause" parent="Pause Worker/Pause Items" unique_id=1736944747 instance=ExtResource("23_mg4q0")]
+[node name="Computer Pause" parent="Pause Worker/Computer Items" unique_id=1736944747 instance=ExtResource("23_mg4q0")]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.35, -1.5)
 
-[node name="Computer Up Pos" type="MeshInstance3D" parent="Pause Worker/Pause Items" unique_id=1616732236]
+[node name="Computer Up Pos" type="MeshInstance3D" parent="Pause Worker/Computer Items" unique_id=1616732236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -1.5)
 visible = false
 mesh = SubResource("SphereMesh_yf5fn")
 
-[node name="Computer Down Pos" type="MeshInstance3D" parent="Pause Worker/Pause Items" unique_id=678068738]
+[node name="Computer Down Pos" type="MeshInstance3D" parent="Pause Worker/Computer Items" unique_id=678068738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -1.5)
 visible = false
 mesh = SubResource("SphereMesh_yf5fn")
+
+[node name="Underworks Items" type="Node3D" parent="Pause Worker" unique_id=1747339740]
+
+[node name="Underworks Mesh" type="MeshInstance3D" parent="Pause Worker/Underworks Items" unique_id=513557871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 0, 0)
+mesh = SubResource("BoxMesh_vm72l")
+
+[node name="Floor" type="Marker3D" parent="Pause Worker/Underworks Items" unique_id=894990409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.45, 0)
+
+[node name="Gradient" type="Sprite3D" parent="Pause Worker/Underworks Items/Floor" unique_id=153505037]
+transform = Transform3D(-8.742278e-09, -200, 0, 0.2, -8.742278e-06, 0, 0, 0, 1, 0, 0, 0)
+offset = Vector2(130, 0)
+texture = SubResource("GradientTexture1D_vm72l")
+
+[node name="Camera3D" type="Camera3D" parent="Pause Worker/Underworks Items" unique_id=755894835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 1, 0)
 
 [connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
 [connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]

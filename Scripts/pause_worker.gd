@@ -1,13 +1,27 @@
 extends Node
 
-@onready var pause_items = $"Pause Items"
-@onready var computer = $"Pause Items/Computer Pause"
-@onready var computer_lerp_down_pos = $"Pause Items/Computer Down Pos"
-@onready var computer_lerp_up_pos = $"Pause Items/Computer Up Pos"
+
+@onready var game = $".."
+
+# Used to pause in sit and survive section
+@onready var computer_pause_items = $"Computer Items"
+@onready var computer = $"Computer Items/Computer Pause"
+@onready var computer_lerp_down_pos = $"Computer Items/Computer Down Pos"
+@onready var computer_lerp_up_pos = $"Computer Items/Computer Up Pos"
+
+# Used to pause in walk around section
+@onready var underworks_pause_items = $"Underworks Items"
+@onready var underworks_screen_one 
+@onready var underworks_screen_two 
+@onready var underworks_mesh 
+@onready var underworks_camera 
+@onready var underworks_gradient = $"Underworks Items/Floor/Gradient"
+@onready var floor_marker = $"Underworks Items/Floor"
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pause_items.visible = false
+	computer_pause_items.visible = false
 	pass # Replace with function body.
 
 
@@ -21,24 +35,35 @@ func _process(delta: float) -> void:
 		pass
 	
 	
-	# When paused, we shall lerp this computer downwards
-	# Else we lerp it upwards and after a bit we turn it off
-	
-	if get_tree().paused == true:
+	if Info.expedition_portion == 0:
+		# When paused, we shall lerp this computer downwards
+		# Else we lerp it upwards and after a bit we turn it off
+		if get_tree().paused == true:
+			
+			computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			computer_pause_items.visible = true
+			
+		elif get_tree().paused == false:
+			
+			computer.position = lerp(computer.position, computer_lerp_up_pos.position, delta * 2)
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			pass
+	elif Info.expedition_portion == 1:
 		
-		computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		pause_items.visible = true
+		if get_tree().paused == true:
+			
+			game.cam.position #= lerp(game.cam.position, , delta * 2)
+			
+			
+			pass
+		elif get_tree().paused == false:
+			
+			
+			
+			pass
 		
 		pass
-	elif get_tree().paused == false:
-		
-		computer.position = lerp(computer.position, computer_lerp_up_pos.position, delta * 2)
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-		
-		pass
-	
-	
 	
 	
 	

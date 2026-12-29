@@ -10,11 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://ccpul2arf6dn3" path="res://Scenes/tether_ship_wip_9.tscn" id="4_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://iws4m742wxdk" path="res://Scenes/tether_ship_wip_18.tscn" id="4_7nbq1"]
 [ext_resource type="PackedScene" uid="uid://uigs3q6cxjtu" path="res://Scenes/computer.tscn" id="4_wowpa"]
-[ext_resource type="PackedScene" uid="uid://c6xdf2q1e7la5" path="res://Scenes/monster.tscn" id="5_wowpa"]
 [ext_resource type="AudioStream" uid="uid://dmtpgoksgrl0k" path="res://Assets/Landing.wav" id="6_i6g32"]
 [ext_resource type="PackedScene" uid="uid://dl8ce566j56om" path="res://Scenes/computer_tether_cam.tscn" id="8_v158k"]
 [ext_resource type="ArrayMesh" uid="uid://bslnbi1tb3ahv" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 1.obj" id="10_85qyi"]
 [ext_resource type="ArrayMesh" uid="uid://chom1hkst0yui" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 2.obj" id="11_iivbl"]
+[ext_resource type="Script" uid="uid://dkei5wulb6utb" path="res://Scripts/sea_angel.gd" id="11_vm72l"]
 [ext_resource type="ArrayMesh" uid="uid://c0gslotyprrml" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 3.obj" id="12_7nbq1"]
 [ext_resource type="ArrayMesh" uid="uid://dlswhyv6h2t7y" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 4.obj" id="13_exi56"]
 [ext_resource type="ArrayMesh" uid="uid://bn51wgtnvyy0o" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 5.obj" id="14_7t8sx"]
@@ -375,6 +375,8 @@ blend_mode = 2
 [sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
 radius = 0.05
 height = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_22asu"]
 
 [sub_resource type="TorusMesh" id="TorusMesh_g4v7s"]
 
@@ -951,49 +953,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -1.5)
 visible = false
 mesh = SubResource("SphereMesh_yf5fn")
 
-[node name="Monster1 Items" type="Node3D" parent="." unique_id=13616945]
+[node name="Sea Angel" type="Node3D" parent="." unique_id=13616945]
+script = ExtResource("11_vm72l")
 
-[node name="Monster" parent="Monster1 Items" unique_id=52509860 instance=ExtResource("5_wowpa")]
-transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 0, -150, 0)
+[node name="Sea Angel Mesh" type="MeshInstance3D" parent="Sea Angel" unique_id=258154938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+mesh = SubResource("BoxMesh_22asu")
 
-[node name="Inactive Position" type="MeshInstance3D" parent="Monster1 Items" unique_id=308802788]
+[node name="Inactive Position" type="MeshInstance3D" parent="Sea Angel" unique_id=308802788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -150, 0)
 visible = false
 mesh = SubResource("TorusMesh_g4v7s")
 
-[node name="Active Position" type="MeshInstance3D" parent="Monster1 Items" unique_id=152537375]
+[node name="Active Position" type="MeshInstance3D" parent="Sea Angel" unique_id=152537375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 visible = false
 mesh = SubResource("TorusMesh_yf5fn")
 
-[node name="Monster1 Timers" type="Node" parent="Monster1 Items" unique_id=1836175048]
+[node name="Sea Angel Timers" type="Node" parent="Sea Angel" unique_id=1836175048]
 
-[node name="Monster Timer" type="Timer" parent="Monster1 Items/Monster1 Timers" unique_id=673639333]
+[node name="Sea Angel Spawn" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=673639333]
 wait_time = 5.0
 
-[node name="Monster Kill" type="Timer" parent="Monster1 Items/Monster1 Timers" unique_id=636602924]
+[node name="Sea Angel Kill" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=636602924]
 wait_time = 5.0
 
-[node name="Monster Disappear" type="Timer" parent="Monster1 Items/Monster1 Timers" unique_id=1355332993]
+[node name="Sea Angel Disappear" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=1355332993]
 wait_time = 0.6
 one_shot = true
 
-[node name="AudioCue" type="AudioStreamPlayer3D" parent="Monster1 Items" unique_id=1331949831]
+[node name="AudioCue" type="AudioStreamPlayer3D" parent="Sea Angel" unique_id=1331949831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.317244)
 stream = ExtResource("6_i6g32")
 volume_db = -15.0
 
-[node name="Monster2 Items" type="Node3D" parent="." unique_id=513290752]
+[node name="Kamiya" type="Node3D" parent="." unique_id=513290752]
 
-[node name="Position1" type="MeshInstance3D" parent="Monster2 Items" unique_id=734222919]
+[node name="Position1" type="MeshInstance3D" parent="Kamiya" unique_id=734222919]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -50)
 mesh = SubResource("BoxMesh_7numd")
 
-[node name="Position2" type="MeshInstance3D" parent="Monster2 Items" unique_id=1094507317]
+[node name="Position2" type="MeshInstance3D" parent="Kamiya" unique_id=1094507317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 mesh = SubResource("BoxMesh_p1u0y")
 
-[node name="Position3" type="MeshInstance3D" parent="Monster2 Items" unique_id=1913516363]
+[node name="Position3" type="MeshInstance3D" parent="Kamiya" unique_id=1913516363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -50)
 mesh = SubResource("BoxMesh_5s0fj")
 
@@ -1062,7 +1066,6 @@ script = ExtResource("23_vm72l")
 transform = Transform3D(1, 0, 0, 0, 0.96592575, -0.258819, 0, 0.258819, 0.96592575, 0, 0, 0.745)
 
 [node name="Computer Pause" parent="Pause Worker/Pause Items" unique_id=1736944747 instance=ExtResource("23_mg4q0")]
-process_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 1.35, -1.5)
 
 [node name="Computer Up Pos" type="MeshInstance3D" parent="Pause Worker/Pause Items" unique_id=1616732236]
@@ -1090,6 +1093,4 @@ mesh = SubResource("SphereMesh_yf5fn")
 [connection signal="mouse_entered" from="2D Overlay/Control/CanvasLayer/Right Button" to="." method="_on_right_button_mouse_entered"]
 [connection signal="mouse_entered" from="2D Overlay/Control/CanvasLayer/ComputerButton" to="." method="_on_up_button_mouse_entered"]
 [connection signal="finished" from="Ship/Flash Sound" to="." method="_on_flash_sound_finished"]
-[connection signal="timeout" from="Monster1 Items/Monster1 Timers/Monster Timer" to="." method="_on_monster_timer_timeout"]
-[connection signal="timeout" from="Monster1 Items/Monster1 Timers/Monster Kill" to="." method="_on_monster_kill_timeout"]
-[connection signal="timeout" from="Monster1 Items/Monster1 Timers/Monster Disappear" to="." method="_on_monster_disappear_timeout"]
+[connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Spawn" to="Sea Angel" method="_on_sea_angel_spawn_timeout"]

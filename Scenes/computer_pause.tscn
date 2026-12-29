@@ -2025,6 +2025,8 @@ theme_override_fonts/font = ExtResource("6_86cso")
 theme_override_font_sizes/font_size = 60
 text = "Quit"
 
+[node name="Quit To Menu Timer" type="Timer" parent="Pause Menu/Normal Settings/Panel/Button Control/Quit to Menu" unique_id=1675744149]
+
 [node name="Panel" type="Panel" parent="Pause Menu/Normal Settings/Panel/Button Control" unique_id=399387478]
 visible = false
 layout_mode = 1

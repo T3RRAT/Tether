@@ -84,6 +84,11 @@ var scroll_step
 var control_step
 
 
+@onready var quit_to_menu_timer = $"Pause Menu/Normal Settings/Panel/Button Control/Quit to Menu/Quit To Menu Timer"
+
+
+
+
 var cis = Color(1,1,1,1)
 var trans = Color(1,1,1,0)
 
@@ -434,7 +439,7 @@ func _on_quit_to_menu_pressed() -> void:
 	# Fade transition
 	# and then change scene thing
 	
-	# adjust this later
+	# adjust this later so it has fade and stuff
 	get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
 	
 	pass # Replace with function body.

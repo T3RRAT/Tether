@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://bahin4wrdarj8"
 [autoload]
 
 Settings="*uid://jw7mdug807i3"
+Info="*uid://byl0tk1uxl4r4"
 
 [display]
 

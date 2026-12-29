@@ -41,6 +41,12 @@ func _process(delta: float) -> void:
 # Scroll button lerping thing (not this time)
 # Some of the Settings Panel settings being functional
 # Get the pausing to work in game
+# Second Monster
+# First Monster
+# Jumpscare
+# Death Screen
+# Audio
+# Win condition
 
 
 

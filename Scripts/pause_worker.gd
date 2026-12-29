@@ -7,6 +7,7 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pause_items.visible = false
 	pass # Replace with function body.
 
 
@@ -27,6 +28,7 @@ func _process(delta: float) -> void:
 		
 		computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		pause_items.visible = true
 		
 		pass
 	elif get_tree().paused == false:

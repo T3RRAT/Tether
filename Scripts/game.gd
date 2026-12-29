@@ -7,7 +7,6 @@ var buttonInteract = false
 var inRight = false
 var inLeft = false
 var pulsing = false
-var monsterActive = false
 var captchaActive = false
 var doorClose = true
 
@@ -47,14 +46,6 @@ var inCutscene = false
 var inUserInterface = false
 var called_To_Change = 0
 
-var lvStatus = "normal"
-var session = 0
-var monsterAI = 20
-var monsterAggroAmount = 0
-
-var monsterAlternatePositions = 2
-var monster_Alt_Active_Position : Array[bool] = [false,false,false]
-
 
 
 # Misc Objects
@@ -63,15 +54,6 @@ var monster_Alt_Active_Position : Array[bool] = [false,false,false]
 @onready var ambiance = $"Player Camera/Ambiance"
 @onready var click_move_section_node = $"Click Move Section"
 @onready var norm_listener = $"Player Camera/Normal Listener"
-
-# Monster 1 Objects
-@onready var monsterOne = $"Monster1 Items/Monster"
-@onready var monsterPositionActive = $"Monster1 Items/Active Position"
-@onready var monsterPositionInactive = $"Monster1 Items/Inactive Position"
-@onready var monsterKillTimer = $"Monster1 Items/Monster1 Timers/Monster Kill"
-@onready var monsterActivityTimer = $"Monster1 Items/Monster1 Timers/Monster Timer"
-@onready var monsterDisappearTimer = $"Monster1 Items/Monster1 Timers/Monster Disappear"
-@onready var mon1AudioCue = $"Monster1 Items/AudioCue"
 
 
 # Player and Ship Objects
@@ -162,8 +144,6 @@ func _ready() -> void:
 	lightLeft.light_energy = 0
 	lightRight.light_energy = 0
 	
-	monsterOne.position = monsterPositionInactive.position
-	#monsterActivityTimer.start()
 	
 	computerButtonOrgPos = buttonComputer.position
 	computerButtonLerpIn = computerButtonOrgPos + Vector2(0, 580)
@@ -226,13 +206,6 @@ func _process(delta: float) -> void:
 	elif transitionBack == true:
 		gradient.position.y = lerp(gradient.position.y, 1080.0, 0.1)
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, 0.1)
-		
-	
-	
-	
-	# Use later for maybe a final stage bg
-	#cosmic_web.rotation = lerp_angle(cosmic_web.rotation, )
-	
 	
 	# Camera Locations
 	if camLocation == 0:
@@ -253,24 +226,6 @@ func _process(delta: float) -> void:
 		inLeft = true
 		inRight = true
 	
-	
-	#while inLeft == true:
-		#if player.rotation:
-			#
-			#pass
-		#pass
-	
-	# when mouse is on left side of screen
-	# slowly move player left (rotate -)
-	# only if player rotation is not -90 or below.
-	
-	
-	# Handles Pulsing
-	if pulsing == true:
-		
-		pass
-	
-	
 	# Handles Cosmic Space Mesh
 	if pulseCount == 0:
 		colourMult = 255.0
@@ -279,7 +234,6 @@ func _process(delta: float) -> void:
 		colourMult = lerp(colourMult, 0.0, delta * 1)
 		cosmic_web_colour_ctrl.modulate = Color(round(colourMult),round(colourMult),round(colourMult))
 		scanningWebMaterial.emission_texture = cosmic_web_colour_ctrl
-	
 	
 	match pulseCount:
 		0:
@@ -357,25 +311,16 @@ func _process(delta: float) -> void:
 			l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
 			l9.transparency = 0
 	
-	
 	# Handle Camera Buttons
 	if inCutscene == true:
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut + Vector2(0, -200), delta * 6)
 	elif inUserInterface == true:
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
 	
-	
-	
-	
-	
 	# Handling Player Camera
 	cam.rotation.x = lerp_angle(cam.rotation.x, player.rotation.x, 0.2)
 	cam.rotation.y = lerp_angle(cam.rotation.y, player.rotation.y, 0.2)
 	cam.rotation.z = lerp(cam.rotation.z, player.rotation.z, 0.1)
-	
-	
-	
-	
 	
 	# Debug Command
 	if Input.is_action_just_pressed("Check"):
@@ -385,22 +330,14 @@ func _process(delta: float) -> void:
 			pulseCount += 1
 		print(pulseCount)
 		
-		secondMonsterSpawn()
 		
 		gradient.position.y = 1080.0
-		
-	
-	
-	
-	
 	
 	# Handles Door Closing and Openning
 	if doorClose == true:
 		door.global_position = lerp(door.global_position, doorClosePos, 0.2)
 	elif doorClose == false:
 		door.global_position = lerp(door.global_position, doorOpenPos, 0.2)
-	
-	
 	
 	# Handling Pulse Mechanic and Inputs
 	if Input.get_action_strength("Confirm Action"):
@@ -447,7 +384,6 @@ func _process(delta: float) -> void:
 			elif inRight == false:
 				camLocation += 1
 				interactionMade()
-	
 	if Input.is_action_just_pressed("Go Backwards"):
 		if buttonInteract == false:
 			
@@ -458,8 +394,6 @@ func _process(delta: float) -> void:
 				camLocation = 0
 				interactionMade()
 			# Location 2 refers to back of ship
-	
-	
 	if Input.is_action_just_pressed("Flip Computer"):
 		if (camLocation == 0 || camLocation == 10) && buttonInteract == false && computer.call("get_if_charging") == false:
 			computerState = computerState * -1
@@ -470,10 +404,6 @@ func _process(delta: float) -> void:
 				inLeft = false
 				inRight = false
 			interactionMade()
-			
-		
-	
-	
 	
 	# Computer Functionality
 	if computerState == 1:
@@ -497,19 +427,13 @@ func _process(delta: float) -> void:
 		
 		inUserInterface = false
 	
-	
 	# Computer Tab Switching Using Number Keys
 	if Input.is_action_just_pressed("One"):
 		computer.call("callNumberChange", 1)
-	
 	if Input.is_action_just_pressed("Two"):
 		computer.call("callNumberChange", 2)
-	
 	if Input.is_action_just_pressed("Three"):
 		computer.call("callNumberChange", 3)
-	
-	
-	
 	if Input.is_action_just_pressed("Esc"):
 		# so pausing the tree will pause most game functions. Now I just want to make the pause menu thing?
 		# Ill pull up a seperate computer that is inside of the pause worker node that has process on always
@@ -530,77 +454,8 @@ func _process(delta: float) -> void:
 
 
 # Custom Functions
-func monsterSpawn(): 
-	print("monster attacks")
-	# Spawn Monster
-	# Start time till death timer
-	# If timer ends 
-	# then player dies and death animation into tp into death screen
-	# Else if player avoids Death 
-	# sound plays aknowledging threat is gone and animation f them going away plays
-	# Also if you flash the other monster you cna see them slightly but they wont move
-	# thos this is more otherthing
-	monsterActive = true
-	mon1AudioCue.play()
-	monsterOne.global_position = monsterPositionActive.global_position
-	monsterKillTimer.start()
-	
-	pass
-
-func secondMonsterSpawn():
-	# Generate a a random number from 1 to 3
-	# Spawn second Monster at location based off of rng
-	# Start kill timer for second monster
-	# If player repositions
-	# Then player survives
-	# Else
-	# Play animation and kill player, send to death screen.
-	
-	#var location = randi_range(1,3)
-	
-	var location = computer.shipTab.call("return_Ship_Position_Numeric")
-	
-	
-	if location == 0:
-		# We shall check where the ship is and then spawn the monster in that lane
-		# For higher difficulties we can lower kill timer, increase lanes attacked on average, and 
-		# Maybe an array to check and the index and each value will be a true or false?
-		
-		print("Test test, does this work?")
-		
-		
-		
-		# .all() is pretty cool
-		pass
-	
-	monster_Alt_Active_Position[location] = true
-	
-	var safe
-	if randi_range(0, monsterAlternatePositions) == 1:
-		
-		safe = 1
-		monster_Alt_Active_Position[safe + 1] = false
-		monster_Alt_Active_Position[safe - 1] = false
-		print(monster_Alt_Active_Position)
-		
-			
-			# we essentially will make a square safe then mark the others unsafe
-			# we will always set the current position to be unsafe
-			# from there we shall randomly pick another slot to be unsafe
-			# we shall randomly select a random spot and then check if its the location
-			# if not then we shall assign it safe and set all the others unsafe
-			
-			# actually no we shall pick a safe spot, make sure its not location, and then mark others as danger
-			
-	
-	
-
 func checkMonster():
-	if monsterActive == true:
-		print("its a monsta!")
-		monsterActive = false
-		monsterDisappearTimer.start()
-		pass
+	pass
 
 func playerRotationSetter(location):
 	if tut == false:
@@ -684,32 +539,6 @@ func _on_right_button_mouse_entered() -> void:
 func _on_cam_move_timer_timeout() -> void:
 	buttonInteract = false
 	pass # Replace with function body.
-
-
-func _on_monster_timer_timeout() -> void:
-	monsterAggroAmount += randi_range(10, monsterAI)
-	if monsterAggroAmount > 20:
-		monsterSpawn()
-		monsterAggroAmount = 0
-	monsterActivityTimer.start()
-	pass # Replace with function body.
-
-
-func _on_monster_kill_timeout() -> void:
-	if monsterActive == true:
-		if lvStatus.begins_with("n"):
-			get_tree().change_scene_to_file("res://Scenes/game_over_normal.tscn")
-		elif lvStatus.begins_with("s"):
-			
-			pass
-		elif lvStatus.begins_with("A"):
-			
-			pass
-	pass # Replace with function body.
-
-func _on_monster_disappear_timeout() -> void:
-	monsterOne.global_position = monsterPositionInactive.global_position
-	print("back to original position")
 
 
 func _on_up_button_mouse_entered() -> void:

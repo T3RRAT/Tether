@@ -207,244 +207,246 @@ func _process(delta: float) -> void:
 		gradient.position.y = lerp(gradient.position.y, 1080.0, 0.1)
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, 0.1)
 	
-	# Camera Locations
-	if camLocation == 0:
-		playerRotationSetter(0)
-		inLeft = false
-		inRight = false
-	elif camLocation == 1:
-		playerRotationSetter(1)
-		inRight = true
-	elif camLocation == -1:
-		playerRotationSetter(-1)
-		inLeft = true
-	elif camLocation == 2: # Location 2 refers to back of ship
-		inLeft = true
-		inRight = true
-		playerRotationSetter(2)
-	elif camLocation == 10: # In Computer
-		inLeft = true
-		inRight = true
-	
-	# Handles Cosmic Space Mesh
-	if pulseCount == 0:
-		colourMult = 255.0
-	elif pulseCount > 0:
-		# it says it cant convert argument 2 from int to float and float to int. what does this want?
-		colourMult = lerp(colourMult, 0.0, delta * 1)
-		cosmic_web_colour_ctrl.modulate = Color(round(colourMult),round(colourMult),round(colourMult))
-		scanningWebMaterial.emission_texture = cosmic_web_colour_ctrl
-	
-	match pulseCount:
-		0:
-			# all materials shall be dark
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
-			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
-			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
-			l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
-			l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
-			l9.transparency = lerp(l9.transparency, 1.0, delta * 3)
-		1:
-			# First layer begins
-			l1.transparency = 0
-		2:
-			# 2nd Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = 0
-		3:
-			# 3rd Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = 0
-		4:
-			# 4th Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = 0
-		5:
-			# 5th Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
-			l5.transparency = 0
-		6:
-			# 6th Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
-			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
-			l6.transparency = 0
-		7:
-			# 7th Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
-			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
-			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
-			l7.transparency = 0
-		8:
-			# 8th Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
-			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
-			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
-			l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
-			l8.transparency = 0
-		9:
-			# 9th Layer
-			l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
-			l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
-			l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
-			l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
-			l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
-			l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
-			l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
-			l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
-			l9.transparency = 0
-	
-	# Handle Camera Buttons
-	if inCutscene == true:
-		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut + Vector2(0, -200), delta * 6)
-	elif inUserInterface == true:
-		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
-	
-	# Handling Player Camera
-	cam.rotation.x = lerp_angle(cam.rotation.x, player.rotation.x, 0.2)
-	cam.rotation.y = lerp_angle(cam.rotation.y, player.rotation.y, 0.2)
-	cam.rotation.z = lerp(cam.rotation.z, player.rotation.z, 0.1)
-	
-	# Debug Command
-	if Input.is_action_just_pressed("Check"):
-		if pulseCount >= 9:
-			pulseCount = 0
-		elif pulseCount < 9:
-			pulseCount += 1
-		print(pulseCount)
+	if Info:
 		
+		# Camera Locations
+		if camLocation == 0:
+			playerRotationSetter(0)
+			inLeft = false
+			inRight = false
+		elif camLocation == 1:
+			playerRotationSetter(1)
+			inRight = true
+		elif camLocation == -1:
+			playerRotationSetter(-1)
+			inLeft = true
+		elif camLocation == 2: # Location 2 refers to back of ship
+			inLeft = true
+			inRight = true
+			playerRotationSetter(2)
+		elif camLocation == 10: # In Computer
+			inLeft = true
+			inRight = true
 		
-		gradient.position.y = 1080.0
-	
-	# Handles Door Closing and Openning
-	if doorClose == true:
-		door.global_position = lerp(door.global_position, doorClosePos, 0.2)
-	elif doorClose == false:
-		door.global_position = lerp(door.global_position, doorOpenPos, 0.2)
-	
-	# Handling Pulse Mechanic and Inputs
-	if Input.get_action_strength("Confirm Action"):
-		if camLocation == 0 && (pulsing == false) && tut == false:
-			if inCutscene == false && inUserInterface == false:
-				lightLeft.light_energy = 40
-				lightRight.light_energy = 40
-				pulsing = true
-				
-				flashSound.play(0.38) # Number is here to make sure flash sound isnt delayed
-				# remember to change this when using new sfx
-				pulse_Timer.start()
-				pulse_Count.start()
-				checkMonster()
-		elif inUserInterface == true && called_To_Change <= 0 && tut == false:
-			called_To_Change = called_To_Change + 1
-			computer.call("callChangeTrueShipPosition")
-			captchaActive = true
-		# If we facing the back, we shall close da door
-		# not sure why this isnt working
-		elif camLocation == 2 && buttonInteract == false && tut == false:
-			# alternate door location and activate a variable saying that security power is draining from dis
-			doorClose = !doorClose
-			interactionMade()
-			print(doorClose)
-	else:
-		lightLeft.light_energy = lerp(lightLeft.light_energy, 0.0, delta * 6)
-		lightRight.light_energy = lerp(lightRight.light_energy, 0.0, delta * 6)
-	
-	if Input.is_action_just_pressed("Go Left"):
-		if inCutscene == false && buttonInteract == false:
-			if inUserInterface:
-				if captchaActive == false:
-					computer.call("changeComputerTab", -1)
-			elif inLeft == false:
-				camLocation -= 1
-				interactionMade()
-	
-	if Input.is_action_just_pressed("Go Right"):
-		if inCutscene == false && buttonInteract == false:
-			if inUserInterface:
-				computer.call("changeComputerTab", 1)
-				pass
-			elif inRight == false:
-				camLocation += 1
-				interactionMade()
-	if Input.is_action_just_pressed("Go Backwards"):
-		if buttonInteract == false:
+		# Handles Cosmic Space Mesh
+		if pulseCount == 0:
+			colourMult = 255.0
+		elif pulseCount > 0:
+			# it says it cant convert argument 2 from int to float and float to int. what does this want?
+			colourMult = lerp(colourMult, 0.0, delta * 1)
+			cosmic_web_colour_ctrl.modulate = Color(round(colourMult),round(colourMult),round(colourMult))
+			scanningWebMaterial.emission_texture = cosmic_web_colour_ctrl
+		
+		match pulseCount:
+			0:
+				# all materials shall be dark
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+				l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+				l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+				l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
+				l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
+				l9.transparency = lerp(l9.transparency, 1.0, delta * 3)
+			1:
+				# First layer begins
+				l1.transparency = 0
+			2:
+				# 2nd Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = 0
+			3:
+				# 3rd Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = 0
+			4:
+				# 4th Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = 0
+			5:
+				# 5th Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+				l5.transparency = 0
+			6:
+				# 6th Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+				l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+				l6.transparency = 0
+			7:
+				# 7th Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+				l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+				l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+				l7.transparency = 0
+			8:
+				# 8th Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+				l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+				l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+				l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
+				l8.transparency = 0
+			9:
+				# 9th Layer
+				l1.transparency = lerp(l1.transparency, 1.0, delta * 3)
+				l2.transparency = lerp(l2.transparency, 1.0, delta * 3)
+				l3.transparency = lerp(l3.transparency, 1.0, delta * 3)
+				l4.transparency = lerp(l4.transparency, 1.0, delta * 3)
+				l5.transparency = lerp(l5.transparency, 1.0, delta * 3)
+				l6.transparency = lerp(l6.transparency, 1.0, delta * 3)
+				l7.transparency = lerp(l7.transparency, 1.0, delta * 3)
+				l8.transparency = lerp(l8.transparency, 1.0, delta * 3)
+				l9.transparency = 0
+		
+		# Handle Camera Buttons
+		if inCutscene == true:
+			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut + Vector2(0, -200), delta * 6)
+		elif inUserInterface == true:
+			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
+		
+		# Handling Player Camera
+		cam.rotation.x = lerp_angle(cam.rotation.x, player.rotation.x, 0.2)
+		cam.rotation.y = lerp_angle(cam.rotation.y, player.rotation.y, 0.2)
+		cam.rotation.z = lerp(cam.rotation.z, player.rotation.z, 0.1)
+		
+		# Debug Command
+		if Input.is_action_just_pressed("Check"):
+			if pulseCount >= 9:
+				pulseCount = 0
+			elif pulseCount < 9:
+				pulseCount += 1
+			print(pulseCount)
 			
-			if camLocation == 0:
-				camLocation = 2
+			
+			gradient.position.y = 1080.0
+		
+		# Handles Door Closing and Openning
+		if doorClose == true:
+			door.global_position = lerp(door.global_position, doorClosePos, 0.2)
+		elif doorClose == false:
+			door.global_position = lerp(door.global_position, doorOpenPos, 0.2)
+		
+		# Handling Pulse Mechanic and Inputs
+		if Input.get_action_strength("Confirm Action"):
+			if camLocation == 0 && (pulsing == false) && tut == false:
+				if inCutscene == false && inUserInterface == false:
+					lightLeft.light_energy = 40
+					lightRight.light_energy = 40
+					pulsing = true
+					
+					flashSound.play(0.38) # Number is here to make sure flash sound isnt delayed
+					# remember to change this when using new sfx
+					pulse_Timer.start()
+					pulse_Count.start()
+					checkMonster()
+			elif inUserInterface == true && called_To_Change <= 0 && tut == false:
+				called_To_Change = called_To_Change + 1
+				computer.call("callChangeTrueShipPosition")
+				captchaActive = true
+			# If we facing the back, we shall close da door
+			# not sure why this isnt working
+			elif camLocation == 2 && buttonInteract == false && tut == false:
+				# alternate door location and activate a variable saying that security power is draining from dis
+				doorClose = !doorClose
 				interactionMade()
-			elif camLocation == 2:
-				camLocation = 0
+				print(doorClose)
+		else:
+			lightLeft.light_energy = lerp(lightLeft.light_energy, 0.0, delta * 6)
+			lightRight.light_energy = lerp(lightRight.light_energy, 0.0, delta * 6)
+		
+		if Input.is_action_just_pressed("Go Left"):
+			if inCutscene == false && buttonInteract == false:
+				if inUserInterface:
+					if captchaActive == false:
+						computer.call("changeComputerTab", -1)
+				elif inLeft == false:
+					camLocation -= 1
+					interactionMade()
+		
+		if Input.is_action_just_pressed("Go Right"):
+			if inCutscene == false && buttonInteract == false:
+				if inUserInterface:
+					computer.call("changeComputerTab", 1)
+					pass
+				elif inRight == false:
+					camLocation += 1
+					interactionMade()
+		if Input.is_action_just_pressed("Go Backwards"):
+			if buttonInteract == false:
+				
+				if camLocation == 0:
+					camLocation = 2
+					interactionMade()
+				elif camLocation == 2:
+					camLocation = 0
+					interactionMade()
+				# Location 2 refers to back of ship
+		if Input.is_action_just_pressed("Flip Computer"):
+			if (camLocation == 0 || camLocation == 10) && buttonInteract == false && computer.call("get_if_charging") == false:
+				computerState = computerState * -1
+				if inLeft == false:
+					inLeft = true
+					inRight = true
+				else:
+					inLeft = false
+					inRight = false
 				interactionMade()
-			# Location 2 refers to back of ship
-	if Input.is_action_just_pressed("Flip Computer"):
-		if (camLocation == 0 || camLocation == 10) && buttonInteract == false && computer.call("get_if_charging") == false:
-			computerState = computerState * -1
-			if inLeft == false:
-				inLeft = true
-				inRight = true
-			else:
-				inLeft = false
-				inRight = false
-			interactionMade()
-	
-	# Computer Functionality
-	if computerState == 1:
-		computer.position.y = lerp(computer.position.y, computerDownPos.position.y, delta * 6)
-		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
 		
-		#buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
-		#buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
+		# Computer Functionality
+		if computerState == 1:
+			computer.position.y = lerp(computer.position.y, computerDownPos.position.y, delta * 6)
+			buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpIn, delta * 6)
+			
+			#buttonLeft.position = lerp(buttonLeft.position, lButtonLerp, delta * 6)
+			#buttonRight.position = lerp(buttonRight.position, rButtonLerp, delta * 6)
+			
+			camLocation = 10
+			inUserInterface = true
+		elif transitionBack == false:
+			computer.position.y = lerp(computer.position.y, computerUpPos.position.y, delta * 6)
+			buttonComputer.position = lerp(buttonComputer.position, computerButtonOrgPos, delta * 6)
+			
+			if camLocation == 10:
+					camLocation = 0
+			#buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
+			#buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
+			
+			
+			inUserInterface = false
 		
-		camLocation = 10
-		inUserInterface = true
-	elif transitionBack == false:
-		computer.position.y = lerp(computer.position.y, computerUpPos.position.y, delta * 6)
-		buttonComputer.position = lerp(buttonComputer.position, computerButtonOrgPos, delta * 6)
+		# Computer Tab Switching Using Number Keys
+		if Input.is_action_just_pressed("One"):
+			computer.call("callNumberChange", 1)
+		if Input.is_action_just_pressed("Two"):
+			computer.call("callNumberChange", 2)
+		if Input.is_action_just_pressed("Three"):
+			computer.call("callNumberChange", 3)
+		if Input.is_action_just_pressed("Esc"):
+			# so pausing the tree will pause most game functions. Now I just want to make the pause menu thing?
+			# Ill pull up a seperate computer that is inside of the pause worker node that has process on always
+			# this will not do anything. pause functions are inside of pause worker
+			# Check the pause worker script
+			pass
 		
-		if camLocation == 10:
-				camLocation = 0
-		#buttonLeft.position = lerp(buttonLeft.position, lButtonOrg, delta * 6)
-		#buttonRight.position = lerp(buttonRight.position, rButtonOrg, delta * 6)
 		
 		
-		inUserInterface = false
-	
-	# Computer Tab Switching Using Number Keys
-	if Input.is_action_just_pressed("One"):
-		computer.call("callNumberChange", 1)
-	if Input.is_action_just_pressed("Two"):
-		computer.call("callNumberChange", 2)
-	if Input.is_action_just_pressed("Three"):
-		computer.call("callNumberChange", 3)
-	if Input.is_action_just_pressed("Esc"):
-		# so pausing the tree will pause most game functions. Now I just want to make the pause menu thing?
-		# Ill pull up a seperate computer that is inside of the pause worker node that has process on always
-		# this will not do anything. pause functions are inside of pause worker
-		# Check the pause worker script
-		pass
-	
-	
-	
-	
-	# Handle Subtitles and Text
+		
+		# Handle Subtitles and Text
 	
 	
 	

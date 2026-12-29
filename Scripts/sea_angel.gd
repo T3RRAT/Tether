@@ -1,5 +1,7 @@
 extends Node3D
 
+@onready var game = $".."
+
 @onready var mesh = $"Sea Angel Mesh"
 @onready var active_position = $"Inactive Position"
 @onready var inactive_position = $"Inactive Position"
@@ -12,12 +14,15 @@ extends Node3D
 
 var active = false
 var level = 0
+var activity_level = [0,0]
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	level = Info
+	level = Info.expedition
+	
+	activity_level[0]
 	
 	pass # Replace with function body.
 

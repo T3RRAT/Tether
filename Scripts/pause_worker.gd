@@ -21,7 +21,11 @@ extends Node
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	computer_pause_items.visible = false
+	
+	underworks_gradient.visible = false
+	
 	pass # Replace with function body.
 
 
@@ -59,7 +63,7 @@ func _process(delta: float) -> void:
 			pass
 		elif get_tree().paused == false:
 			
-			
+			game.cam.position #= lerp(game.cam.position, , delta * 2
 			
 			pass
 		

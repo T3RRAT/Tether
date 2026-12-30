@@ -7,6 +7,7 @@ transparency = 1
 blend_mode = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_22asu"]
+albedo_color = Color(0.2592937, 0.2592937, 0.2592937, 1)
 
 [node name="Tether Ship wip18" unique_id=1007080931 instance=ExtResource("1_dgrhv")]
 
@@ -77,5 +78,5 @@ visible = false
 visible = false
 
 [node name="Window Front" parent="." index="36" unique_id=1369775222]
-visible = false
+transparency = 0.85
 surface_material_override/0 = SubResource("StandardMaterial3D_22asu")

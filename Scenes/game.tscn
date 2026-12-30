@@ -382,11 +382,8 @@ height = 0.1
 
 [sub_resource type="TorusMesh" id="TorusMesh_yf5fn"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_7numd"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_p1u0y"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_5s0fj"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_2f3se"]
+size = Vector2(20, 20)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xdn5"]
 emission_enabled = true
@@ -995,19 +992,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.317244)
 stream = ExtResource("6_i6g32")
 volume_db = -15.0
 
+[node name="Test" type="MeshInstance3D" parent="Sea Angel" unique_id=2121162914]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -55)
+mesh = SubResource("PlaneMesh_2f3se")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Sea Angel/Test" unique_id=150619738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9070282, 0)
+light_color = Color(0.70159715, 0.2554703, 0, 1)
+light_energy = 5.5
+light_size = 1.0
+omni_range = 8.0
+omni_attenuation = 0.09
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sea Angel" unique_id=1376938718]
+
 [node name="Kamiya" type="Node3D" parent="." unique_id=513290752]
 
-[node name="Position1" type="MeshInstance3D" parent="Kamiya" unique_id=734222919]
+[node name="Position1" type="Marker3D" parent="Kamiya" unique_id=777073622]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -50)
-mesh = SubResource("BoxMesh_7numd")
+gizmo_extents = 10.0
 
-[node name="Position2" type="MeshInstance3D" parent="Kamiya" unique_id=1094507317]
+[node name="Position2" type="Marker3D" parent="Kamiya" unique_id=1607658748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
-mesh = SubResource("BoxMesh_p1u0y")
+gizmo_extents = 10.0
 
-[node name="Position3" type="MeshInstance3D" parent="Kamiya" unique_id=1913516363]
+[node name="Position3" type="Marker3D" parent="Kamiya" unique_id=325144282]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -50)
-mesh = SubResource("BoxMesh_5s0fj")
+gizmo_extents = 10.0
 
 [node name="Computer Tether Cam" parent="." unique_id=2107467460 instance=ExtResource("8_v158k")]
 transform = Transform3D(-0.37058797, -0.0747751, -0.58317935, -0.03912964, 0.69096476, -0.06372993, 0.5866502, -0.0011480917, -0.3726464, 1.6138719, 0.37774342, 0.78111815)
@@ -1020,6 +1031,7 @@ mesh = SubResource("ArrayMesh_81klo")
 
 [node name="Cosmic Web" type="Node3D" parent="." unique_id=719769931]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+visible = false
 
 [node name="Layer1" type="MeshInstance3D" parent="Cosmic Web" unique_id=887636457]
 material_override = SubResource("ORMMaterial3D_rvt02")
@@ -1100,6 +1112,8 @@ transform = Transform3D(-8.742278e-09, -200, 0, 0.2, -8.742278e-06, 0, 0, 0, 1, 
 offset = Vector2(130, 0)
 texture = SubResource("GradientTexture1D_vm72l")
 
+[node name="Camera3D" type="Camera3D" parent="Pause Worker/Underworks Items/Floor" unique_id=2136630224]
+
 [node name="Camera3D" type="Camera3D" parent="Pause Worker/Underworks Items" unique_id=755894835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 1, 0)
 
@@ -1119,3 +1133,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 1, 0)
 [connection signal="mouse_entered" from="2D Overlay/Control/CanvasLayer/ComputerButton" to="." method="_on_up_button_mouse_entered"]
 [connection signal="finished" from="Ship/Flash Sound" to="." method="_on_flash_sound_finished"]
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Spawn" to="Sea Angel" method="_on_sea_angel_spawn_timeout"]
+[connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Kill" to="Sea Angel" method="_on_sea_angel_kill_timeout"]
+[connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Disappear" to="Sea Angel" method="_on_sea_angel_disappear_timeout"]

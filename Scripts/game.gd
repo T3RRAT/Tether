@@ -56,6 +56,9 @@ var called_To_Change = 0
 @onready var norm_listener = $"Player Camera/Normal Listener"
 
 
+# Sea Angel Objects
+@onready var sea_angel = $"Sea Angel"
+
 # Player and Ship Objects
 @onready var cam = $"Player Camera"
 @onready var tCam = $"Tether Camera"
@@ -123,6 +126,9 @@ var colourMult = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
+	if Settings.skip_intro == true:
+		tut = false
+	
 	playerPosition = player.position
 	playerRotation = player.rotation_degrees
 	
@@ -135,6 +141,7 @@ func _ready() -> void:
 		light_container.visible = false
 		computer_items.visible = false
 	else:
+		ambiance.play()
 		tut_items.visible = false
 		tut_items2d.visible = false
 		light_container.visible = true
@@ -451,7 +458,6 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_pressed("Esc"):
 			
 			# Pause menu is handled in the pause worker script
-			#
 			
 			pass
 		pass
@@ -464,6 +470,17 @@ func _process(delta: float) -> void:
 
 # Custom Functions
 func checkMonster():
+	
+	if sea_angel.active == true:
+		
+		sea_angel.kill_timer.stop()
+		sea_angel.disappear_timer.start()
+		
+	else:
+		# maybe we could have random events
+		
+		pass
+	
 	pass
 
 func playerRotationSetter(location):

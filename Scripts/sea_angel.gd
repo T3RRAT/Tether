@@ -7,11 +7,15 @@ extends Node3D
 @onready var inactive_position = $"Inactive Position"
 
 @onready var spawn_timer = $"Sea Angel Timers/Sea Angel Spawn"
+var spawn_time
 @onready var kill_timer = $"Sea Angel Timers/Sea Angel Kill"
+var kill_time
 @onready var disappear_timer = $"Sea Angel Timers/Sea Angel Disappear"
+# Disappear time is built into the timer
 
 @onready var audio_cue = $AudioCue
 
+var active = false
 var activity_level = [0,0]
 
 
@@ -42,9 +46,15 @@ func _ready() -> void:
 			activity_level[0] = 0
 			activity_level[1] = 0
 	
-	spawn_timer.one_shot = false
-	spawn_timer.start()
 	
+	spawn_timer.one_shot = false
+	
+	kill_timer.autostart = false
+	
+	disappear_timer.autostart = false
+	
+	if game.tut == false:
+		spawn_timer.start()
 	
 	pass # Replace with function body.
 
@@ -56,15 +66,79 @@ func _process(delta: float) -> void:
 	
 	pass
 
+func revealed():
+	
+	# We Start the Disappear timer which will mvoe em away before next flash
+	disappear_timer.start()
+	# We shall have the animation and pulse mesh play out
+	
+	pass
+
+
 
 func _on_sea_angel_spawn_timeout() -> void:
 	
+	# We put the thing to the normal active position and play it's audio cue
+	mesh.position = active_position.position
+	
+	
+	# We get a random variable. if its less than the activity level we spawn the sea angel
+	# Our activity level determines the percent chance that sea angel is active
 	var random = randi_range(1, 100)
 	if random >= activity_level:
 		print("Nothing")
-		
 	elif random < activity_level:
 		print("Active")
 		
+		var randi = randi_range(1,10)
+		match randi: # this is for randomized position and that will also trigger the pulse light as well
+			1:
+				pass
+			2:
+				pass
+			3:
+				pass
+			4:
+				pass
+			5:
+				pass
+			6:
+				pass
+			7:
+				pass
+			8:
+				pass
+			9:
+				pass
+			10:
+				pass
+		
+		active = true
+		kill_timer.start()
+	
+	pass # Replace with function body.
+
+
+func _on_sea_angel_kill_timeout() -> void:
+	
+	# Play jumpscare, list status as dead in game, then after a bit change scene to whatever
+	if Settings.disable_jumpscares == true:
+		# We Change Scene
+		pass
+	else:
+		# Jumpscare Animation
+		pass
+	
+	# We want death sceen to appear. perhaps we could also do like doors style death
+	print("Do you feel envy? perhaps wraith against those who have wrong you? Dont worry. Enjoy the angel's embrace")
+	
+	
+	pass # Replace with function body.
+
+
+func _on_sea_angel_disappear_timeout() -> void:
+	
+	mesh.position = inactive_position.position
+	active = false
 	
 	pass # Replace with function body.

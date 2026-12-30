@@ -1114,7 +1114,7 @@ texture = SubResource("GradientTexture1D_vm72l")
 
 [node name="Camera3D" type="Camera3D" parent="Pause Worker/Underworks Items/Floor" unique_id=2136630224]
 
-[node name="Camera3D" type="Camera3D" parent="Pause Worker/Underworks Items" unique_id=755894835]
+[node name="Underworks Camera" type="Camera3D" parent="Pause Worker/Underworks Items" unique_id=755894835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 1, 0)
 
 [connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]

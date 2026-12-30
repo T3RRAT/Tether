@@ -38,9 +38,8 @@ func _process(delta: float) -> void:
 
 
 # TODO LIST
-# Scroll button lerping thing (not this time)
 # Some of the Settings Panel settings being functional
-# Get the pausing to work in game
+# Get the pausing to work in game (normal section does work)
 # Second Monster
 # First Monster
 # Jumpscare

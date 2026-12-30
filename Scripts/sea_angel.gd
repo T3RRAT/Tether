@@ -130,6 +130,10 @@ func _on_sea_angel_kill_timeout() -> void:
 		pass
 	
 	# We want death sceen to appear. perhaps we could also do like doors style death
+	# Options:
+		# Doors/Pressure/Grace
+		# Deadseat instant glitch and reset
+		# Frickbears 3 character head in red on black bg with voiceline and text + options
 	print("Do you feel envy? perhaps wraith against those who have wrong you? Dont worry. Enjoy the angel's embrace")
 	
 	

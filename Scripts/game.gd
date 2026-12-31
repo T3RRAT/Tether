@@ -141,6 +141,7 @@ func _ready() -> void:
 		light_container.visible = false
 		computer_items.visible = false
 	else:
+		sea_angel.spawn_timer.start()
 		ambiance.play()
 		tut_items.visible = false
 		tut_items2d.visible = false

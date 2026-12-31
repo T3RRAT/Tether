@@ -55,6 +55,8 @@ func _process(delta: float) -> void:
 	
 	if Info.expedition_portion == 0 || Info.expedition_portion == 1: # Pause Menu for "norm" section. in computer
 		if Settings.linux == false:
+			computer.normal_settings.visible = true
+			computer.linux_settings.visible = false
 			if get_tree().paused == true:
 				
 				computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
@@ -68,11 +70,25 @@ func _process(delta: float) -> void:
 				Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 				await get_tree().create_timer(0.3)
 				computer_pause_items.visible = false
+				
 				pass
 		elif Settings.linux == true:
+			computer.normal_settings.visible = false
+			computer.linux_settings.visible = true
 			if get_tree().paused == true:
+				
+				computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				computer_pause_items.visible = true
+				
 				pass
 			elif get_tree().paused == false:
+				
+				computer.position = lerp(computer.position, computer_lerp_up_pos.position, delta * 2)
+				Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+				await get_tree().create_timer(0.3)
+				computer_pause_items.visible = false
+				
 				pass
 	elif Info.expedition_portion == 2: # Pause Menu for rest section where ya go into the guts of the ship
 		if Settings.linux == false:

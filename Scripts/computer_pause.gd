@@ -25,7 +25,8 @@ var last_event_time: float = -1.0
 
 
 
-
+@onready var normal_settings = $"Pause Menu/Normal Settings"
+@onready var linux_settings = $"Pause Menu/Linux Settings"
 
 
 

@@ -38,7 +38,7 @@ func _ready() -> void:
 	portion = Info.expedition_portion
 	
 	match Info.expedition:
-		0:
+		0: # Test Value
 			activity_level[0] = 100
 			activity_level[1] = 100
 		1: # Inactive as its just tutorial. 

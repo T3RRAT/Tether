@@ -192,7 +192,7 @@ func callNumberChange(number):
 		pass
 
 func callChangeTrueShipPosition():
-	if game.paused == false:
+	if get_tree().paused == false:
 		shipTab.call("confirmRepositionMinigame")
 
 

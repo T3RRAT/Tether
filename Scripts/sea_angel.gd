@@ -121,6 +121,7 @@ func _on_sea_angel_spawn_timeout() -> void:
 		active = true
 		spawn_timer.stop()
 		kill_timer.start()
+	
 	print("Sea Angel Tried Spawning")
 	
 	pass # Replace with function body.

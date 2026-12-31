@@ -1123,6 +1123,26 @@ texture = SubResource("GradientTexture1D_vm72l")
 [node name="Underworks Camera" type="Camera3D" parent="Pause Worker/Underworks Items" unique_id=755894835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 1, 0)
 
+[node name="Underworks Timer" type="Timer" parent="Pause Worker/Underworks Items" unique_id=1558436031]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Pause Worker/Underworks Items" unique_id=1764416413]
+
+[node name="Gradient" type="Sprite2D" parent="Pause Worker/Underworks Items/CanvasLayer" unique_id=479451094]
+z_index = 15
+position = Vector2(640, -512)
+rotation = 1.5707964
+scale = Vector2(1.4, 1280)
+texture = SubResource("GradientTexture1D_g4v7s")
+
+[node name="Black" type="Sprite2D" parent="Pause Worker/Underworks Items/CanvasLayer/Gradient" unique_id=678738788]
+position = Vector2(-756.9428, 0)
+scale = Vector2(3.1011157, 1)
+texture = SubResource("GradientTexture1D_yf5fn")
+
+[node name="Misc Items" type="Node3D" parent="." unique_id=1756378384]
+
+[node name="Node" type="Node" parent="Misc Items" unique_id=77784071]
+
 [connection signal="mouse_entered" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_entered"]
 [connection signal="mouse_exited" from="Click Move Section/Tutorial Items/Door Area tut" to="Click Move Section" method="_on_door_area_mouse_exited"]
 [connection signal="timeout" from="Click Move Section/Tutorial Items/2D Tutorial Stuff/Use A & D/Finished p1" to="Click Move Section" method="_on_finished_p_1_timeout"]
@@ -1141,3 +1161,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3000, 1, 0)
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Spawn" to="Sea Angel" method="_on_sea_angel_spawn_timeout"]
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Kill" to="Sea Angel" method="_on_sea_angel_kill_timeout"]
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Disappear" to="Sea Angel" method="_on_sea_angel_disappear_timeout"]
+[connection signal="timeout" from="Pause Worker/Underworks Items/Underworks Timer" to="Pause Worker" method="_on_underworks_timer_timeout"]

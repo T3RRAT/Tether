@@ -1,7 +1,7 @@
 extends Node
 
 var expedition = 0
-var expedition_portion = 0 # 0 = "night" section, 1 = "rest" section
+var expedition_portion = 0 # 0 = "night" section, 1 = second half of night section, 2 = "rest" section
 var needed_samples
 
 # Called when the node enters the scene tree for the first time.

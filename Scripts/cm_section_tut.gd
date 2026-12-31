@@ -101,6 +101,7 @@ func _process(delta: float) -> void:
 				title_timer.start()
 				area_lights.visible = false
 				game.light_container.visible = true
+				game.sea_angel.spawn_timer.start()
 				game.tut = false
 		
 		# maybe a flash as lights all turn on (DONE)

@@ -1,22 +1,25 @@
 extends Node3D
 
-@onready var game = $".."
+@onready var game := $".."
 
-@onready var mesh = $"Sea Angel Mesh"
-@onready var active_position = $"Inactive Position"
-@onready var inactive_position = $"Inactive Position"
+@onready var mesh := $"Sea Angel Mesh"
+@onready var active_position := $"Inactive Position"
+@onready var inactive_position := $"Inactive Position"
 
-@onready var spawn_timer = $"Sea Angel Timers/Sea Angel Spawn"
+@onready var animations := $"Sea Angel Animations"
+
+@onready var spawn_timer := $"Sea Angel Timers/Sea Angel Spawn"
 var spawn_time
-@onready var kill_timer = $"Sea Angel Timers/Sea Angel Kill"
+@onready var kill_timer := $"Sea Angel Timers/Sea Angel Kill"
 var kill_time
-@onready var disappear_timer = $"Sea Angel Timers/Sea Angel Disappear"
+@onready var disappear_timer := $"Sea Angel Timers/Sea Angel Disappear"
 # Disappear time is built into the timer
 
-@onready var audio_cue = $AudioCue
+@onready var audio_cue := $AudioCue
 
 var active = false
 var activity_level = [0,0]
+var portion
 
 
 # Called when the node enters the scene tree for the first time.
@@ -27,6 +30,8 @@ func _ready() -> void:
 	# We just need to reopen the game scene each time? 
 	# At the end of every night we shall fade transition and end the night ig
 	# So we can just read what the expedition number is and determin activity level on that.
+	
+	portion = Info.expedition_portion
 	
 	match Info.expedition:
 		1: # Inactive as its just tutorial. 
@@ -66,10 +71,12 @@ func _process(delta: float) -> void:
 	
 	pass
 
+
 func revealed():
 	
 	# We Start the Disappear timer which will mvoe em away before next flash
 	disappear_timer.start()
+	kill_timer.stop()
 	# We shall have the animation and pulse mesh play out
 	
 	pass
@@ -78,20 +85,18 @@ func revealed():
 
 func _on_sea_angel_spawn_timeout() -> void:
 	
-	# We put the thing to the normal active position and play it's audio cue
-	mesh.position = active_position.position
-	
-	
 	# We get a random variable. if its less than the activity level we spawn the sea angel
 	# Our activity level determines the percent chance that sea angel is active
 	var random = randi_range(1, 100)
-	if random >= activity_level:
+	if random >= activity_level[portion]:
 		print("Nothing")
-	elif random < activity_level:
+	elif random < activity_level[portion] && active == false:
 		print("Active")
 		
-		var randi = randi_range(1,10)
-		match randi: # this is for randomized position and that will also trigger the pulse light as well
+		mesh.position = active_position.position
+		
+		var rand_num = randi_range(1,10)
+		match rand_num: # this is for randomized position and that will also trigger the pulse light as well
 			1:
 				pass
 			2:
@@ -114,7 +119,9 @@ func _on_sea_angel_spawn_timeout() -> void:
 				pass
 		
 		active = true
+		spawn_timer.stop()
 		kill_timer.start()
+	print("Sea Angel Tried Spawning")
 	
 	pass # Replace with function body.
 
@@ -124,9 +131,10 @@ func _on_sea_angel_kill_timeout() -> void:
 	# Play jumpscare, list status as dead in game, then after a bit change scene to whatever
 	if Settings.disable_jumpscares == true:
 		# We Change Scene
-		pass
+		get_tree().change_scene_to_file("res://Scenes/game_over_normal.tscn")
 	else:
 		# Jumpscare Animation
+		#animations.play()
 		pass
 	
 	# We want death sceen to appear. perhaps we could also do like doors style death
@@ -136,13 +144,15 @@ func _on_sea_angel_kill_timeout() -> void:
 		# Frickbears 3 character head in red on black bg with voiceline and text + options
 	print("Do you feel envy? perhaps wraith against those who have wrong you? Dont worry. Enjoy the angel's embrace")
 	
-	
 	pass # Replace with function body.
 
 
 func _on_sea_angel_disappear_timeout() -> void:
 	
+	# We put it back and mark it as not active and restart the spawn timer
 	mesh.position = inactive_position.position
 	active = false
+	spawn_timer.start()
+	print("Sea Angel Gone")
 	
 	pass # Replace with function body.

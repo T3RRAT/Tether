@@ -376,7 +376,14 @@ blend_mode = 2
 radius = 0.05
 height = 0.1
 
-[sub_resource type="BoxMesh" id="BoxMesh_22asu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fkdbe"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+
+[sub_resource type="TextMesh" id="TextMesh_vm72l"]
+material = SubResource("StandardMaterial3D_fkdbe")
+text = "Its a monsta!"
+font_size = 126
 
 [sub_resource type="TorusMesh" id="TorusMesh_g4v7s"]
 
@@ -963,7 +970,7 @@ script = ExtResource("11_vm72l")
 
 [node name="Sea Angel Mesh" type="MeshInstance3D" parent="Sea Angel" unique_id=258154938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
-mesh = SubResource("BoxMesh_22asu")
+mesh = SubResource("TextMesh_vm72l")
 
 [node name="Inactive Position" type="MeshInstance3D" parent="Sea Angel" unique_id=308802788]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -150, 0)
@@ -978,10 +985,9 @@ mesh = SubResource("TorusMesh_yf5fn")
 [node name="Sea Angel Timers" type="Node" parent="Sea Angel" unique_id=1836175048]
 
 [node name="Sea Angel Spawn" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=673639333]
-wait_time = 5.0
 
 [node name="Sea Angel Kill" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=636602924]
-wait_time = 5.0
+wait_time = 10.0
 
 [node name="Sea Angel Disappear" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=1355332993]
 wait_time = 0.6
@@ -1004,7 +1010,7 @@ light_size = 1.0
 omni_range = 8.0
 omni_attenuation = 0.09
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Sea Angel" unique_id=1376938718]
+[node name="Sea Angel Animations" type="AnimationPlayer" parent="Sea Angel" unique_id=1376938718]
 
 [node name="Kamiya" type="Node3D" parent="." unique_id=513290752]
 

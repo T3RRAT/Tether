@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 		pass
 	
 	
-	if Info.expedition_portion == 0:
+	if Info.expedition_portion == 0 || Info.expedition_portion == 1:
 		# When paused, we shall lerp this computer downwards
 		# Else we lerp it upwards and after a bit we turn it off
 		if get_tree().paused == true:
@@ -52,8 +52,8 @@ func _process(delta: float) -> void:
 			
 			computer.position = lerp(computer.position, computer_lerp_up_pos.position, delta * 2)
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-			pass
-	elif Info.expedition_portion == 1:
+			
+	elif Info.expedition_portion == 2:
 		
 		if get_tree().paused == true:
 			

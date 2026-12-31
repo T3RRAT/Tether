@@ -993,10 +993,19 @@ wait_time = 10.0
 wait_time = 0.6
 one_shot = true
 
+[node name="Sea Angel Jumpscare" type="Timer" parent="Sea Angel/Sea Angel Timers" unique_id=1916784551]
+
 [node name="AudioCue" type="AudioStreamPlayer3D" parent="Sea Angel" unique_id=1331949831]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.317244)
 stream = ExtResource("6_i6g32")
 volume_db = -15.0
+bus = &"SFX"
+
+[node name="JumpscareSoundNormal" type="AudioStreamPlayer3D" parent="Sea Angel" unique_id=759348971]
+bus = &"SFX"
+
+[node name="JumpscareSoundFun" type="AudioStreamPlayer3D" parent="Sea Angel" unique_id=1273771184]
+bus = &"SFX"
 
 [node name="Test" type="MeshInstance3D" parent="Sea Angel" unique_id=2121162914]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -55)
@@ -1161,4 +1170,5 @@ texture = SubResource("GradientTexture1D_yf5fn")
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Spawn" to="Sea Angel" method="_on_sea_angel_spawn_timeout"]
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Kill" to="Sea Angel" method="_on_sea_angel_kill_timeout"]
 [connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Disappear" to="Sea Angel" method="_on_sea_angel_disappear_timeout"]
+[connection signal="timeout" from="Sea Angel/Sea Angel Timers/Sea Angel Jumpscare" to="Sea Angel" method="_on_sea_angel_jumpscare_timeout"]
 [connection signal="timeout" from="Pause Worker/Underworks Items/Underworks Timer" to="Pause Worker" method="_on_underworks_timer_timeout"]

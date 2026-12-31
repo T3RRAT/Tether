@@ -216,6 +216,8 @@ func _process(delta: float) -> void:
 	
 	if Info.expedition_portion == 0 || Info.expedition_portion == 1:
 		
+		
+		
 		# Camera Locations
 		if camLocation == 0:
 			playerRotationSetter(0)

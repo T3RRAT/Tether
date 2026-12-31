@@ -54,33 +54,38 @@ func _process(delta: float) -> void:
 	
 	
 	if Info.expedition_portion == 0 || Info.expedition_portion == 1: # Pause Menu for "norm" section. in computer
-		# When paused, we shall lerp this computer downwards
-		# Else we lerp it upwards and after a bit we turn it off
-		if get_tree().paused == true:
-			
-			computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			computer_pause_items.visible = true
-			
-		elif get_tree().paused == false:
-			
-			computer.position = lerp(computer.position, computer_lerp_up_pos.position, delta * 2)
-			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-			
+		if Settings.linux == false:
+			if get_tree().paused == true:
+				
+				computer.position = lerp(computer.position, computer_lerp_down_pos.position, delta * 2)
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				computer_pause_items.visible = true
+				
+				pass
+			elif get_tree().paused == false:
+				
+				computer.position = lerp(computer.position, computer_lerp_up_pos.position, delta * 2)
+				Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+				await get_tree().create_timer(0.3)
+				computer_pause_items.visible = false
+				pass
+		elif Settings.linux == true:
+			if get_tree().paused == true:
+				pass
+			elif get_tree().paused == false:
+				pass
 	elif Info.expedition_portion == 2: # Pause Menu for rest section where ya go into the guts of the ship
-		
-		if get_tree().paused == true:
-			 
-			game.cam.position #= lerp(game.cam.position, , delta * 2)
-			
-			pass
-		elif get_tree().paused == false:
-			
-			game.cam.position #= lerp(game.cam.position, , delta * 2
-			
-			pass
-		
-		pass
+		if Settings.linux == false:
+			if get_tree().paused == true:
+				 
+				game.cam.position #= lerp(game.cam.position, , delta * 2)
+				
+				pass
+			elif get_tree().paused == false:
+				
+				game.cam.position #= lerp(game.cam.position, , delta * 2
+				
+				pass
 	
 	
 	
@@ -91,24 +96,24 @@ func _on_underworks_timer_timeout() -> void:
 	
 	if underworks_transition_portion == 0:
 		match underworks_timer_portion:
-			0:
+			0: # We have camera go up
 				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
-			1:
+			1: # Then go down
 				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
-			2:
+			2: # Then we have the camera do a little thingie slightly forward
 				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
-			3:
+			3: # then slightly backward into place
 				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
 	elif underworks_transition_portion == 1:
-		match underworks_transition_portion:
+		match underworks_timer_portion:
 			0:
-				pass
+				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
 			1:
-				pass
+				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
 			2:
-				pass
+				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
 			3:
-				pass
+				underworks_timer.start(underworks_timer_time[underworks_timer_portion])
 	# At the end of the loop we add one more thing
 	underworks_timer_portion += 1
 	

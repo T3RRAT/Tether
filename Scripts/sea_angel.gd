@@ -15,6 +15,10 @@ var kill_time
 @onready var disappear_timer := $"Sea Angel Timers/Sea Angel Disappear"
 # Disappear time is built into the timer
 
+@onready var jumpscare_timer := $"Sea Angel Timers/Sea Angel Jumpscare"
+
+@onready var jumpscare_normal := $JumpscareSoundNormal
+@onready var jumpscare_fun := $JumpscareSoundFun
 @onready var audio_cue := $AudioCue
 
 var active = false
@@ -47,9 +51,9 @@ func _ready() -> void:
 			activity_level[0] = 65
 			activity_level[1] = 65
 		5: 
-			# Activity level is 0 because boss fight
-			activity_level[0] = 0
-			activity_level[1] = 0
+			# Activity level is lower due to boss fight
+			activity_level[0] = 20
+			activity_level[1] = 25
 	
 	
 	spawn_timer.one_shot = false
@@ -136,7 +140,19 @@ func _on_sea_angel_kill_timeout() -> void:
 	else:
 		# Jumpscare Animation
 		#animations.play()
-		pass
+		match Settings.jumpscare_sounds:
+			0:
+				jumpscare_normal.volume_linear = 1
+				jumpscare_normal.play()
+			1:
+				jumpscare_normal.volume_linear = 0.4
+				jumpscare_normal.play()
+			2:
+				jumpscare_fun.play()
+		
+		jumpscare_timer.start()
+		
+		
 	
 	# We want death sceen to appear. perhaps we could also do like doors style death
 	# Options:
@@ -155,5 +171,12 @@ func _on_sea_angel_disappear_timeout() -> void:
 	active = false
 	spawn_timer.start()
 	print("Sea Angel Gone")
+	
+	pass # Replace with function body.
+
+
+func _on_sea_angel_jumpscare_timeout() -> void:
+	
+	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 	
 	pass # Replace with function body.

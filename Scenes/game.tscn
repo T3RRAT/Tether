@@ -16,6 +16,7 @@
 [ext_resource type="ArrayMesh" uid="uid://chom1hkst0yui" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 2.obj" id="11_iivbl"]
 [ext_resource type="Script" uid="uid://dkei5wulb6utb" path="res://Scripts/sea_angel.gd" id="11_vm72l"]
 [ext_resource type="ArrayMesh" uid="uid://c0gslotyprrml" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 3.obj" id="12_7nbq1"]
+[ext_resource type="Texture2D" uid="uid://cg4cjqnn1vj7a" path="res://icon.svg" id="13_22asu"]
 [ext_resource type="ArrayMesh" uid="uid://dlswhyv6h2t7y" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 4.obj" id="13_exi56"]
 [ext_resource type="ArrayMesh" uid="uid://bn51wgtnvyy0o" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 5.obj" id="14_7t8sx"]
 [ext_resource type="ArrayMesh" uid="uid://cf8fct2bjni1n" path="res://Assets/Cosmic Mesh/Cosmic Web Shell 6.obj" id="15_mg4q0"]
@@ -388,9 +389,6 @@ font_size = 126
 [sub_resource type="TorusMesh" id="TorusMesh_g4v7s"]
 
 [sub_resource type="TorusMesh" id="TorusMesh_yf5fn"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_2f3se"]
-size = Vector2(20, 20)
 
 [sub_resource type="ORMMaterial3D" id="ORMMaterial3D_rvt02"]
 emission_enabled = true
@@ -934,7 +932,7 @@ mesh = SubResource("SphereMesh_yf5fn")
 script = ExtResource("11_vm72l")
 
 [node name="Sea Angel Mesh" type="MeshInstance3D" parent="Sea Angel" unique_id=258154938]
-transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0, -5, 0)
+transform = Transform3D(13, 0, 0, 0, 13, 0, 0, 0, 13, 0, 5, -40)
 mesh = SubResource("TextMesh_vm72l")
 
 [node name="Inactive Position" type="MeshInstance3D" parent="Sea Angel" unique_id=308802788]
@@ -944,7 +942,6 @@ mesh = SubResource("TorusMesh_g4v7s")
 
 [node name="Active Position" type="MeshInstance3D" parent="Sea Angel" unique_id=152537375]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
-visible = false
 mesh = SubResource("TorusMesh_yf5fn")
 
 [node name="Sea Angel Timers" type="Node" parent="Sea Angel" unique_id=1836175048]
@@ -972,19 +969,12 @@ bus = &"SFX"
 [node name="JumpscareSoundFun" type="AudioStreamPlayer3D" parent="Sea Angel" unique_id=1273771184]
 bus = &"SFX"
 
-[node name="Test" type="MeshInstance3D" parent="Sea Angel" unique_id=2121162914]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -55)
-mesh = SubResource("PlaneMesh_2f3se")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Sea Angel/Test" unique_id=150619738]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9070282, 0)
-light_color = Color(0.70159715, 0.2554703, 0, 1)
-light_energy = 5.5
-light_size = 1.0
-omni_range = 8.0
-omni_attenuation = 0.09
-
 [node name="Sea Angel Animations" type="AnimationPlayer" parent="Sea Angel" unique_id=1376938718]
+
+[node name="Sprite3D" type="Sprite3D" parent="Sea Angel" unique_id=1831575325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -55)
+pixel_size = 0.2
+texture = ExtResource("13_22asu")
 
 [node name="Sea Butterfly" type="Node3D" parent="." unique_id=513290752]
 

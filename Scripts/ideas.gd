@@ -26,11 +26,17 @@ func _process(delta: float) -> void:
 # Some of the Settings Panel settings being functional
 # Get the pausing to work in game (normal section does work)
 # Second Monster
+	# We want the thing to spawn on not the current spot
 # First Monster
+	# mostly working
 # Jumpscare
+	# its technically there, just no animation yet
+	# 
 # Death Screen
+	# It needs more polish but i like right now
 # Audio
 # Win condition
+	# Determine how sample collection works and how end of night works
 
 
 

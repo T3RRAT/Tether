@@ -17,7 +17,7 @@ var last_event_time: float = -1.0
 
 @onready var tabs = $TabContainer
 @onready var subviewport = $SubViewport
-@onready var shipTab = $SubViewport/TabContainer/Ship
+@onready var shipTab = $TabContainer/Ship
 @onready var powerTab = $TabContainer/Power
 @onready var click_Captcha = $"SubViewport/TabContainer/Ship/Minigames/Click Captcha"
 @onready var game = $"../.."
@@ -175,7 +175,6 @@ func _mouse_input_event(_camera: Camera3D, event: InputEvent, event_position: Ve
 
 # Custom Functionality
 func changeComputerTab(direction):
-	#tabs.current_tab = tabs.current_tab + direction
 	tabs.call("change_Tab_Outside", direction)
 	pass
 
@@ -193,7 +192,9 @@ func callNumberChange(number):
 
 func callChangeTrueShipPosition():
 	if get_tree().paused == false:
-		shipTab.call("confirmRepositionMinigame")
+		if tabs.currentTab == 1:
+			shipTab.call("confirmRepositionMinigame")
+			# Issue fixed. Problem was that the thingie was looking with the old code
 
 
 # Functions that inner scenes call

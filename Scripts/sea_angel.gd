@@ -38,8 +38,8 @@ func _ready() -> void:
 	portion = Info.expedition_portion
 	
 	match Info.expedition:
-		0: # Test Value
-			activity_level[0] = 100
+		0: # Test Values for Testing. duh
+			activity_level[0] = 50
 			activity_level[1] = 100
 		1: # Inactive as its just tutorial. 
 			activity_level[0] = 0
@@ -100,7 +100,7 @@ func _on_sea_angel_spawn_timeout() -> void:
 	elif random < activity_level[portion] && active == false:
 		print("Active")
 		
-		mesh.position = active_position.position
+		mesh.global_position = active_position.global_position
 		
 		var rand_num = randi_range(1,10)
 		match rand_num: # this is for randomized position and that will also trigger the pulse light as well
@@ -126,6 +126,7 @@ func _on_sea_angel_spawn_timeout() -> void:
 				pass
 		
 		active = true
+		audio_cue.play()
 		spawn_timer.stop()
 		kill_timer.start()
 	
@@ -170,7 +171,7 @@ func _on_sea_angel_kill_timeout() -> void:
 func _on_sea_angel_disappear_timeout() -> void:
 	
 	# We put it back and mark it as not active and restart the spawn timer
-	mesh.position = inactive_position.position
+	mesh.global_position = inactive_position.global_position
 	active = false
 	spawn_timer.start()
 	print("Sea Angel Gone")

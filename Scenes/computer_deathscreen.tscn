@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c14qog2rimk6j"]
 
-[ext_resource type="Script" uid="uid://b3ybmfu3w5o32" path="res://Scripts/computer_pause.gd" id="1_reooy"]
+[ext_resource type="Script" uid="uid://dpu71tk4olung" path="res://Scripts/computer_deathscreen.gd" id="1_0icso"]
 [ext_resource type="Shader" uid="uid://btfykxbl42d8l" path="res://Scripts/computer.gdshader" id="2_0icso"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_abhh1"]
@@ -48,7 +48,7 @@ shader_parameter/vignette_intensity = 0.4
 shader_parameter/vignette_opacity = 0.32400001539
 
 [node name="Computer Game Over" type="Node3D" unique_id=129153883]
-script = ExtResource("1_reooy")
+script = ExtResource("1_0icso")
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1590787459]
 
@@ -72,7 +72,7 @@ shape = SubResource("ConcavePolygonShape3D_3cxpa")
 [node name="SubViewport" type="SubViewport" parent="." unique_id=778372070]
 size = Vector2i(1280, 720)
 
-[node name="Control" type="Control" parent="SubViewport" unique_id=2024283761]
+[node name="Control" type="Control" parent="." unique_id=2024283761]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,7 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SubViewport/Control" unique_id=421436787]
+[node name="Text" type="RichTextLabel" parent="Control" unique_id=421436787]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -103,7 +103,8 @@ fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CRT Filter" type="ColorRect" parent="SubViewport/Control" unique_id=1868990073]
+[node name="CRT Filter" type="ColorRect" parent="Control" unique_id=1868990073]
+visible = false
 z_index = 1
 material = SubResource("ShaderMaterial_d116u")
 layout_mode = 1
@@ -114,6 +115,43 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Retry" type="Button" parent="Control" unique_id=1177909702]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.5
+offset_top = 68.0
+offset_right = 122.5
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Retry"
+
+[node name="Quit" type="Button" parent="Control" unique_id=2138257910]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = 121.0
+offset_right = 123.0
+offset_bottom = 167.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Quit to Menu"
+
+[node name="Dialog Timer" type="Timer" parent="Control" unique_id=1972132376]
+
+[node name="SFX" type="AudioStreamPlayer3D" parent="Control" unique_id=883980521]
+bus = &"SFX"
+
 [node name="Computer Glow" type="AreaLight3D" parent="." unique_id=4207594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15957811)
 light_energy = 0.5
@@ -121,3 +159,7 @@ light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 area_range = 0.209
 area_size = Vector2(1.3374095, 0.735)
+
+[connection signal="pressed" from="Control/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="Control/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="Control/Dialog Timer" to="." method="_on_dialog_timer_timeout"]

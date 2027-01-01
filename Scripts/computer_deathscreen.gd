@@ -22,7 +22,7 @@ var last_event_time: float = -1.0
 
 @onready var sound_effect = $Control/SFX
 
-var text
+var text : Array
 var text_increment = 0
 
 # Called when the node enters the scene tree for the first time.
@@ -43,6 +43,10 @@ func _ready() -> void:
 	node_area.mouse_entered.connect(_mouse_entered_area)
 	node_area.mouse_exited.connect(_mouse_exited_area)
 	node_area.input_event.connect(_mouse_input_event)
+	
+	dialog_timer.start()
+	
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	pass # Replace with function body.
 
@@ -187,7 +191,7 @@ func _on_dialog_timer_timeout() -> void:
 	sound_effect.play()
 	textbox.text = text[text_increment]
 	
-	if text.count > text_increment:
+	if text.count(TYPE_STRING) > text_increment:
 		text_increment += 1
 	else:
 		await get_tree().create_timer(0.3).timeout
@@ -196,5 +200,5 @@ func _on_dialog_timer_timeout() -> void:
 		await get_tree().create_timer(0.3).timeout
 		sound_effect.play()
 		quit_button.visible = true
-		
+	
 	pass # Replace with function body.

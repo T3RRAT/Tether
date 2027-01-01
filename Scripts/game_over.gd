@@ -2,10 +2,12 @@ extends Node3D
 
 @onready var focus = $Skull
 
-
+@onready var computer = $"Computer Deathscreen"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	
 	
 	pass # Replace with function body.
 

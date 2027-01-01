@@ -250,10 +250,10 @@ func _process(delta: float) -> void:
 	
 	if settings_opened == true:
 		settings_control.modulate = lerp(settings_control.modulate, cis, delta * 3)
-		
+		button_control.global_position.x = lerp(button_control.global_position.x, button_control_side_pos.x, delta * 3)
 	else:
 		settings_control.modulate = lerp(settings_control.modulate, trans, delta * 3)
-		
+		button_control.global_position.x = lerp(button_control.global_position.x, center_position.x - button_control.size.x / 2, delta * 3)
 	
 	
 	

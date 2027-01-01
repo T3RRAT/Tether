@@ -3,7 +3,7 @@ extends Node3D
 @onready var game := $".."
 
 @onready var mesh := $"Sea Angel Mesh"
-@onready var active_position := $"Inactive Position"
+@onready var active_position := $"Active Position"
 @onready var inactive_position := $"Inactive Position"
 
 @onready var animations := $"Sea Angel Animations"
@@ -74,7 +74,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
-	
+	#print(mesh.position)
 	
 	pass
 
@@ -101,6 +101,12 @@ func _on_sea_angel_spawn_timeout() -> void:
 		print("Active")
 		
 		mesh.global_position = active_position.global_position
+		print(mesh.global_position)
+		# When putting it in the global position it disapears but its visible so the position is the issue
+		# The mesh is visible
+		# When printing it seems that the position is in the inactive position
+		# But that odesnt make sense i have one shot and it should only be called once
+		# 
 		
 		var rand_num = randi_range(1,10)
 		match rand_num: # this is for randomized position and that will also trigger the pulse light as well
@@ -172,6 +178,7 @@ func _on_sea_angel_disappear_timeout() -> void:
 	
 	# We put it back and mark it as not active and restart the spawn timer
 	mesh.global_position = inactive_position.global_position
+	# Where issue?
 	active = false
 	spawn_timer.start()
 	print("Sea Angel Gone")

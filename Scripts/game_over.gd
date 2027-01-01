@@ -4,10 +4,12 @@ extends Node3D
 
 @onready var computer = $"Computer Deathscreen"
 
+@onready var animation = $AnimationPlayer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	
+	animation.play("Camera Backing Up")
 	
 	pass # Replace with function body.
 

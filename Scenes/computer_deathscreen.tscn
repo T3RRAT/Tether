@@ -148,6 +148,7 @@ theme_override_font_sizes/font_size = 48
 text = "Quit to Menu"
 
 [node name="Dialog Timer" type="Timer" parent="Control" unique_id=1972132376]
+autostart = true
 
 [node name="SFX" type="AudioStreamPlayer3D" parent="Control" unique_id=883980521]
 bus = &"SFX"

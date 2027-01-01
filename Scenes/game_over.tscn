@@ -1,32 +1,7 @@
 [gd_scene format=3 uid="uid://b4bxjqrg1gp1x"]
 
 [ext_resource type="Script" uid="uid://fod7tird8kbd" path="res://Scripts/game_over.gd" id="1_ek8ke"]
-[ext_resource type="Shader" uid="uid://btfykxbl42d8l" path="res://Scripts/computer.gdshader" id="2_eoghk"]
 [ext_resource type="PackedScene" uid="uid://c14qog2rimk6j" path="res://Scenes/computer_deathscreen.tscn" id="3_14u15"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
-shader = ExtResource("2_eoghk")
-shader_parameter/overlay = false
-shader_parameter/resolution = Vector2(640, 480)
-shader_parameter/brightness = 1.4
-shader_parameter/scanlines_opacity = 0.4
-shader_parameter/scanlines_width = 0.25
-shader_parameter/grille_opacity = 0.3
-shader_parameter/roll = true
-shader_parameter/roll_speed = 6.0
-shader_parameter/roll_size = 25.0
-shader_parameter/roll_variation = 1.8
-shader_parameter/distort_intensity = 0.05
-shader_parameter/aberration = 0.06
-shader_parameter/noise_opacity = 0.4
-shader_parameter/noise_speed = 5.0
-shader_parameter/static_noise_intensity = 0.06
-shader_parameter/pixelate = true
-shader_parameter/discolor = true
-shader_parameter/warp_amount = 1.0
-shader_parameter/clip_warp = false
-shader_parameter/vignette_intensity = 0.4
-shader_parameter/vignette_opacity = 0.3
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 size = Vector2(50, 50)
@@ -42,44 +17,45 @@ volumetric_fog_anisotropy = -0.9
 radius = 0.2
 height = 0.4
 
+[sub_resource type="Animation" id="Animation_8fo1c"]
+resource_name = "Camera Backing Up"
+length = 5.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cam:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0.245), Vector3(0, 0.5, 0.245), Vector3(0, 0.5, 0.85)]
+}
+
+[sub_resource type="Animation" id="Animation_ek8ke"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cam:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.5, 0.245)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eoghk"]
+_data = {
+&"Camera Backing Up": SubResource("Animation_8fo1c"),
+&"RESET": SubResource("Animation_ek8ke")
+}
+
 [node name="Game Over" type="Node3D" unique_id=1127787569]
 script = ExtResource("1_ek8ke")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2067670582]
-
-[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer" unique_id=949408286]
-visible = false
-offset_right = 967.0
-offset_bottom = 454.0
-theme_override_font_sizes/normal_font_size = 48
-text = "dude's Status: Deceased
-Time of Death: who knows i've yet to code that functionality
-Cause: bear5 was a bit hungry sorry
-"
-
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=957514002]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -398.0
-offset_top = -189.0
-offset_right = -130.0
-offset_bottom = -114.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_font_sizes/font_size = 48
-text = "Play Again?"
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=422533243]
-visible = false
-material = SubResource("ShaderMaterial_g4v7s")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=37814140]
 mesh = SubResource("PlaneMesh_g4v7s")
@@ -87,8 +63,8 @@ mesh = SubResource("PlaneMesh_g4v7s")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1443124679]
 environment = SubResource("Environment_g4v7s")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1853663593]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.389, 1)
+[node name="Cam" type="Camera3D" parent="." unique_id=1853663593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.245)
 
 [node name="Skull" type="MeshInstance3D" parent="." unique_id=1481142630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87857115, 0.54485136, -0.18112683)
@@ -98,4 +74,7 @@ mesh = SubResource("SphereMesh_g4v7s")
 [node name="Computer Deathscreen" parent="." unique_id=1862319246 instance=ExtResource("3_14u15")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1787202235]
+libraries/ = SubResource("AnimationLibrary_eoghk")
+playback_auto_capture_transition_type = 1
+playback_auto_capture_ease_type = 1

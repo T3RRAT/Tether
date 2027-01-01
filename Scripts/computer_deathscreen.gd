@@ -28,6 +28,9 @@ var text_increment = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
+	retry_button.visible = false
+	quit_button.visible = false
+	
 	viewport_Control.reparent(node_viewport)
 	filter.visible = true
 	
@@ -191,7 +194,7 @@ func _on_dialog_timer_timeout() -> void:
 	sound_effect.play()
 	textbox.text = text[text_increment]
 	
-	if text.count(TYPE_STRING) > text_increment:
+	if text.size() - 1 > text_increment:
 		text_increment += 1
 	else:
 		await get_tree().create_timer(0.3).timeout

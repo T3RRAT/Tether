@@ -147,6 +147,7 @@ func _ready() -> void:
 	
 	
 	
+	computer.powerTab.all_samples.connect(on_samples_completion)
 	
 	playerPosition = player.position
 	playerRotation = player.rotation_degrees
@@ -528,6 +529,24 @@ func checkMonster():
 		# maybe we could have random events
 		
 		pass
+	
+	pass
+
+func on_samples_completion():
+	Info.expedition_portion = 2
+	match Info.expedition:
+		0: # Test Place
+			pass
+		1: # Special cutscene and dialog
+			pass
+		2:
+			pass
+		3:
+			pass
+		4:
+			pass
+		5:
+			pass
 	
 	pass
 

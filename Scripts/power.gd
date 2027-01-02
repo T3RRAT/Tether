@@ -84,6 +84,7 @@ var hovering = false
 var samplesCollected = 0
 var power_to_sample_ratio # look inside of the _ready() function
 var current_sample_power_consumed = 0
+signal all_samples
 
 var tetherPower = 100
 var systemsPower = 100
@@ -158,7 +159,6 @@ func _ready() -> void:
 	communications_Power.position = commsOrigin
 	
 	
-	print(communications_Power.size.x)
 	
 	match Info.expedition:
 		0:
@@ -570,8 +570,10 @@ func _on_power_drain_timer_timeout() -> void:
 		if current_sample_power_consumed >= power_to_sample_ratio:
 			current_sample_power_consumed -= power_to_sample_ratio
 			samplesCollected += 1
-			if samplesCollected <= Info.needed_samples / 2 && Info.expedition_portion == 0:
+			if samplesCollected >= Info.needed_samples / 2 && Info.expedition_portion == 0:
 				Info.expedition_portion = 1
+			if samplesCollected >= Info.needed_samples:
+				all_samples.emit()
 		
 		
 		if securityPower <= 100 && securityPower > 0:

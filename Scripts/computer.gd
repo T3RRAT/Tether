@@ -174,6 +174,12 @@ func _mouse_input_event(_camera: Camera3D, event: InputEvent, event_position: Ve
 
 
 # Custom Functionality
+func enter_expedition_rest():
+	
+	powerTab.p_drain_Timer.stop()
+	
+
+
 func changeComputerTab(direction):
 	tabs.call("change_Tab_Outside", direction)
 	pass

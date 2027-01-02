@@ -505,6 +505,8 @@ func _process(delta: float) -> void:
 		
 		# Handle Subtitles and Text
 	elif Info.expedition_portion == 2:
+		
+		# So we want
 		if Input.is_action_just_pressed("Esc"):
 			
 			# Pause menu is handled in the pause worker script
@@ -547,6 +549,12 @@ func on_samples_completion():
 			pass
 		5:
 			pass
+	
+	sea_angel.active = false
+	# Disable second monster
+	# Disable mites
+	# Power is already disabled, check computer script
+	# Start the second part of the night
 	
 	pass
 

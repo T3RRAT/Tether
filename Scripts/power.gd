@@ -555,6 +555,7 @@ func _on_drop_down_pressed() -> void:
 
 
 func _on_power_drain_timer_timeout() -> void:
+	
 	if computer.call("check_if_tut_true") == false:
 		if systemsPower <= 100 && systemsPower > 0:
 			systemsPower -= 0.1
@@ -570,10 +571,13 @@ func _on_power_drain_timer_timeout() -> void:
 		if current_sample_power_consumed >= power_to_sample_ratio:
 			current_sample_power_consumed -= power_to_sample_ratio
 			samplesCollected += 1
+			print(samplesCollected)
 			if samplesCollected >= Info.needed_samples / 2 && Info.expedition_portion == 0:
 				Info.expedition_portion = 1
+				print("p2")
 			if samplesCollected >= Info.needed_samples:
 				all_samples.emit()
+				print("emission")
 		
 		
 		if securityPower <= 100 && securityPower > 0:

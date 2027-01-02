@@ -138,23 +138,24 @@ func _on_sea_angel_spawn_timeout() -> void:
 func _on_sea_angel_kill_timeout() -> void:
 	
 	# Play jumpscare, list status as dead in game, then after a bit change scene to whatever
-	if Settings.disable_jumpscares == true:
-		# We Change Scene
-		get_tree().change_scene_to_file("res://Scenes/game_over_normal.tscn")
-	else:
-		# Jumpscare Animation
-		#animations.play()
-		match Settings.jumpscare_sounds:
-			0:
-				jumpscare_normal.volume_linear = 1
-				jumpscare_normal.play()
-			1:
-				jumpscare_normal.volume_linear = 0.4
-				jumpscare_normal.play()
-			2:
-				jumpscare_fun.play()
-		
-		jumpscare_timer.start()
+	if active == true:
+		if Settings.disable_jumpscares == true:
+			# We Change Scene
+			get_tree().change_scene_to_file("res://Scenes/game_over_normal.tscn")
+		else:
+			# Jumpscare Animation
+			#animations.play()
+			match Settings.jumpscare_sounds:
+				0:
+					jumpscare_normal.volume_linear = 1
+					jumpscare_normal.play()
+				1:
+					jumpscare_normal.volume_linear = 0.4
+					jumpscare_normal.play()
+				2:
+					jumpscare_fun.play()
+			
+			jumpscare_timer.start()
 		
 		
 	

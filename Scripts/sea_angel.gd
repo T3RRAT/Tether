@@ -100,13 +100,7 @@ func _on_sea_angel_spawn_timeout() -> void:
 	elif random < activity_level[portion] && active == false:
 		print("Active")
 		
-		mesh.global_position = active_position.global_position
-		print(mesh.global_position)
-		# When putting it in the global position it disapears but its visible so the position is the issue
-		# The mesh is visible
-		# When printing it seems that the position is in the inactive position
-		# But that odesnt make sense i have one shot and it should only be called once
-		# 
+		mesh.global_position = active_position.global_position 
 		
 		var rand_num = randi_range(1,10)
 		match rand_num: # this is for randomized position and that will also trigger the pulse light as well

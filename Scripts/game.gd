@@ -8,16 +8,12 @@ var inRight = false
 var inLeft = false
 var pulsing = false
 var captchaActive = false
-var doorClose = true
+var doorClose = false
 
 var computerButtonOrgPos = null
 var computerButtonLerpIn = null
 var computerButtonLerpOut = null
 
-var lButtonOrg
-var lButtonLerp
-var rButtonOrg
-var rButtonLerp
 
 var playerPosition
 var playerRotation
@@ -81,6 +77,7 @@ var pulseCount = 0
 # CSG Items
 
 # Mesh crazy, these are put into an array or directory in godot stuff and accessed through it
+@onready var cosmic_web = $"Cosmic Web"
 @onready var l1 = $"Cosmic Web/Layer1"
 @onready var l2 = $"Cosmic Web/Layer2"
 @onready var l3 = $"Cosmic Web/Layer3"
@@ -101,9 +98,13 @@ var meshArray
 
 # 2D Objects
 @onready var buttonComputer = $"2D Overlay/Control/CanvasLayer/ComputerButton"
+@onready var left_button = $"2D Overlay/Control/CanvasLayer/Left Button"
+@onready var right_button = $"2D Overlay/Control/CanvasLayer/Right Button"
+var lButtonOrg
+var lButtonLerp
+var rButtonOrg
+var rButtonLerp
 
-
-@onready var cosmic_web = $"Cosmic Web Full"
 
 var darkColour = Color.BLACK
 var lightColour = Color.WHITE_SMOKE
@@ -129,11 +130,30 @@ func _ready() -> void:
 	if Settings.skip_intro == true:
 		tut = false
 	
+	if Settings.enable_mouse_movements == true:
+		
+		left_button.visible = true
+		right_button.visible = true
+		buttonComputer.visible = true
+		
+		pass
+	else:
+		
+		left_button.visible = false
+		right_button.visible = false
+		buttonComputer.visible = false
+		
+		pass
+	
+	
+	
+	
 	playerPosition = player.position
 	playerRotation = player.rotation_degrees
 	
 	
 	if tut == true:
+		doorClose = true
 		tut_items.visible = true
 		tut_items2d.visible = true
 		tut_listener.make_current()
@@ -156,6 +176,11 @@ func _ready() -> void:
 	computerButtonOrgPos = buttonComputer.position
 	computerButtonLerpIn = computerButtonOrgPos + Vector2(0, 580)
 	computerButtonLerpOut = computerButtonOrgPos - Vector2(0, 300)
+	
+	lButtonOrg = left_button.position
+	lButtonLerp = lButtonOrg + Vector2(-200, 0)
+	rButtonOrg = right_button.position
+	rButtonLerp = rButtonOrg + Vector2(200, 0)
 	
 	
 	
@@ -182,7 +207,7 @@ func _ready() -> void:
 	scanningWebMaterial.emission_texture = cosmic_web_viewport
 	notScanningMaterial.emission_enabled = true
 	
-	
+	cosmic_web.visible = true
 	l1.transparency = 1
 	l2.transparency = 1
 	l3.transparency = 1
@@ -215,9 +240,30 @@ func _process(delta: float) -> void:
 		gradient.position.y = lerp(gradient.position.y, 1080.0, 0.1)
 		buttonComputer.position = lerp(buttonComputer.position, computerButtonLerpOut, 0.1)
 	
+	# Settings items
+	if Settings.enable_mouse_movements == true:
+		left_button.visible = true
+		right_button.visible = true
+		buttonComputer.visible = true
+	elif Settings.enable_mouse_movements == false:
+		left_button.visible = false
+		right_button.visible = false
+		buttonComputer.visible = false
+	
+	
+	
 	if Info.expedition_portion == 0 || Info.expedition_portion == 1:
 		
-		
+		# This is the left, right, and computer buttons used for movements
+		if Settings.enable_mouse_movements == true:
+			if inLeft == true || inUserInterface == true:
+				left_button.position = lerp(left_button.position, lButtonLerp, delta * 6)
+			else:
+				left_button.position = lerp(left_button.position, lButtonOrg, delta * 6)
+			if inRight == true || inUserInterface == true:
+				right_button.position = lerp(right_button.position, rButtonLerp, delta * 6)
+			else:
+				right_button.position = lerp(right_button.position, rButtonOrg, delta * 6)
 		
 		# Camera Locations
 		if camLocation == 0:
@@ -541,7 +587,7 @@ func clickCap_Computer_Game():
 
 
 func _on_left_button_mouse_entered() -> void:
-	if (buttonInteract == false) && (inUserInterface == false):
+	if (buttonInteract == false) && (inUserInterface == false) && (inLeft == false):
 		#player.rotate(Vector3.UP, player.rotation.y + 90)
 		#player.rotation.y = angle_difference(player.rotation.y, player.rotation.y + 90)
 		interactionMade()
@@ -552,7 +598,7 @@ func _on_left_button_mouse_entered() -> void:
 
 
 func _on_right_button_mouse_entered() -> void:
-	if (buttonInteract == false) && (inUserInterface == false):
+	if (buttonInteract == false) && (inUserInterface == false) && (inRight == false):
 		#player.rotation.y = angle_difference(player.rotation.y, player.rotation.y - 90)
 		#player.rotate(Vector3.DOWN, player.rotation.y - 90)
 		interactionMade()

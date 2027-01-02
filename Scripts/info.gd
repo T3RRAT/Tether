@@ -9,6 +9,8 @@ func _ready() -> void:
 	
 	# Depending on the night number (expedition) we do x
 	match expedition:
+		0:
+			needed_samples = 50
 		1:
 			needed_samples = 100
 		2:

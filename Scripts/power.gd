@@ -82,6 +82,8 @@ var hoveringOver = null
 var hovering = false
 
 var samplesCollected = 0
+var power_to_sample_ratio # look inside of the _ready() function
+var current_sample_power_consumed = 0
 
 var tetherPower = 100
 var systemsPower = 100
@@ -158,8 +160,25 @@ func _ready() -> void:
 	
 	print(communications_Power.size.x)
 	
-	
-	
+	match Info.expedition:
+		0:
+			power_to_sample_ratio = 1
+			p_drain_Timer.wait_time = 1
+		1:
+			power_to_sample_ratio = 1
+			p_drain_Timer.wait_time = 1
+		2:
+			power_to_sample_ratio = 1.5
+			p_drain_Timer.wait_time = 0.8
+		3:
+			power_to_sample_ratio = 1.5
+			p_drain_Timer.wait_time = 0.7
+		4:
+			power_to_sample_ratio = 2
+			p_drain_Timer.wait_time = 0.6
+		5:
+			power_to_sample_ratio = 1
+			p_drain_Timer.wait_time = 1 
 	
 	
 	
@@ -237,9 +256,7 @@ func _process(delta: float) -> void:
 	# Colour if any item is selected as origin or destination
 	# need to rework with text overlay stuff
 	if chargingOrigin != null:
-		#charging_Org_Button_Text.add_theme_color_override("font_color", originFontColour)
 		charging_Org_Button_Text.add_theme_color_override("default_color", originFontColour)
-		pass
 	if chargingDestination != null:
 		charging_Des_Button_Text.add_theme_color_override("default_color", destinFontColour)
 	
@@ -546,8 +563,15 @@ func _on_power_drain_timer_timeout() -> void:
 		
 		if collectionPower <= 100 && collectionPower > 0:
 			collectionPower -= 0.5
+			current_sample_power_consumed += 0.5
 		elif collectionPower > 100:
 			collectionPower -= 1
+			current_sample_power_consumed += 1
+		if current_sample_power_consumed >= power_to_sample_ratio:
+			current_sample_power_consumed -= power_to_sample_ratio
+			samplesCollected += 1
+			if samplesCollected <= Info.needed_samples / 2 && Info.expedition_portion == 0:
+				Info.expedition_portion = 1
 		
 		
 		if securityPower <= 100 && securityPower > 0:
